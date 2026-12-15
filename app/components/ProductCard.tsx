@@ -4,7 +4,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Product } from '@/types/product';
 import { formatCurrency } from '@/lib/utils/formatters';
-import { StoreIcon } from './StoreIcon';
 
 export function ProductCard({
   product,
@@ -35,8 +34,7 @@ export function ProductCard({
           src={primaryImage}
           alt={product.name}
           fill
-          sizes="(max-width: 760px) 50vw, (max-width: 1000px) 33vw, 25vw"
-          quality={90}
+          sizes="(max-width: 640px) 75vw, (max-width: 1024px) 33vw, 25vw"
           className={`object-cover object-center product-card-img-primary ${
             secondaryImage
               ? 'transition-opacity duration-300 group-hover:opacity-0'
@@ -48,8 +46,7 @@ export function ProductCard({
             src={secondaryImage}
             alt={`${product.name} alternate view`}
             fill
-            sizes="(max-width: 760px) 50vw, (max-width: 1000px) 33vw, 25vw"
-            quality={90}
+            sizes="(max-width: 640px) 75vw, (max-width: 1024px) 33vw, 25vw"
             className="object-cover object-center product-card-img-secondary opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
         )}
@@ -60,22 +57,26 @@ export function ProductCard({
         <Link href={`/product/${product.slug || product.id}`}>
           <h3>{product.name}</h3>
         </Link>
-      </div>
-      <div className="product-card-bottom">
-        <strong>
-          {formatCurrency(product.price, product.currency || 'LKR', true)}
-        </strong>
-        <button
-          type="button"
-          className="product-cart-button"
-          onClick={(e) => {
-            e.preventDefault();
-            onQuickAdd(product);
-          }}
-          aria-label={`${unavailable ? 'View options for' : 'Choose size for'} ${product.name}`}
-        >
-          <StoreIcon name="cart" width={22} height={22} />
-        </button>
+
+        <div className="product-card-bottom">
+          <strong>
+            {formatCurrency(product.price, product.currency || 'LKR', true)}
+          </strong>
+          <button
+            type="button"
+            className="quick-add-button"
+            onClick={(e) => {
+              e.preventDefault();
+              onQuickAdd(product);
+            }}
+            aria-label={`${unavailable ? 'View options for' : 'Choose size for'} ${product.name}`}
+          >
+            <span>{unavailable ? 'Options' : 'Choose size'}</span>
+            <span className="quick-add-plus" aria-hidden="true">
+              ⁙
+            </span>
+          </button>
+        </div>
       </div>
     </article>
   );
