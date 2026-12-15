@@ -3,15 +3,14 @@ import { Product } from '@/types/product';
 import { 
   collection, 
   getDocs, 
-  getDoc, 
+  type QuerySnapshot,
   doc, 
   query, 
   where, 
-  limit,
+  documentId,
   onSnapshot, 
   Unsubscribe 
 } from 'firebase/firestore';
-import { productsDatabase } from '@/app/data/products';
 
 const PRODUCTS_COLLECTION = 'products';
 
@@ -68,7 +67,7 @@ export function normalizeProduct(data: any, fallbackId?: string): Product {
   }
 
   // Schema normalization
-  const id = raw.id || fallbackId || '';
+  const id = fallbackId || raw.id || '';
   const isTest = isPlaceholderOrTestProduct({ ...raw, id });
 
   const images = Array.isArray(raw.images) && raw.images.length > 0 
@@ -81,7 +80,7 @@ export function normalizeProduct(data: any, fallbackId?: string): Product {
   const active = isTest ? false : Boolean(raw.active ?? raw.isActive ?? (raw.status === 'active'));
   const status = isTest ? 'draft' : (raw.status || (active ? 'active' : 'draft'));
 
-  const price = Number(raw.price ?? raw.priceMinor) || 400000;
+  const price = Number(raw.priceMinor ?? raw.price) || 0;
   const priceMinor = Number(raw.priceMinor ?? raw.price) || price;
   const compareAtPrice = Number(raw.compareAtPrice ?? raw.compareAtPriceMinor) || 0;
   const compareAtPriceMinor = Number(raw.compareAtPriceMinor ?? raw.compareAtPrice) || compareAtPrice;
@@ -139,186 +138,48 @@ export function serializeProduct(data: any): Product {
   return normalizeProduct(data);
 }
 
-/**
- * Real-time listener for active products.
- * CRITICAL: Every query MUST include where('active', '==', true) to comply with Firestore security rules.
- */
-export function subscribeToActiveProducts(
-  onProductsChange: (products: Product[]) => void,
-  options?: {
-    category?: string;
-    featuredOnly?: boolean;
-    gender?: string;
-    isNewArrival?: boolean;
-    isBestSeller?: boolean;
-  }
-): Unsubscribe {
-  const colRef = collection(db, PRODUCTS_COLLECTION);
-  const constraints: any[] = [where('active', '==', true)];
-
-  if (options?.featuredOnly) {
-    constraints.push(where('featured', '==', true));
-  }
-  if (options?.category && options.category !== 'all') {
-    constraints.push(where('category', '==', options.category));
-  }
-
-  const q = query(colRef, ...constraints);
-
-  return onSnapshot(
-    q,
-    (snapshot) => {
-      let products: Product[] = [];
-      snapshot.forEach((docSnap) => {
-        const p = normalizeProduct(docSnap.data(), docSnap.id);
-        if (p.active && !isPlaceholderOrTestProduct(p)) {
-          products.push(p);
-        }
-      });
-
-      // Merge any local catalog products that are not present in Firestore
-      const remoteIds = new Set(products.map(p => p.id));
-      const localActive = productsDatabase
-        .filter(p => p.active && !isPlaceholderOrTestProduct(p) && !remoteIds.has(p.id))
-        .filter(p => (options?.featuredOnly ? p.featured : true))
-        .filter(p => (options?.category && options.category !== 'all' ? p.category === options.category : true))
-        .map(p => normalizeProduct(p));
-      products = [...products, ...localActive];
-
-      if (options?.gender && options.gender !== 'all') {
-        products = products.filter(p => p.gender === options.gender || p.gender === 'unisex');
-      }
-      if (options?.isNewArrival) {
-        products = products.filter(p => p.isNewArrival);
-      }
-      if (options?.isBestSeller) {
-        products = products.filter(p => p.isBestSeller);
-      }
-      onProductsChange(products);
-    },
-    (error) => {
-      console.warn('Firestore snapshot subscription using local database fallback:', error?.message);
-      let fallback = productsDatabase
-        .filter(p => p.active && !isPlaceholderOrTestProduct(p))
-        .filter(p => (options?.featuredOnly ? p.featured : true))
-        .filter(p => (options?.category && options.category !== 'all' ? p.category === options.category : true))
-        .map(p => normalizeProduct(p));
-
-      if (options?.gender && options.gender !== 'all') {
-        fallback = fallback.filter(p => p.gender === options.gender || p.gender === 'unisex');
-      }
-      if (options?.isNewArrival) {
-        fallback = fallback.filter(p => p.isNewArrival);
-      }
-      if (options?.isBestSeller) {
-        fallback = fallback.filter(p => p.isBestSeller);
-      }
-      onProductsChange(fallback);
-    }
-  );
-}
-
-/**
- * Fetch products from Firestore with optional filtering.
- */
-export async function getProducts(options?: {
+type Filters = {
   category?: string;
   activeOnly?: boolean;
   featuredOnly?: boolean;
   gender?: string;
   isNewArrival?: boolean;
   isBestSeller?: boolean;
-}): Promise<Product[]> {
-  try {
-    const colRef = collection(db, PRODUCTS_COLLECTION);
-    const constraints: any[] = [where('active', '==', true)];
+};
 
-    if (options?.featuredOnly) {
-      constraints.push(where('featured', '==', true));
-    }
-    if (options?.category && options.category !== 'all') {
-      constraints.push(where('category', '==', options.category));
-    }
-
-    const q = query(colRef, ...constraints);
-    const snapshot = await getDocs(q);
-
-    let products: Product[] = [];
-    snapshot.forEach((docSnap) => {
-      const p = normalizeProduct(docSnap.data(), docSnap.id);
-      if (p.active && !isPlaceholderOrTestProduct(p)) {
-        products.push(p);
-      }
-    });
-
-    // Merge any local catalog products that are not present in Firestore
-    const remoteIds = new Set(products.map(p => p.id));
-    const localActive = productsDatabase
-      .filter(p => p.active && !isPlaceholderOrTestProduct(p) && !remoteIds.has(p.id))
-      .filter(p => (options?.featuredOnly ? p.featured : true))
-      .filter(p => (options?.category && options.category !== 'all' ? p.category === options.category : true))
-      .map(p => normalizeProduct(p));
-    products = [...products, ...localActive];
-
-    if (options?.gender && options.gender !== 'all') {
-      products = products.filter(p => p.gender === options.gender || p.gender === 'unisex');
-    }
-    if (options?.isNewArrival) {
-      products = products.filter(p => p.isNewArrival);
-    }
-    if (options?.isBestSeller) {
-      products = products.filter(p => p.isBestSeller);
-    }
-
-    return products;
-  } catch {
-    return productsDatabase
-      .filter(p => p.active && !isPlaceholderOrTestProduct(p))
-      .filter(p => (options?.featuredOnly ? p.featured : true))
-      .filter(p => (options?.category && options.category !== 'all' ? p.category === options.category : true))
-      .map(p => normalizeProduct(p));
-  }
+// Always constrain public queries to active records. An empty snapshot means
+// the store has no published products, including when the last one is hidden.
+function publishedProducts() {
+  return query(collection(db, PRODUCTS_COLLECTION), where('active', '==', true));
 }
 
-/**
- * Fetch a single product by ID or slug.
- */
-export async function getProductByIdOrSlug(idOrSlug: string): Promise<Product | null> {
-  try {
-    const docRef = doc(db, PRODUCTS_COLLECTION, idOrSlug);
-    const docSnap = await getDoc(docRef);
+function catalog(snapshot: QuerySnapshot, options: Filters = {}) {
+  return snapshot.docs
+    .map(row => ({ product: normalizeProduct(row.data(), row.id), order: row.data().sortOrder ?? Infinity }))
+    .sort((a, b) => a.order - b.order)
+    .map(row => row.product)
+    .filter(p => p.price > 0 && p.active && !isPlaceholderOrTestProduct(p))
+    .filter(p => !options.featuredOnly || p.featured)
+    .filter(p => !options.category || options.category === 'all' || p.category === options.category)
+    .filter(p => !options.gender || options.gender === 'all' || p.gender === options.gender || p.gender === 'unisex')
+    .filter(p => !options.isNewArrival || p.isNewArrival)
+    .filter(p => !options.isBestSeller || p.isBestSeller);
+}
 
-    if (docSnap.exists()) {
-      const data = docSnap.data();
-      const p = normalizeProduct(data, docSnap.id);
-      if (p.active && !isPlaceholderOrTestProduct(p)) {
-        return p;
-      }
-    }
+export function subscribeToActiveProducts(onChange: (products: Product[]) => void, options?: Filters): Unsubscribe {
+  return onSnapshot(publishedProducts(), snapshot => onChange(catalog(snapshot, options)),
+    error => console.warn('Catalog updates unavailable', error.code));
+}
 
-    const q = query(
-      collection(db, PRODUCTS_COLLECTION),
-      where('active', '==', true),
-      where('slug', '==', idOrSlug),
-      limit(1)
-    );
-    const slugSnap = await getDocs(q);
-    if (!slugSnap.empty) {
-      const firstDoc = slugSnap.docs[0];
-      const p = normalizeProduct(firstDoc.data(), firstDoc.id);
-      if (p.active && !isPlaceholderOrTestProduct(p)) {
-        return p;
-      }
-    }
+export async function getProducts(options?: Filters): Promise<Product[]> {
+  return catalog(await getDocs(publishedProducts()), options);
+}
 
-    const local = productsDatabase.find(
-      p => (p.id === idOrSlug || p.slug === idOrSlug) && p.active && !isPlaceholderOrTestProduct(p)
-    );
-    return local ? normalizeProduct(local) : null;
-  } catch {
-    const local = productsDatabase.find(
-      p => (p.id === idOrSlug || p.slug === idOrSlug) && p.active && !isPlaceholderOrTestProduct(p)
-    );
-    return local ? normalizeProduct(local) : null;
-  }
+export async function getProductByIdOrSlug(value: string): Promise<Product | null> {
+  const key = value === 'piping-crewneck' ? 'flagship-tee-black' : value;
+  if (!key || key.includes('/')) return null;
+  const byId = await getDocs(query(publishedProducts(), where(documentId(), '==', key)));
+  if (!byId.empty) return catalog(byId)[0] ?? null;
+  const bySlug = await getDocs(query(publishedProducts(), where('slug', '==', key)));
+  return catalog(bySlug)[0] ?? null;
 }

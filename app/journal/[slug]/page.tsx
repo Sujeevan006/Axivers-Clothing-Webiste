@@ -4,8 +4,10 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { journalArticles } from '@/app/data/journal';
-import { productsDatabase } from '@/app/data/products';
+import { getProductByIdOrSlug } from '@/services/productService';
 import { formatCurrency } from '@/lib/utils/formatters';
+
+export const dynamic = 'force-dynamic';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -34,7 +36,7 @@ export default async function JournalArticlePage({ params }: Props) {
   }
 
   const relatedProduct = article.relatedProductSlug
-    ? productsDatabase.find((p) => p.slug === article.relatedProductSlug || p.id === article.relatedProductSlug)
+    ? await getProductByIdOrSlug(article.relatedProductSlug)
     : null;
 
   return (

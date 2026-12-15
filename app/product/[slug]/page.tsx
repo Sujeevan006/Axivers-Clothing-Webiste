@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PDP } from '../../components/PDP';
 import { getProductByIdOrSlug, serializeProduct } from '@/services/productService';
-import { productsDatabase } from '../../data/products';
+import { cache } from 'react';
+
+export const dynamic = 'force-dynamic';
+const findProduct = cache(getProductByIdOrSlug);
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -10,9 +13,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product =
-    (await getProductByIdOrSlug(slug)) ||
-    (productsDatabase.find((p) => p.slug === slug || p.id === slug) as any);
+  const product = await findProduct(slug);
 
   if (!product) {
     return {
@@ -50,11 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductSlugPage({ params }: Props) {
   const { slug } = await params;
-  let rawProduct = await getProductByIdOrSlug(slug);
-
-  if (!rawProduct) {
-    rawProduct = productsDatabase.find((p) => p.slug === slug || p.id === slug) as any;
-  }
+  const rawProduct = await findProduct(slug);
 
   if (!rawProduct) {
     notFound();
@@ -88,7 +85,7 @@ export default async function ProductSlugPage({ params }: Props) {
                   ? 'https://schema.org/InStock'
                   : 'https://schema.org/PreOrder',
             },
-          }),
+          }).replace(/</g, '\\u003c'),
         }}
       />
       <PDP product={product} />

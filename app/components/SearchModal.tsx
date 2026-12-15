@@ -6,7 +6,7 @@ import { useDialogFocus } from './useDialogFocus';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import type { Product } from '@/types/product';
-import { getProducts } from '@/services/productService';
+import { subscribeToActiveProducts } from '@/services/productService';
 import { formatCurrency } from '@/lib/utils/formatters';
 
 interface SearchModalProps {
@@ -24,12 +24,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
 
   useEffect(() => {
     if (isOpen) {
-      getProducts({ activeOnly: true }).then((products) => {
-        setAllProducts(products || []);
-      });
-      setTimeout(() => {
-        inputRef.current?.focus();
-      }, 100);
+      const unsubscribe = subscribeToActiveProducts(setAllProducts);
+      const timer = setTimeout(() => inputRef.current?.focus(), 100);
+      return () => { clearTimeout(timer); unsubscribe(); };
     } else {
       setQuery('');
       setFilteredResults([]);

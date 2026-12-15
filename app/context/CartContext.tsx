@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { subscribeToActiveProducts } from '@/services/productService';
 import type { Product } from '@/types/product';
 
 export interface CartItem {
@@ -53,6 +54,20 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       console.warn('Failed to save cart to localStorage:', e);
     }
   }, [cartItems]);
+
+  const hasItems = cartItems.length > 0;
+  useEffect(() => {
+    if (!hasItems) return;
+    return subscribeToActiveProducts(products => {
+      setCartItems(items => items.map(item => {
+        const id = item.id === 'piping-crewneck' ? 'flagship-tee-black' : item.id;
+        const current = products.find(p => p.id === id);
+        if (!current) return { ...item, stock: 0 };
+        return { ...item, id, name: current.name, price: current.price, stock: current.stock,
+          image: current.images[0], images: current.images };
+      }));
+    });
+  }, [hasItems]);
 
   const addToCart = (product: Product, size = 'M', color = '', quantityToAdd = 1) => {
     const availableStock = product.stock !== undefined ? product.stock : 99;

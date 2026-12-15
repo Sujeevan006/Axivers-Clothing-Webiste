@@ -1,7 +1,9 @@
 import { MetadataRoute } from 'next';
-import { productsDatabase } from '@/app/data/products';
+import { getProducts } from '@/services/productService';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = 'force-dynamic';
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.axivers.com';
 
   const staticRoutes = [
@@ -28,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === '' ? 1.0 : route === '/shop' ? 0.9 : 0.7,
   }));
 
-  const activeProducts = productsDatabase.filter((p) => p.active);
+  const activeProducts = await getProducts();
   const productRoutes = activeProducts.map((product) => ({
     url: `${baseUrl}/product/${product.slug}`,
     lastModified: new Date().toISOString(),

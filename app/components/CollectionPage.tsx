@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import type { Product } from '@/types/product';
-import { getProducts, subscribeToActiveProducts } from '@/services/productService';
+import { subscribeToActiveProducts } from '@/services/productService';
 import { formatCurrency, fromMinorUnits } from '@/lib/utils/formatters';
 import { QuickAddModal } from './QuickAddModal';
 import { ProductCard } from './ProductCard';
@@ -62,25 +62,10 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ config }) => {
   const [maxPrice, setMaxPrice] = useState<number>(30000);
   const [quickAddProduct, setQuickAddProduct] = useState<Product | null>(null);
 
-  useEffect(() => {
-    getProducts({ activeOnly: true }).then((all) => {
-      if (all && all.length > 0) {
-        const filtered = all.filter((p) => filterByCollection(p, config.collectionKey));
-        setProducts(filtered);
-      }
-      setIsLoading(false);
-    });
-
-    const unsubscribe = subscribeToActiveProducts((all) => {
-      if (all && all.length > 0) {
-        const filtered = all.filter((p) => filterByCollection(p, config.collectionKey));
-        setProducts(filtered);
-      }
-      setIsLoading(false);
-    });
-
-    return () => unsubscribe();
-  }, [config.collectionKey]);
+  useEffect(() => subscribeToActiveProducts(all => {
+    setProducts(all.filter(p => filterByCollection(p, config.collectionKey)));
+    setIsLoading(false);
+  }), [config.collectionKey]);
 
   // Extract available unique sizes and colors
   const availableColors = useMemo(() => {
@@ -214,7 +199,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ config }) => {
 
       {quickAddProduct && (
         <QuickAddModal
-          product={quickAddProduct}
+          product={products.find(p => p.id === quickAddProduct.id) ?? null}
           onClose={() => setQuickAddProduct(null)}
         />
       )}

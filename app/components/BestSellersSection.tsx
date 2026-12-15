@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import type { Product } from '@/types/product';
-import { getProducts, subscribeToActiveProducts } from '@/services/productService';
+import { subscribeToActiveProducts } from '@/services/productService';
 import { formatCurrency } from '@/lib/utils/formatters';
 import { QuickAddModal } from './QuickAddModal';
 
@@ -13,32 +13,10 @@ export const BestSellersSection: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [quickAddProduct, setQuickAddProduct] = useState<Product | null>(null);
 
-  useEffect(() => {
-    getProducts({ activeOnly: true, isBestSeller: true }).then((products) => {
-      if (products && products.length > 0) {
-        setBestSellers(products.slice(0, 3));
-      } else {
-        // Fallback to top products
-        getProducts({ activeOnly: true }).then((all) => {
-          if (all) setBestSellers(all.slice(1, 4));
-        });
-      }
-      setIsLoading(false);
-    });
-
-    const unsubscribe = subscribeToActiveProducts(
-      (allActive) => {
-        const filtered = allActive.filter((p) => p.isBestSeller);
-        if (filtered.length > 0) {
-          setBestSellers(filtered.slice(0, 3));
-        }
-        setIsLoading(false);
-      },
-      { isBestSeller: true }
-    );
-
-    return () => unsubscribe();
-  }, []);
+  useEffect(() => subscribeToActiveProducts(all => {
+    setBestSellers(all.filter(p => p.isBestSeller).slice(0, 3));
+    setIsLoading(false);
+  }), []);
 
   if (isLoading || bestSellers.length === 0) return null;
 
@@ -149,7 +127,7 @@ export const BestSellersSection: React.FC = () => {
 
       {quickAddProduct && (
         <QuickAddModal
-          product={quickAddProduct}
+          product={bestSellers.find(p => p.id === quickAddProduct.id) ?? null}
           onClose={() => setQuickAddProduct(null)}
         />
       )}

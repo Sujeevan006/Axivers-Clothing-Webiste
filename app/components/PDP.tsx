@@ -6,7 +6,7 @@ import Image from 'next/image';
 import type { Product } from '@/types/product';
 import { useCart } from '../context/CartContext';
 import { formatCurrency } from '@/lib/utils/formatters';
-import { getProducts } from '@/services/productService';
+import { subscribeToActiveProducts } from '@/services/productService';
 import { getStoreSettings } from '@/services/settingsService';
 import { StoreSettings } from '@/types/settings';
 import { DEFAULT_STORE_SETTINGS } from '@/services/settingsService';
@@ -16,7 +16,14 @@ interface PDPProps {
   product: Product;
 }
 
-export const PDP: React.FC<PDPProps> = ({ product }) => {
+export const PDP: React.FC<PDPProps> = ({ product: initial }) => {
+  const [live, setLive] = useState<Product | null>(initial);
+  const product = live ?? initial;
+  useEffect(() => {
+    setLive(initial);
+    return subscribeToActiveProducts(items => setLive(items.find(p => p.id === initial.id) ?? null));
+  }, [initial]);
+
   const [selectedSize, setSelectedSize] = useState<string>('M');
   const [selectedColor, setSelectedColor] = useState<string>('Onyx Black');
   const [quantity, setQuantity] = useState<number>(1);
@@ -29,7 +36,6 @@ export const PDP: React.FC<PDPProps> = ({ product }) => {
   const [waitlistEmail, setWaitlistEmail] = useState<string>('');
   const [waitlistSubmitted, setWaitlistSubmitted] = useState<boolean>(false);
   const [openAccordion, setOpenAccordion] = useState<string | null>('fabric');
-  const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [storeSettings, setStoreSettings] = useState<StoreSettings>(DEFAULT_STORE_SETTINGS);
 
   const { addToCart, setIsCartOpen } = useCart();
@@ -47,17 +53,11 @@ export const PDP: React.FC<PDPProps> = ({ product }) => {
       setSelectedColor(product.colors[0]);
     }
 
-    getStoreSettings().then((s) => {
-      if (s) setStoreSettings(s);
-    });
+  }, [product.id, product.sizes.join(), product.colors?.join()]);
 
-    getProducts({ activeOnly: true }).then((all) => {
-      if (all) {
-        const related = all.filter((p) => p.id !== product.id);
-        setRelatedProducts(related.slice(0, 3));
-      }
-    });
-  }, [product]);
+  useEffect(() => {
+    getStoreSettings().then(s => { if (s) setStoreSettings(s); });
+  }, []);
 
   const sizes = product.sizes && product.sizes.length > 0 ? product.sizes : ['S', 'M', 'L', 'XL'];
   const colors = product.colors && product.colors.length > 0 ? product.colors : ['Onyx Black'];
@@ -98,6 +98,10 @@ export const PDP: React.FC<PDPProps> = ({ product }) => {
   const toggleAccordion = (section: string) => {
     setOpenAccordion(openAccordion === section ? null : section);
   };
+
+  if (!live) {
+    return <div className="site-shell py-24">This product is no longer available. <Link href="/shop">Back to shop</Link></div>;
+  }
 
   return (
     <div className="product-page bg-canvas text-ink min-h-screen pt-10 sm:pt-14 pb-20 px-4 sm:px-6 lg:px-8">

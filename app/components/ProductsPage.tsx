@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import type { Product } from '@/types/product';
 import type { Category } from '@/types/category';
-import { getProducts, subscribeToActiveProducts } from '@/services/productService';
+import { subscribeToActiveProducts } from '@/services/productService';
 import { getCategories, subscribeToCategories, BASELINE_CATEGORIES } from '@/services/categoryService';
 import { formatCurrency, fromMinorUnits } from '@/lib/utils/formatters';
 import { QuickAddModal } from './QuickAddModal';
@@ -56,23 +56,10 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ initialProducts = []
     return () => unsubscribeCategories();
   }, []);
 
-  useEffect(() => {
-    getProducts({ activeOnly: true }).then((fetched) => {
-      if (fetched && fetched.length > 0) {
-        setProducts(fetched);
-      }
-      setIsLoading(false);
-    });
-
-    const unsubscribeProducts = subscribeToActiveProducts((updatedProducts) => {
-      if (updatedProducts && updatedProducts.length > 0) {
-        setProducts(updatedProducts);
-      }
-      setIsLoading(false);
-    });
-
-    return () => unsubscribeProducts();
-  }, []);
+  useEffect(() => subscribeToActiveProducts(all => {
+    setProducts(all);
+    setIsLoading(false);
+  }), []);
 
   const categoryOptions = [
     { value: 'all', label: 'All essentials' },
@@ -82,7 +69,6 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ initialProducts = []
   const sizeOptions = ['all', 'S', 'M', 'L', 'XL'];
 
   const filteredProducts = products.filter((product) => {
-    if (product.slug === 'piping-crewneck') return false;
     const matchesCategory =
       selectedCategory === 'all' ||
       product.category === selectedCategory ||
@@ -286,7 +272,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ initialProducts = []
       {/* Quick Add Modal */}
       {quickAddProduct && (
         <QuickAddModal
-          product={quickAddProduct}
+          product={products.find(p => p.id === quickAddProduct.id) ?? null}
           onClose={() => setQuickAddProduct(null)}
         />
       )}

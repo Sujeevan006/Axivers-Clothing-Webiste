@@ -5,38 +5,19 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { formatCurrency } from '@/lib/utils/formatters';
 import type { Product } from '@/types/product';
-import { subscribeToActiveProducts, getProducts } from '@/services/productService';
-import { productsDatabase } from '../data/products';
+import { subscribeToActiveProducts } from '@/services/productService';
 import { QuickAddModal } from './QuickAddModal';
 import { ProductCard } from './ProductCard';
 import { ProductSlider } from './ProductSlider';
 
-const initialCollection = productsDatabase.filter(
-  product => product.active && product.status === 'active' && product.slug !== 'piping-crewneck'
-);
-
-export function FeaturedCollection({ variant = 'arrivals' }: { variant?: 'arrivals' | 'featured' | 'compact' }) {
-  const [products, setProducts] = useState<Product[]>(initialCollection);
+export function FeaturedCollection({ variant = 'arrivals', initialProducts = [] }: {
+  variant?: 'arrivals' | 'featured' | 'compact';
+  initialProducts?: Product[];
+}) {
+  const [products, setProducts] = useState<Product[]>(initialProducts);
   const [quickAddProduct, setQuickAddProduct] = useState<Product | null>(null);
 
-  useEffect(() => {
-    const update = (items: Product[]) => {
-      const activeLocal = productsDatabase.filter(
-        p => p.active && p.status === 'active' && p.slug !== 'piping-crewneck'
-      );
-      const remoteIds = new Set(items.map(p => p.id));
-      const combined = [...items.filter(p => p.slug !== 'piping-crewneck')];
-      for (const p of activeLocal) {
-        if (!remoteIds.has(p.id)) {
-          combined.push(p);
-        }
-      }
-      setProducts(combined);
-    };
-
-    getProducts({ activeOnly: true }).then(update);
-    return subscribeToActiveProducts(update);
-  }, []);
+  useEffect(() => subscribeToActiveProducts(setProducts), []);
 
   const heading = variant === 'arrivals' ? 'New Arrivals' : variant === 'featured' ? 'Featured Essentials' : 'Everyday Favorites';
   const eyebrow = variant === 'arrivals' ? 'LATEST COLLECTION' : variant === 'featured' ? 'THE AXIVERS EDIT' : 'FIND YOUR NEXT ESSENTIAL';
@@ -47,6 +28,6 @@ export function FeaturedCollection({ variant = 'arrivals' }: { variant?: 'arriva
     {variant === 'compact' ? <div className="compact-products">{visible.slice(0, 8).map(product => <Link href={`/product/${product.slug || product.id}`} key={product.id} className="compact-product"><Image src={product.images[0]} alt={product.name} width={120} height={120} sizes="(max-width: 760px) 50vw, 120px" quality={90} /><div><span className="product-material">Axivers</span><h3>{product.name}</h3><strong>{formatCurrency(product.price, product.currency || 'LKR', true)}</strong></div></Link>)}</div> : variant === 'featured' ? <div className="featured-grid">{visible.slice(0, 10).map(product => <ProductCard key={product.id} product={product} onQuickAdd={setQuickAddProduct} />)}</div> : <ProductSlider label="New arrivals" autoPlay suspended={quickAddProduct !== null}>{visible.map(product => <ProductCard key={product.id} product={product} onQuickAdd={setQuickAddProduct} />)}</ProductSlider>}
     {visible.length === 0 && <p className="collection-empty">Our next essentials are on their way. Explore the lookbook while we get ready.</p>}
     </div>
-    {quickAddProduct && <QuickAddModal product={quickAddProduct} onClose={() => setQuickAddProduct(null)} />}
+    {quickAddProduct && <QuickAddModal product={products.find(p => p.id === quickAddProduct.id) ?? null} onClose={() => setQuickAddProduct(null)} />}
   </section>;
 }

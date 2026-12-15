@@ -11,18 +11,23 @@ import {
   BrandWordmarks,
 } from './components/HomeSections';
 
-export default function HomePage() {
+import { getProducts } from '@/services/productService';
+
+export const dynamic = 'force-dynamic';
+
+export default async function HomePage() {
+  const products = await getProducts();
   return (
     <div className="storefront-home">
       <Hero />
       <StoreBenefits />
       <ShopCategories />
-      <FeaturedCollection variant="arrivals" />
+      <FeaturedCollection initialProducts={products} variant="arrivals" />
       <LogoMarquee />
       <WardrobeStories />
-      <FeaturedCollection variant="featured" />
+      <FeaturedCollection initialProducts={products} variant="featured" />
       <BrandValues />
-      <FeaturedCollection variant="compact" />
+      <FeaturedCollection initialProducts={products} variant="compact" />
       <BrandStatement />
       <BrandWordmarks />
       <EditorialDiscovery />

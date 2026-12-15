@@ -170,6 +170,11 @@ export async function processCheckout(
     // -------------------------------------------------------------------------
     // Path A: Server-Side Firebase Admin SDK Pessimistic Stock Transaction
     // -------------------------------------------------------------------------
+    function canonicalId(item: CartItemInput) {
+      const id = item.productId || (item as any).id;
+      return id === 'piping-crewneck' ? 'flagship-tee-black' : id;
+    }
+
     if (adminDb) {
       const order = await adminDb.runTransaction(async (transaction) => {
         // READ PHASE: Read all product documents first
@@ -180,7 +185,7 @@ export async function processCheckout(
         }> = [];
 
         for (const item of cartItems) {
-          const productId = item.productId || (item as any).id;
+          const productId = canonicalId(item);
           if (!productId) {
             throw new Error('Invalid cart item: missing productId.');
           }
@@ -194,7 +199,7 @@ export async function processCheckout(
         const verifiedItems = [];
 
         for (const { ref, docSnap, item } of productSnapshots) {
-          const productId = item.productId || (item as any).id;
+          const productId = canonicalId(item);
 
           if (!docSnap.exists) {
             throw new Error(`Product "${item.name || productId}" is no longer available in store.`);
@@ -204,7 +209,7 @@ export async function processCheckout(
           const currentStock = Number(productData?.stock ?? 0);
           const requestedQty = Number(item.quantity || 1);
 
-          if (productData?.active === false) {
+          if (!productData?.active || !Number.isSafeInteger(requestedQty) || requestedQty <= 0) {
             throw new Error(`Product "${productData?.name || item.name}" is currently inactive.`);
           }
 
@@ -213,11 +218,8 @@ export async function processCheckout(
           }
 
           // Price stored in minor units (e.g. 400000 = LKR 4,000.00)
-          let unitPrice = Number(productData?.price ?? productData?.priceMinor ?? item.unitPrice ?? item.price ?? 0);
-          if (unitPrice > 0 && unitPrice < 10000) {
-            unitPrice = unitPrice * 100; // normalize to minor units if legacy major units
-          }
-
+          const unitPrice = Number(productData?.priceMinor ?? productData?.price);
+          if (!Number.isSafeInteger(unitPrice) || unitPrice <= 0) throw new Error('Price unavailable.');
           const itemSubtotal = unitPrice * requestedQty;
           subtotal += itemSubtotal;
 
@@ -316,37 +318,22 @@ export async function processCheckout(
     const verifiedItems = [];
 
     for (const item of cartItems) {
-      const productId = item.productId || (item as any).id;
-      let unitPrice = Number(item.price || item.unitPrice || 4000);
-      if (unitPrice > 0 && unitPrice < 10000) {
-        unitPrice = unitPrice * 100; // convert to minor units
-      }
-
-      // Check if product document is readable to get real price and active status
-      try {
-        const prodSnap = await clientGetDoc(clientDoc(clientDb, 'products', productId));
-        if (prodSnap.exists()) {
-          const pData = prodSnap.data();
-          if (pData.active === false) {
-            throw new Error(`Product "${pData.name || item.name}" is currently inactive.`);
-          }
-          let fetchedPrice = Number(pData.price ?? pData.priceMinor ?? unitPrice);
-          if (fetchedPrice > 0 && fetchedPrice < 10000) fetchedPrice = fetchedPrice * 100;
-          unitPrice = fetchedPrice;
-        }
-      } catch (e: any) {
-        if (e?.message?.includes('inactive')) throw e;
-        console.warn('Could not read product via client SDK during fallback checkout:', e);
-      }
-
+      const productId = canonicalId(item);
       const itemQty = Number(item.quantity || 1);
+      const snapshot = await clientGetDoc(clientDoc(clientDb, 'products', productId));
+      const current = snapshot.data();
+      if (!current?.active || !Number.isSafeInteger(itemQty) || itemQty <= 0 || current.stock < itemQty) {
+        throw new Error('This item is no longer available in the requested quantity.');
+      }
+      const unitPrice = Number(current.priceMinor ?? current.price);
+      if (!Number.isSafeInteger(unitPrice) || unitPrice <= 0) throw new Error('Price unavailable.');
       const itemSubtotal = unitPrice * itemQty;
       subtotal += itemSubtotal;
 
       verifiedItems.push({
         productId,
-        name: item.name || 'Garment',
-        image: item.image || '',
+        name: current.name,
+        image: current.images?.[0] || '',
         size: item.size || 'M',
         color: item.color || '',
         quantity: itemQty,
