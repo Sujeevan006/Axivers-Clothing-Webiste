@@ -59,7 +59,6 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ config }) => {
   const [selectedSize, setSelectedSize] = useState<string>('all');
   const [selectedColor, setSelectedColor] = useState<string>('all');
   const [sortBy, setSortBy] = useState<string>('featured');
-  const [maxPrice, setMaxPrice] = useState<number>(30000);
   const [quickAddProduct, setQuickAddProduct] = useState<Product | null>(null);
 
   useEffect(() => subscribeToActiveProducts(all => {
@@ -76,11 +75,10 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ config }) => {
 
   // Filtered & sorted products
   const displayProducts = useMemo(() => {
-    let result = products.filter((p) => {
+    const result = products.filter((p) => {
       const matchSize = selectedSize === 'all' || (p.sizes && p.sizes.includes(selectedSize));
       const matchColor = selectedColor === 'all' || (p.colors && p.colors.includes(selectedColor));
-      const matchPrice = fromMinorUnits(p.price) <= maxPrice;
-      return matchSize && matchColor && matchPrice;
+      return matchSize && matchColor;
     });
 
     if (sortBy === 'price-asc') {
@@ -94,7 +92,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ config }) => {
     }
 
     return result;
-  }, [products, selectedSize, selectedColor, maxPrice, sortBy]);
+  }, [products, selectedSize, selectedColor, sortBy]);
 
   return (
     <div className="collection-page min-h-screen bg-canvas text-ink pb-20">
@@ -183,7 +181,6 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({ config }) => {
               onClick={() => {
                 setSelectedSize('all');
                 setSelectedColor('all');
-                setMaxPrice(30000);
               }}
               className="px-5 py-2.5 rounded-lg bg-ink text-paper font-display text-sm normal-case tracking-wider font-bold hover:bg-zinc-800 transition-colors cursor-pointer"
             >

@@ -70,27 +70,34 @@ export function normalizeProduct(data: any, fallbackId?: string): Product {
   const id = fallbackId || raw.id || '';
   const isTest = isPlaceholderOrTestProduct({ ...raw, id });
 
-  const images = Array.isArray(raw.images) && raw.images.length > 0 
-    ? raw.images 
+  const images = Array.isArray(raw.images) && raw.images.length > 0
+    ? raw.images.filter((img: unknown): img is string => typeof img === 'string' && img.trim().length > 0)
     : Array.isArray(raw.imagePaths) && raw.imagePaths.length > 0
-    ? raw.imagePaths
-    : ['/images/flagship-tee-black.jpg'];
+    ? raw.imagePaths.filter((img: unknown): img is string => typeof img === 'string' && img.trim().length > 0)
+    : typeof raw.image === 'string' && raw.image.trim().length > 0
+    ? [raw.image.trim()]
+    : typeof raw.imageUrl === 'string' && raw.imageUrl.trim().length > 0
+    ? [raw.imageUrl.trim()]
+    : [];
 
   // Test records are always archived/draft and inactive for customer storefront
   const active = isTest ? false : Boolean(raw.active ?? raw.isActive ?? (raw.status === 'active'));
   const status = isTest ? 'draft' : (raw.status || (active ? 'active' : 'draft'));
 
-  const price = Number(raw.priceMinor ?? raw.price) || 0;
-  const priceMinor = Number(raw.priceMinor ?? raw.price) || price;
-  const compareAtPrice = Number(raw.compareAtPrice ?? raw.compareAtPriceMinor) || 0;
-  const compareAtPriceMinor = Number(raw.compareAtPriceMinor ?? raw.compareAtPrice) || compareAtPrice;
-  const category = raw.category || raw.categoryId || 'flagship';
-  const categoryLabel = raw.categoryLabel || (typeof category === 'string' ? category.charAt(0).toUpperCase() + category.slice(1) : 'The Signature Essential');
+  const rawPrice = Number(raw.priceMinor) > 0 ? Number(raw.priceMinor) : Number(raw.price) || 0;
+  const price = Number.isFinite(rawPrice) ? rawPrice : 0;
+  const priceMinor = price;
+  const rawCompare = Number(raw.compareAtPriceMinor) > 0 ? Number(raw.compareAtPriceMinor) : Number(raw.compareAtPrice) || 0;
+  const compareAtPrice = Number.isFinite(rawCompare) ? rawCompare : 0;
+  const compareAtPriceMinor = compareAtPrice;
+  const category = raw.category || raw.categoryId || '';
+  const categoryLabel = raw.categoryLabel || (typeof category === 'string' && category ? category.charAt(0).toUpperCase() + category.slice(1) : '');
   const sizes = Array.isArray(raw.sizes) && raw.sizes.length > 0 ? raw.sizes : ['S', 'M', 'L', 'XL'];
-  const colors = Array.isArray(raw.colors) && raw.colors.length > 0 ? raw.colors : ['Onyx Black'];
-  const stock = typeof raw.stock === 'number' ? raw.stock : 50;
+  const colors = Array.isArray(raw.colors) && raw.colors.length > 0 ? raw.colors : [];
+  const parsedStock = typeof raw.stock === 'number' ? raw.stock : Number(raw.stock);
+  const stock = raw.stock !== undefined && raw.stock !== null && raw.stock !== '' && Number.isFinite(parsedStock) ? parsedStock : 50;
   const currency = raw.currency || 'LKR';
-  const gender = raw.gender || 'men';
+  const gender = raw.gender || 'unisex';
   const isNewArrival = Boolean(raw.isNewArrival ?? raw.newArrival ?? raw.featured);
   const isBestSeller = Boolean(raw.isBestSeller ?? raw.bestSeller);
   const collectionSlug = raw.collectionSlug || raw.collection || category;
@@ -98,7 +105,7 @@ export function normalizeProduct(data: any, fallbackId?: string): Product {
 
   const normalized: Product = {
     id,
-    name: raw.name || 'The Signature Essential Crewneck',
+    name: raw.name || '',
     slug: raw.slug || id,
     description: raw.description || '',
     tagline: raw.tagline || '',
@@ -118,9 +125,9 @@ export function normalizeProduct(data: any, fallbackId?: string): Product {
     colors,
     stock,
     images,
-    material: raw.material || '100% Mercerized Cotton',
-    fabricSpec: raw.fabricSpec || '100% Mercerized Cotton Single Jersey Knit, 180 GSM.',
-    careInstructions: raw.careInstructions || 'Machine wash cold gentle inside out. Reshape collar while damp. Flat dry in shade.',
+    material: raw.material || '',
+    fabricSpec: raw.fabricSpec || '',
+    careInstructions: raw.careInstructions || '',
     featured: Boolean(raw.featured),
     active,
     status,

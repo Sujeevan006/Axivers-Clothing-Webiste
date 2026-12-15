@@ -24,8 +24,8 @@ export const PDP: React.FC<PDPProps> = ({ product: initial }) => {
     return subscribeToActiveProducts(items => setLive(items.find(p => p.id === initial.id) ?? null));
   }, [initial]);
 
-  const [selectedSize, setSelectedSize] = useState<string>('M');
-  const [selectedColor, setSelectedColor] = useState<string>('Onyx Black');
+  const [selectedSize, setSelectedSize] = useState<string>(product.sizes?.[0] || 'M');
+  const [selectedColor, setSelectedColor] = useState<string>(product.colors?.[0] || '');
   const [quantity, setQuantity] = useState<number>(1);
   const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
   const [isAdding, setIsAdding] = useState<boolean>(false);
@@ -60,7 +60,7 @@ export const PDP: React.FC<PDPProps> = ({ product: initial }) => {
   }, []);
 
   const sizes = product.sizes && product.sizes.length > 0 ? product.sizes : ['S', 'M', 'L', 'XL'];
-  const colors = product.colors && product.colors.length > 0 ? product.colors : ['Onyx Black'];
+  const colors = product.colors && product.colors.length > 0 ? product.colors : [];
   const images = product.images && product.images.length > 0 ? product.images : ['/images/flagship-tee-black.jpg'];
   const isOutOfStock = product.stock !== undefined && product.stock <= 0;
   const isPrelaunch = !storeSettings.ordersEnabled;
@@ -145,14 +145,20 @@ export const PDP: React.FC<PDPProps> = ({ product: initial }) => {
               />
 
               {/* Discreet Badges */}
-              <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
-                <span className="bg-surface/95 text-ink text-sm normal-case tracking-[0.18em] font-mono px-3 py-1 rounded-full border border-zinc-200 shadow-sm">
-                  The Signature Essential
-                </span>
-                <span className="bg-canvas text-accent text-sm normal-case tracking-wider font-mono font-medium px-3 py-1 rounded-full border border-accent/30">
-                  180 GSM Mercerized
-                </span>
-              </div>
+              {(product.categoryLabel || product.material) && (
+                <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
+                  {product.categoryLabel && (
+                    <span className="bg-surface/95 text-ink text-sm normal-case tracking-[0.18em] font-mono px-3 py-1 rounded-full border border-zinc-200 shadow-sm">
+                      {product.categoryLabel}
+                    </span>
+                  )}
+                  {product.material && (
+                    <span className="bg-canvas text-accent text-sm normal-case tracking-wider font-mono font-medium px-3 py-1 rounded-full border border-accent/30">
+                      {product.material}
+                    </span>
+                  )}
+                </div>
+              )}
 
               {/* Stock / Launch Status */}
               <div className="absolute top-4 right-4 z-10">
@@ -364,39 +370,45 @@ export const PDP: React.FC<PDPProps> = ({ product: initial }) => {
             {/* Expandable Accordions with Clean Light Styling */}
             <div className="border-t border-zinc-200 pt-5 space-y-2">
               {/* Accordion 1: Fabric */}
-              <div className="border border-zinc-200 rounded-xl overflow-hidden bg-surface">
-                <button
-                  aria-expanded={openAccordion === 'fabric'}
-                  onClick={() => toggleAccordion('fabric')}
-                  className="w-full p-4 flex justify-between items-center text-sm normal-case tracking-wider font-display font-semibold text-ink hover:bg-zinc-100 transition-colors cursor-pointer"
-                >
-                  <span>Fabric &amp; Material Specification</span>
-                  <svg
-                    className={`w-4 h-4 transition-transform duration-300 ${openAccordion === 'fabric' ? 'rotate-180 text-ink' : 'text-zinc-500'}`}
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
+              {(product.fabricSpec || product.material) && (
+                <div className="border border-zinc-200 rounded-xl overflow-hidden bg-surface">
+                  <button
+                    aria-expanded={openAccordion === 'fabric'}
+                    onClick={() => toggleAccordion('fabric')}
+                    className="w-full p-4 flex justify-between items-center text-sm normal-case tracking-wider font-display font-semibold text-ink hover:bg-zinc-100 transition-colors cursor-pointer"
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-                {openAccordion === 'fabric' && (
-                  <div className="p-4 pt-0 text-sm font-normal text-zinc-600 space-y-2 border-t border-zinc-200 mt-1 bg-surface">
-                    <p><strong>Composition:</strong> 180 GSM, 100% mercerized cotton, single jersey knit.</p>
-                    <p><strong>Hand Feel:</strong> Exceptionally smooth surface, fluid drape, and natural breathability.</p>
-                    <p><strong>Origin:</strong> Milled and assembled in Colombo, Sri Lanka.</p>
-                  </div>
-                )}
-              </div>
+                    <span>Fabric &amp; Material Specification</span>
+                    <svg
+                      className={`w-4 h-4 transition-transform duration-300 ${openAccordion === 'fabric' ? 'rotate-180 text-ink' : 'text-zinc-500'}`}
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                  {openAccordion === 'fabric' && (
+                    <div className="p-4 pt-0 text-sm font-normal text-zinc-600 space-y-2 border-t border-zinc-200 mt-1 bg-surface">
+                      {product.fabricSpec && (
+                        <p><strong>Specification:</strong> {product.fabricSpec}</p>
+                      )}
+                      {product.material && (
+                        <p><strong>Material:</strong> {product.material}</p>
+                      )}
+                      <p><strong>Origin:</strong> Milled and assembled in Colombo, Sri Lanka.</p>
+                    </div>
+                  )}
+                </div>
+              )}
 
-              {/* Accordion 2: Construction */}
+              {/* Accordion 2: Sizing & Options */}
               <div className="border border-zinc-200 rounded-xl overflow-hidden bg-surface">
                 <button
                   aria-expanded={openAccordion === 'fit'}
                   onClick={() => toggleAccordion('fit')}
                   className="w-full p-4 flex justify-between items-center text-sm normal-case tracking-wider font-display font-semibold text-ink hover:bg-zinc-100 transition-colors cursor-pointer"
                 >
-                  <span>Fit &amp; Construction Detailing</span>
+                  <span>Fit &amp; Product Details</span>
                   <svg
                     className={`w-4 h-4 transition-transform duration-300 ${openAccordion === 'fit' ? 'rotate-180 text-ink' : 'text-zinc-500'}`}
                     fill="none"
@@ -408,37 +420,40 @@ export const PDP: React.FC<PDPProps> = ({ product: initial }) => {
                 </button>
                 {openAccordion === 'fit' && (
                   <div className="p-4 pt-0 text-sm font-normal text-zinc-600 space-y-2 border-t border-zinc-200 mt-1 bg-surface">
-                    <p><strong>Collar:</strong> Contrasting premium gray rib-knit crewneck with 3–5% spandex recovery.</p>
-                    <p><strong>Sleeve Cuffs:</strong> Black yarn-dyed tipped ribbing with one crisp white stripe strictly at the outer edge.</p>
-                    <p><strong>Branding:</strong> Small centered reflective metallic-gold screen print. Tagless heat-transfer neck label.</p>
-                    <p><strong>Back:</strong> Completely plain solid black back.</p>
+                    {product.tagline && <p>{product.tagline}</p>}
+                    <p><strong>Available Sizes:</strong> {sizes.join(', ')}</p>
+                    {colors.length > 0 && (
+                      <p><strong>Colorways:</strong> {colors.join(', ')}</p>
+                    )}
                   </div>
                 )}
               </div>
 
               {/* Accordion 3: Care */}
-              <div className="border border-zinc-200 rounded-xl overflow-hidden bg-surface">
-                <button
-                  aria-expanded={openAccordion === 'care'}
-                  onClick={() => toggleAccordion('care')}
-                  className="w-full p-4 flex justify-between items-center text-sm normal-case tracking-wider font-display font-semibold text-ink hover:bg-zinc-100 transition-colors cursor-pointer"
-                >
-                  <span>Garment Care Guide</span>
-                  <svg
-                    className={`w-4 h-4 transition-transform duration-300 ${openAccordion === 'care' ? 'rotate-180 text-ink' : 'text-zinc-500'}`}
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
+              {product.careInstructions && (
+                <div className="border border-zinc-200 rounded-xl overflow-hidden bg-surface">
+                  <button
+                    aria-expanded={openAccordion === 'care'}
+                    onClick={() => toggleAccordion('care')}
+                    className="w-full p-4 flex justify-between items-center text-sm normal-case tracking-wider font-display font-semibold text-ink hover:bg-zinc-100 transition-colors cursor-pointer"
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-                {openAccordion === 'care' && (
-                  <div className="p-4 pt-0 text-sm font-normal text-zinc-600 space-y-2 border-t border-zinc-200 mt-1 bg-surface">
-                    <p>Machine wash cold gentle cycle inside out with similar colors. Gently reshape collar while damp. Lay flat to dry in shade. Cool iron avoiding chest print. Do not bleach.</p>
-                  </div>
-                )}
-              </div>
+                    <span>Garment Care Guide</span>
+                    <svg
+                      className={`w-4 h-4 transition-transform duration-300 ${openAccordion === 'care' ? 'rotate-180 text-ink' : 'text-zinc-500'}`}
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                  {openAccordion === 'care' && (
+                    <div className="p-4 pt-0 text-sm font-normal text-zinc-600 space-y-2 border-t border-zinc-200 mt-1 bg-surface">
+                      <p>{product.careInstructions}</p>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Accordion 4: Shipping */}
               <div className="border border-zinc-200 rounded-xl overflow-hidden bg-surface">

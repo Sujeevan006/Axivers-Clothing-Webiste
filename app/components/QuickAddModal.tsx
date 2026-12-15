@@ -20,7 +20,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({ product, onClose }
     product?.sizes?.[0] || 'M'
   );
   const [selectedColor, setSelectedColor] = useState<string>(
-    product?.colors?.[0] || 'Onyx Black'
+    product?.colors?.[0] || ''
   );
   const [quantity, setQuantity] = useState<number>(1);
   const [isAdding, setIsAdding] = useState<boolean>(false);

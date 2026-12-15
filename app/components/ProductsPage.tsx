@@ -25,7 +25,15 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ initialProducts = []
   const [categories, setCategories] = useState<Category[]>(BASELINE_CATEGORIES);
   const [selectedCategory, setSelectedCategory] = useState<string>(categoryParam || 'all');
   const [selectedSizeFilter, setSelectedSizeFilter] = useState<string>('all');
-  const [maxPriceFilter, setMaxPriceFilter] = useState<number>(25000);
+  const maxCatalogPrice = React.useMemo(() => {
+    const highest = products.reduce(
+      (max, p) => Math.max(max, Math.ceil(fromMinorUnits(p.price) / 500) * 500),
+      0
+    );
+    return Math.max(25000, highest);
+  }, [products]);
+  const [maxPriceFilter, setMaxPriceFilter] = useState<number>(maxCatalogPrice);
+  const [hasCustomPriceFilter, setHasCustomPriceFilter] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>(queryParam || '');
   const [sortBy, setSortBy] = useState<string>('default');
   const [isLoading, setIsLoading] = useState<boolean>(initialProducts.length === 0);
@@ -55,6 +63,12 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ initialProducts = []
 
     return () => unsubscribeCategories();
   }, []);
+
+  useEffect(() => {
+    if (!hasCustomPriceFilter) {
+      setMaxPriceFilter(maxCatalogPrice);
+    }
+  }, [maxCatalogPrice, hasCustomPriceFilter]);
 
   useEffect(() => subscribeToActiveProducts(all => {
     setProducts(all);
@@ -205,10 +219,13 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ initialProducts = []
                 type="range"
                 aria-label="Maximum price in LKR"
                 min={2000}
-                max={25000}
+                max={maxCatalogPrice}
                 step={500}
                 value={maxPriceFilter}
-                onChange={(e) => setMaxPriceFilter(Number(e.target.value))}
+                onChange={(e) => {
+                  setHasCustomPriceFilter(true);
+                  setMaxPriceFilter(Number(e.target.value));
+                }}
                 className="w-full accent-ink cursor-pointer"
               />
             </div>
@@ -233,7 +250,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ initialProducts = []
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-4"><p aria-live="polite" className="text-muted">{isLoading ? 'Finding your essentials…' : `${sortedProducts.length} ${sortedProducts.length === 1 ? 'essential' : 'essentials'}`}</p><button className="text-link" onClick={() => { setSelectedCategory('all'); setSelectedSizeFilter('all'); setMaxPriceFilter(25000); setSearchQuery(''); }}>Clear all filters</button></div>
+        <div className="flex items-center justify-between gap-4"><p aria-live="polite" className="text-muted">{isLoading ? 'Finding your essentials…' : `${sortedProducts.length} ${sortedProducts.length === 1 ? 'essential' : 'essentials'}`}</p><button className="text-link" onClick={() => { setSelectedCategory('all'); setSelectedSizeFilter('all'); setHasCustomPriceFilter(false); setMaxPriceFilter(maxCatalogPrice); setSearchQuery(''); }}>Clear all filters</button></div>
         {/* Product Cards Grid */}
         {isLoading ? (
           <div className="text-center py-20 space-y-3">
@@ -254,7 +271,8 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ initialProducts = []
               onClick={() => {
                 setSelectedCategory('all');
                 setSelectedSizeFilter('all');
-                setMaxPriceFilter(25000);
+                setHasCustomPriceFilter(false);
+                setMaxPriceFilter(maxCatalogPrice);
                 setSearchQuery('');
               }}
               className="px-5 py-2 bg-ink text-paper font-display text-sm normal-case tracking-wider font-bold rounded-lg hover:bg-zinc-800 cursor-pointer"
