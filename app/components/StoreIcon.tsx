@@ -7,6 +7,8 @@ const paths = {
   user: 'M20 21a8 8 0 0 0-16 0M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
   menu: 'M4 7h16M4 12h16M4 17h16',
   close: 'm6 6 12 12M6 18 18 6',
+  minus: 'M5 12h14',
+  plus: 'M5 12h14M12 5v14',
   trash: 'M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7',
   delivery: 'M3 16V5h11v11H3Zm11-8h4l3 4v4h-7M7 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
   ruler: 'M3 7h18v10H3ZM7 7v5m4-5v3m4-3v5m4-5v3',

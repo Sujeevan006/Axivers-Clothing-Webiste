@@ -236,21 +236,25 @@ export const CartDrawer: React.FC = () => {
                           </div>
 
                           <div className="flex flex-wrap justify-between items-center gap-2 mt-3">
-                            <div className="flex items-center border border-zinc-300 bg-zinc-50 rounded-md">
+                            <div className="flex items-center rounded-full border border-zinc-300">
                               <button
+                                type="button"
+                                className="quantity-button"
                                 aria-label={`Decrease quantity of ${item.name}`}
+                                disabled={item.quantity <= 1}
                                 onClick={() => updateQuantity(item.id, itemSize, itemColor, item.quantity - 1)}
-                                className="px-2 py-0.5 text-sm text-zinc-600 hover:text-ink cursor-pointer"
                               >
-                                -
+                                <StoreIcon name="minus" width={18} height={18} />
                               </button>
-                              <span className="px-2 text-sm font-mono font-bold text-ink">{item.quantity}</span>
+                              <span className="min-w-6 text-center text-xs font-semibold tabular-nums">{item.quantity}</span>
                               <button
+                                type="button"
+                                className="quantity-button"
                                 aria-label={`Increase quantity of ${item.name}`}
+                                disabled={item.quantity >= (item.stock ?? 99)}
                                 onClick={() => updateQuantity(item.id, itemSize, itemColor, item.quantity + 1)}
-                                className="px-2 py-0.5 text-sm text-zinc-600 hover:text-ink cursor-pointer"
                               >
-                                +
+                                <StoreIcon name="plus" width={18} height={18} />
                               </button>
                             </div>
 

@@ -1339,19 +1339,40 @@ body:has(dialog[open]) {
   max-height: 90dvh;
   overflow-y: auto;
 }
-.cart-panel button,
+.cart-panel button:not(.quantity-button),
 .quick-add-panel button {
   min-height: 44px;
   min-width: 44px;
 }
-.cart-panel .icon-button:focus-visible {
+.cart-panel .quantity-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+  border-radius: 50%;
+  transition: background-color 150ms;
+}
+/* Keep a 44px tap target around each compact control. */
+.cart-panel .quantity-button::before {
+  content: '';
+  position: absolute;
+  inset: -6px -5px;
+}
+.cart-panel .quantity-button:enabled:hover {
+  background-color: var(--color-zinc-100);
+}
+.cart-panel .quantity-button:enabled:active {
+  background-color: var(--color-zinc-200);
+}
+.cart-panel :is(.icon-button, .quantity-button):focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: -4px;
 }
 .catalog-filters button,
 .product-purchase-panel button,
 .quick-add-panel button,
-.cart-panel button:not(.icon-button) {
+.cart-panel button:not(.icon-button, .quantity-button) {
   background-color: #000;
   color: #eee;
 }
