@@ -1344,10 +1344,14 @@ body:has(dialog[open]) {
   min-height: 44px;
   min-width: 44px;
 }
+.cart-panel .icon-button:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -4px;
+}
 .catalog-filters button,
 .product-purchase-panel button,
 .quick-add-panel button,
-.cart-panel button {
+.cart-panel button:not(.icon-button) {
   background-color: #000;
   color: #eee;
 }

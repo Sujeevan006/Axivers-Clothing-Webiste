@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { StoreIcon } from './StoreIcon';
 import { useDialogFocus } from './useDialogFocus';
 import Image from 'next/image';
 import { useCart } from '../context/CartContext';
@@ -162,13 +163,12 @@ export const CartDrawer: React.FC = () => {
               )}
             </div>
             <button
+              type="button"
               onClick={handleClose}
               aria-label="Close shopping bag"
-              className="text-zinc-500 hover:text-ink p-1.5 rounded-lg hover:bg-zinc-100 transition-colors focus:outline-none cursor-pointer"
+              className="icon-button -mr-3 shrink-0 rounded-full text-ink transition-colors active:bg-zinc-200"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-              </svg>
+              <StoreIcon name="close" width={26} height={26} />
             </button>
           </div>
 
@@ -213,27 +213,29 @@ export const CartDrawer: React.FC = () => {
                           />
                         </div>
 
-                        <div className="flex-1 flex flex-col justify-between">
-                          <div>
-                            <div className="flex justify-between items-start">
-                              <h4 className="text-sm normal-case tracking-wider font-semibold font-display text-ink line-clamp-1 pr-2">
+                        <div className="min-w-0 flex-1 flex flex-col justify-between">
+                          <div className="flex justify-between items-start gap-1">
+                            <div className="min-w-0">
+                              <h4 className="text-sm normal-case tracking-wider font-semibold font-display text-ink truncate">
                                 {item.name}
                               </h4>
-                              <button
-                                aria-label={`Remove ${item.name} from bag`}
-                                onClick={() => removeItem(item.id, itemSize, itemColor)}
-                                className="text-sm text-zinc-400 hover:text-rose-600 font-display cursor-pointer"
-                              >
-                                REMOVE
-                              </button>
+                              <div className="flex flex-wrap gap-x-3 text-sm text-zinc-500 mt-1 font-mono">
+                                <span>Size: <strong className="text-ink">{itemSize}</strong></span>
+                                {itemColor && <span>Color: <strong className="text-ink">{itemColor}</strong></span>}
+                              </div>
                             </div>
-                            <div className="flex space-x-3 text-sm text-zinc-500 mt-1 font-mono">
-                              <span>Size: <strong className="text-ink">{itemSize}</strong></span>
-                              {itemColor && <span>Color: <strong className="text-ink">{itemColor}</strong></span>}
-                            </div>
+                            <button
+                              type="button"
+                              title="Remove from bag"
+                              aria-label={`Remove ${item.name} from bag`}
+                              onClick={() => removeItem(item.id, itemSize, itemColor)}
+                              className="icon-button -mr-3 -mt-2.5 shrink-0 rounded-full text-muted transition-colors hover:text-ink active:bg-zinc-200"
+                            >
+                              <StoreIcon name="trash" />
+                            </button>
                           </div>
 
-                          <div className="flex justify-between items-center mt-3">
+                          <div className="flex flex-wrap justify-between items-center gap-2 mt-3">
                             <div className="flex items-center border border-zinc-300 bg-zinc-50 rounded-md">
                               <button
                                 aria-label={`Decrease quantity of ${item.name}`}
