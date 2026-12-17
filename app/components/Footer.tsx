@@ -1,14 +1,70 @@
+'use client';
 import Link from 'next/link';
-import Image from 'next/image';
-
-const groups = [
-  { title: 'Help Center', links: [['Contact us', '/contact'], ['Size guide', '/size-guide'], ['Delivery information', '/shipping'], ['Returns & exchanges', '/returns'], ['Track your order', '/track-order'], ['FAQs', '/faq']] },
-  { title: 'Our Policies', links: [['Privacy policy', '/privacy-policy'], ['Terms & conditions', '/terms-and-conditions'], ['Refund policy', '/refund-policy'], ['Care guide', '/care-guide'], ['About Axivers', '/our-story']] },
-];
+import { useCopy, Media, Card, Action, links, tokens, heading, pair } from './Content';
 export function Footer() {
-  return <footer className="store-footer" id="footer"><div className="site-shell"><div className="footer-grid">
-    <div className="footer-brand"><Link href="/" aria-label="Axivers home"><Image src="/brand/axivers-logo-black-clean.png" alt="Axivers" width={160} height={34} /></Link><p>Thoughtful essentials. Refined everyday comfort. Discover an everyday of your own.</p><span>Colombo, Sri Lanka</span><div className="footer-socials"><a href="https://www.instagram.com/axivers.clothing/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://web.facebook.com/profile.php?id=61583403234776" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div></div>
-    {groups.map(group => <nav key={group.title} aria-label={group.title}><h3>{group.title}</h3>{group.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav>)}
-    <div className="footer-contact" id="early-access"><h3>Stay In Touch</h3><p>Questions about a piece, your fit, or what comes next? We&apos;re here to help.</p><Link href="/contact" className="footer-contact-link">Talk to Axivers <span aria-hidden="true">→</span></Link><Link href="/journal" className="text-link">Explore our journal</Link></div>
-    </div><div className="footer-bottom"><span>© {new Date().getFullYear()} Axivers Clothing (Pvt) Ltd. All rights reserved.</span><span>Made in Sri Lanka. Own your axis.</span></div></div></footer>;
+  const { f, items } = useCopy('global'),
+    { brand: b, contact: c, bottom } = f;
+  if (!f.footer) return null;
+  const social = links(items('social')),
+    groups = ['help', 'policy'].filter((k) => f[k]?.title || links(items(k)).length);
+  const brand = b?.image || b?.description || b?.location || social.length > 0;
+  const contact = heading(c) || pair(c);
+  const row = bottom?.copyright || bottom?.tagline;
+  if (!brand && !groups.length && !contact && !row) return null;
+  return (
+    <footer className="store-footer" id="footer">
+      <div className="site-shell">
+        {(brand || groups.length > 0 || contact) && (
+          <div className="footer-grid">
+            {brand && (
+              <div className="footer-brand">
+                {b?.image && (
+                  <Card href={b.href} label={b.alt || 'Home'}>
+                    <Media src={b.image} alt={b.alt} width={160} height={34} />
+                  </Card>
+                )}
+                {b?.description && <p>{b.description}</p>}
+                {b?.location && <span>{b.location}</span>}
+                {!!social.length && (
+                  <div className="footer-socials">
+                    {social.map((i) => (
+                      <a key={i.id} href={i.href} target="_blank" rel="noopener noreferrer">
+                        {i.label} ↗
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+            {groups.map((k) => (
+              <nav key={k} aria-label={f[k].title || k}>
+                {f[k].title && <h3>{f[k].title}</h3>}
+                {links(items(k)).map((i) => (
+                  <Link key={i.id} href={i.href}>
+                    {i.label}
+                  </Link>
+                ))}
+              </nav>
+            ))}
+            {contact && (
+              <div className="footer-contact" id="early-access">
+                {c.title && <h3>{c.title}</h3>}
+                {c.description && <p>{c.description}</p>}
+                <Action v={c} className="footer-contact-link" arrow="→" />
+                <Action v={c} second />
+              </div>
+            )}
+          </div>
+        )}
+        {row && (
+          <div className="footer-bottom">
+            {bottom.copyright && (
+              <span>{tokens(bottom.copyright, { year: new Date().getFullYear() })}</span>
+            )}
+            {bottom.tagline && <span>{bottom.tagline}</span>}
+          </div>
+        )}
+      </div>
+    </footer>
+  );
 }

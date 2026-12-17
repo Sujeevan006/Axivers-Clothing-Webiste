@@ -1,0 +1,482 @@
+{
+  "global": {
+    "files": [
+      "app/components/Header.tsx",
+      "app/components/Footer.tsx",
+      "app/components/Storefront.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "metadata": "title description image alt skipLink",
+      "header": "image alt href homeLabel menu close mobileTitle",
+      "navigation": "title | href label",
+      "mobileHelp": "label href",
+      "tools": "search account accountHref bag",
+      "footer": "",
+      "brand": "image alt href description location",
+      "social": "label href",
+      "help": "title | label href",
+      "policy": "title | label href",
+      "contact": "title description button href secondaryButton secondaryHref",
+      "bottom": "copyright tagline"
+    }
+  },
+  "home": {
+    "files": [
+      "app/components/Home.tsx",
+      "app/components/Hero.tsx",
+      "app/components/HomeSections.tsx",
+      "app/components/BrandStatement.tsx",
+      "app/components/LogoMarquee.tsx",
+      "app/components/FeaturedCollection.tsx",
+      "app/components/EditorialDiscovery.tsx",
+      "app/components/Journal.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "hero": "label secondaryButton secondaryHref note previous next dot | eyebrow title secondLine description image alt button href",
+      "benefits": "label | icon title description href",
+      "categories": "eyebrow title button href | title description image alt href",
+      "arrivals": "eyebrow title button href empty",
+      "marquee": "image alt label",
+      "wardrobe": "eyebrow title button href | eyebrow title description image alt number button href",
+      "featured": "eyebrow title button href empty",
+      "values": "eyebrow title description | number title description button href",
+      "compact": "eyebrow title button href empty",
+      "statement": "image alt caption note eyebrow title secondLine description button href secondaryButton secondaryHref | text",
+      "wordmarks": "label | text",
+      "discovery": "eyebrow title button href | article image alt button",
+      "metadata": "title description image alt"
+    }
+  },
+  "shop": {
+    "files": [
+      "app/components/ProductsPage.tsx",
+      "app/components/FeaturedCollection.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "metadata": "title description image alt",
+      "intro": "eyebrow title description",
+      "search": "label placeholder clear",
+      "filters": "categories allCategories size allSizes maxPrice priceLabel reset",
+      "sort": "title label default featured low high",
+      "products": "label loading empty button"
+    }
+  },
+  "collection": {
+    "files": [
+      "app/components/ProductsPage.tsx",
+      "app/components/CollectionPage.tsx",
+      "app/components/HomeSections.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "metadata": "title description image alt",
+      "breadcrumb": "button href title",
+      "banner": "badge title tagline description image alt",
+      "categories": "label | title description image alt href",
+      "filters": "size allSizes color colorLabel allColors",
+      "sort": "label featured newest low high singular plural",
+      "products": "label loading empty button"
+    }
+  },
+  "product": {
+    "files": [
+      "app/components/PDP.tsx",
+      "app/components/QuickAddModal.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "unavailable": "description button href",
+      "breadcrumb": "button href secondaryButton secondaryHref",
+      "gallery": "fallbackImage alt expand thumbnail",
+      "badges": "preview soldOut inStock",
+      "zoom": "button label close",
+      "intro": "eyebrow title tagline",
+      "price": "delivery",
+      "description": "description",
+      "colors": "label",
+      "sizes": "label button",
+      "quantity": "decrease increase",
+      "purchase": "button soldOut adding added earlyAccess note",
+      "fabric": "title specification material origin",
+      "fit": "title sizes colors",
+      "care": "title",
+      "delivery": "title delivery payments rates exchanges",
+      "earlyAccess": "label eyebrow title close description placeholder button registered success",
+      "sizeGuide": "label eyebrow title close description size fit chest href button dismiss | size fit chest",
+      "metadata": "title description image alt"
+    }
+  },
+  "shopping": {
+    "files": [
+      "app/components/ProductSlider.tsx",
+      "app/components/ProductCard.tsx",
+      "app/components/QuickAddModal.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "slider": "singular plural previous next instructions position",
+      "card": "title view options choose",
+      "images": "fallbackImage alt secondaryAlt",
+      "badge": "soldOut new bestSeller default",
+      "price": "",
+      "quickAdd": "label close preview fallbackImage alt category title details",
+      "options": "size color",
+      "purchase": "button soldOut adding added"
+    }
+  },
+  "search": {
+    "files": [
+      "app/components/SearchModal.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "search": "title label placeholder clear close",
+      "suggestions": "title | label href",
+      "results": "title button fallback fallbackImage",
+      "empty": "title description"
+    }
+  },
+  "our-story": {
+    "files": [
+      "app/components/Information.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "metadata": "title description image alt",
+      "hero": "image alt location eyebrow title secondLine description",
+      "origin": "eyebrow title description paragraph image alt",
+      "philosophy": "eyebrow title description",
+      "vision": "eyebrow title description",
+      "craft": "image alt eyebrow title description paragraph",
+      "journey": "eyebrow title description href button secondaryHref secondaryButton"
+    }
+  },
+  "lookbook": {
+    "files": [
+      "app/components/Information.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "metadata": "title description image alt",
+      "intro": "eyebrow title description",
+      "looks": "title subtitle image alt specs description button href",
+      "action": "title description href button"
+    }
+  },
+  "fabric-technology": {
+    "files": [
+      "app/components/Information.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "metadata": "title description image alt",
+      "hero": "image alt eyebrow title description",
+      "highlights": "eyebrow title description",
+      "details": "title description | num title subtitle desc highlight",
+      "action": "title description href button secondaryHref secondaryButton"
+    }
+  },
+  "journal": {
+    "files": [
+      "app/components/Journal.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "metadata": "title description image alt",
+      "intro": "eyebrow title description",
+      "featured": "button",
+      "recent": "title countLabel button"
+    }
+  },
+  "article": {
+    "files": [
+      "app/components/Journal.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "back": "href button",
+      "header": "category readTime publishedAt title excerpt",
+      "cover": "image alt",
+      "body": "lead quote | text",
+      "related": "title productSlug button",
+      "metadata": "title description image alt"
+    }
+  },
+  "care-guide": {
+    "files": [
+      "app/components/Information.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "metadata": "title description image alt",
+      "intro": "eyebrow title description",
+      "guide1": "title | text",
+      "guide2": "title | text",
+      "guide3": "title | text",
+      "guide4": "title | text",
+      "fabric": "title description",
+      "contact": "description href button"
+    }
+  },
+  "faq": {
+    "files": [
+      "app/components/Information.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "intro": "eyebrow title description",
+      "group1": "title | question answer",
+      "group2": "title | question answer",
+      "group3": "title | question answer",
+      "group4": "title | question answer",
+      "contact": "description href button",
+      "metadata": "title description image alt"
+    }
+  },
+  "returns": {
+    "files": [
+      "app/components/Information.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "metadata": "title description image alt",
+      "intro": "eyebrow title description",
+      "steps": "label | num title desc",
+      "conditions": "title | text",
+      "contact": "description href button"
+    }
+  },
+  "shipping": {
+    "files": [
+      "app/components/Information.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "metadata": "title description image alt",
+      "intro": "eyebrow title description",
+      "regions": "eyebrow title duration description",
+      "rates": "title | title description",
+      "tracking": "title description button href",
+      "contact": "description href button"
+    }
+  },
+  "size-guide": {
+    "files": [
+      "app/components/Information.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "metadata": "title description image alt",
+      "intro": "eyebrow title description",
+      "notice": "title description",
+      "chart": "title description label size chest shoulder fit | size chest shoulder fit",
+      "steps": "title description | eyebrow title description",
+      "contact": "description href button"
+    }
+  },
+  "privacy-policy": {
+    "files": [
+      "app/components/Information.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "metadata": "title description image alt",
+      "intro": "eyebrow title description",
+      "clause1": "title description | text",
+      "clause2": "title description | text",
+      "clause3": "title description"
+    }
+  },
+  "terms-and-conditions": {
+    "files": [
+      "app/components/Information.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "metadata": "title description image alt",
+      "intro": "eyebrow title description",
+      "clause1": "title description",
+      "clause2": "title description",
+      "clause3": "title description",
+      "clause4": "title description"
+    }
+  },
+  "refund-policy": {
+    "files": [
+      "app/components/Information.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "metadata": "title description image alt",
+      "intro": "eyebrow title description",
+      "clause1": "title description",
+      "clause2": "title description | text",
+      "clause3": "title description",
+      "contact": "href button"
+    }
+  },
+  "contact": {
+    "files": [
+      "app/components/Fields.tsx",
+      "app/contact/Screen.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "intro": "eyebrow title description",
+      "company": "title",
+      "email": "title href button secondaryHref secondaryButton description",
+      "hours": "title hours timezone",
+      "office": "title company address",
+      "social": "title | label href",
+      "help": "title description | label href",
+      "form": "title description name namePlaceholder email emailPlaceholder phone phonePlaceholder subject message messagePlaceholder button submitting",
+      "subjects": "label",
+      "success": "title description button",
+      "metadata": "title description image alt"
+    }
+  },
+  "account": {
+    "files": [
+      "app/components/Fields.tsx",
+      "app/account/Screen.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "intro": "eyebrow title description",
+      "lookup": "title description reference referencePlaceholder phone phonePlaceholder button",
+      "privileges": "title | text",
+      "metadata": "title description image alt"
+    }
+  },
+  "track-order": {
+    "files": [
+      "app/components/Fields.tsx",
+      "app/track-order/Screen.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "intro": "eyebrow title description",
+      "lookup": "order orderPlaceholder phone phonePlaceholder button searching loading",
+      "errors": "missing noMatch failure",
+      "reference": "title date payment bank card cash status",
+      "timeline": "title cancelled pending confirmed processing shipped delivered",
+      "items": "title size quantity unit fallbackImage",
+      "destination": "title contact",
+      "summary": "subtotal delivery free total",
+      "metadata": "title description image alt"
+    }
+  },
+  "order-confirmation": {
+    "files": [
+      "app/components/OrderForm.tsx",
+      "app/order-confirmation/Screen.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "intro": "eyebrow title description",
+      "reference": "title description",
+      "actions": "track href button",
+      "loading": "label",
+      "metadata": "title description image alt"
+    }
+  },
+  "cart": {
+    "files": [
+      "app/components/Fields.tsx",
+      "app/components/BagItems.tsx",
+      "app/components/OrderForm.tsx",
+      "app/cart/Screen.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "intro": "eyebrow title href button",
+      "empty": "title description href button",
+      "progress": "success remaining threshold",
+      "items": "label size color decrease increase remove clear fallbackImage",
+      "summary": "title subtotal delivery free total",
+      "checkout": "href button description",
+      "registry": "href button description",
+      "metadata": "title description image alt"
+    }
+  },
+  "checkout": {
+    "files": [
+      "app/components/OrderForm.tsx",
+      "app/components/Fields.tsx",
+      "app/checkout/Screen.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "intro": "eyebrow title",
+      "paused": "description href button",
+      "empty": "description href button",
+      "shipping": "title name namePlaceholder phone phonePlaceholder email emailPlaceholder address addressPlaceholder city cityPlaceholder postalCode postalCodePlaceholder",
+      "payment": "title cash cashDescription bank bankDescription card cardDescription",
+      "bank": "title bankLabel accountLabel numberLabel instructions",
+      "notes": "title placeholder",
+      "items": "quantity size fallbackImage",
+      "summary": "title subtotal delivery free total",
+      "submit": "button processing href registryButton",
+      "errors": "paused missing empty failure retry",
+      "success": "title description orderNumber",
+      "transfer": "title branchLabel reference instructions href button",
+      "actions": "track href button",
+      "metadata": "title description image alt"
+    }
+  },
+  "drawer": {
+    "files": [
+      "app/components/CartDrawer.tsx",
+      "app/components/BagItems.tsx",
+      "app/components/OrderForm.tsx",
+      "app/components/Fields.tsx",
+      "app/components/Content.tsx",
+      "lib/storefront/server.tsx"
+    ],
+    "sections": {
+      "header": "label close bag shipping success",
+      "empty": "title description href button",
+      "items": "size color remove decrease increase fallbackImage",
+      "summary": "subtotal delivery free total",
+      "paused": "description href button",
+      "checkout": "button",
+      "shipping": "name namePlaceholder phone phonePlaceholder email emailPlaceholder address addressPlaceholder city cityPlaceholder postalCode postalCodePlaceholder",
+      "payment": "title cash cashDescription bank bankDescription card cardDescription",
+      "notes": "title placeholder",
+      "submit": "total processing button back",
+      "errors": "paused missing failure retry",
+      "success": "title description orderNumber",
+      "receipt": "title customer payment total",
+      "actions": "track button"
+    }
+  }
+}

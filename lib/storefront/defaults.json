@@ -1,0 +1,3279 @@
+{
+  "templates": {
+    "collection": {
+      "categories": {
+        "label": "Collection navigation",
+        "fields": {
+          "label": "Shop collections"
+        },
+        "items": [
+          {
+            "title": "Men",
+            "description": "Everyday confidence",
+            "image": "/images/Minimalist Axivers Studio Portrait.png",
+            "alt": "Men collection",
+            "href": "/collections/men"
+          },
+          {
+            "title": "Women",
+            "description": "Your own perspective",
+            "image": "/images/editorial-women-black.png",
+            "alt": "Women collection",
+            "href": "/collections/women"
+          },
+          {
+            "title": "Signature",
+            "description": "The original essential",
+            "image": "/images/flagship-tee-black.jpg",
+            "alt": "Signature collection",
+            "href": "/collections/flagship-piping"
+          },
+          {
+            "title": "Essentials",
+            "description": "Less, but better",
+            "image": "/images/Modern Portrait in White Tee.png",
+            "alt": "Essentials collection",
+            "href": "/collections/minimalist-essentials"
+          },
+          {
+            "title": "New Arrivals",
+            "description": "A fresh everyday",
+            "image": "/images/pdp_white_piping.jpg",
+            "alt": "New Arrivals collection",
+            "href": "/collections/new-arrivals"
+          },
+          {
+            "title": "Best Sellers",
+            "description": "Find your next favorite",
+            "image": "/images/editorial-pedestal-black.png",
+            "alt": "Best Sellers collection",
+            "href": "/collections/best-sellers"
+          }
+        ]
+      },
+      "filters": {
+        "label": "Size & color filters",
+        "fields": {
+          "size": "Size:",
+          "allSizes": "All",
+          "color": "Color:",
+          "colorLabel": "Filter by color",
+          "allColors": "All Colors"
+        }
+      },
+      "sort": {
+        "label": "Sort & count",
+        "fields": {
+          "label": "Sort products",
+          "featured": "Featured First",
+          "newest": "Newest Arrivals",
+          "low": "Price: Low to High",
+          "high": "Price: High to Low",
+          "singular": "Garment",
+          "plural": "Garments"
+        }
+      },
+      "products": {
+        "label": "Product results",
+        "fields": {
+          "label": "Collection essentials",
+          "loading": "Loading Collection...",
+          "empty": "No garments found matching the active filters in this collection.",
+          "button": "Reset Filters"
+        }
+      }
+    }
+  },
+  "pages": {
+    "global": {
+      "label": "Header & footer",
+      "path": "All pages",
+      "sections": {
+        "metadata": {
+          "label": "Site defaults",
+          "fields": {
+            "title": "Axivers | Premium Everyday Essentials — Sri Lanka",
+            "description": "Discover Axivers, a Sri Lankan premium lifestyle apparel brand focused on minimalist design, refined everyday comfort, and considered craftsmanship.",
+            "image": "/images/editorial-men-black.jpg",
+            "alt": "Axivers Elevated Essentials",
+            "skipLink": "Skip to content"
+          }
+        },
+        "header": {
+          "label": "Header",
+          "fields": {
+            "image": "/brand/axivers-logo-black-clean.png",
+            "alt": "Axivers",
+            "href": "/",
+            "homeLabel": "Axivers home",
+            "menu": "Open navigation",
+            "close": "Close navigation",
+            "mobileTitle": "Your everyday starts here"
+          }
+        },
+        "navigation": {
+          "label": "Main navigation",
+          "fields": {
+            "title": "Main navigation"
+          },
+          "items": [
+            {
+              "href": "/",
+              "label": "Home"
+            },
+            {
+              "href": "/shop",
+              "label": "Shop all"
+            },
+            {
+              "href": "/journal",
+              "label": "Journal"
+            },
+            {
+              "href": "/lookbook",
+              "label": "Lookbook"
+            },
+            {
+              "href": "/our-story",
+              "label": "About us"
+            },
+            {
+              "href": "/contact",
+              "label": "Contact"
+            }
+          ]
+        },
+        "mobileHelp": {
+          "label": "Mobile help links",
+          "fields": {},
+          "items": [
+            {
+              "label": "My account",
+              "href": "/account"
+            },
+            {
+              "label": "Track an order",
+              "href": "/track-order"
+            },
+            {
+              "label": "Size guide",
+              "href": "/size-guide"
+            },
+            {
+              "label": "Contact us",
+              "href": "/contact"
+            }
+          ]
+        },
+        "tools": {
+          "label": "Header actions",
+          "fields": {
+            "search": "Search garments",
+            "account": "My account",
+            "accountHref": "/account",
+            "bag": "Open shopping bag, {count} items"
+          }
+        },
+        "footer": {
+          "label": "Footer",
+          "fields": {}
+        },
+        "brand": {
+          "label": "Footer brand",
+          "fields": {
+            "image": "/brand/axivers-logo-black-clean.png",
+            "alt": "Axivers",
+            "href": "/",
+            "description": "Thoughtful essentials. Refined everyday comfort. Discover an everyday of your own.",
+            "location": "Colombo, Sri Lanka"
+          }
+        },
+        "social": {
+          "label": "Social links",
+          "fields": {},
+          "items": [
+            {
+              "label": "Instagram",
+              "href": "https://www.instagram.com/axivers.clothing/"
+            },
+            {
+              "label": "Facebook",
+              "href": "https://web.facebook.com/profile.php?id=61583403234776"
+            }
+          ]
+        },
+        "help": {
+          "label": "Help Center",
+          "fields": {
+            "title": "Help Center"
+          },
+          "items": [
+            {
+              "label": "Contact us",
+              "href": "/contact"
+            },
+            {
+              "label": "Size guide",
+              "href": "/size-guide"
+            },
+            {
+              "label": "Delivery information",
+              "href": "/shipping"
+            },
+            {
+              "label": "Returns & exchanges",
+              "href": "/returns"
+            },
+            {
+              "label": "Track your order",
+              "href": "/track-order"
+            },
+            {
+              "label": "FAQs",
+              "href": "/faq"
+            }
+          ]
+        },
+        "policy": {
+          "label": "Our Policies",
+          "fields": {
+            "title": "Our Policies"
+          },
+          "items": [
+            {
+              "label": "Privacy policy",
+              "href": "/privacy-policy"
+            },
+            {
+              "label": "Terms & conditions",
+              "href": "/terms-and-conditions"
+            },
+            {
+              "label": "Refund policy",
+              "href": "/refund-policy"
+            },
+            {
+              "label": "Care guide",
+              "href": "/care-guide"
+            },
+            {
+              "label": "About Axivers",
+              "href": "/our-story"
+            }
+          ]
+        },
+        "contact": {
+          "label": "Stay in touch",
+          "fields": {
+            "title": "Stay In Touch",
+            "description": "Questions about a piece, your fit, or what comes next? We're here to help.",
+            "button": "Talk to Axivers",
+            "href": "/contact",
+            "secondaryButton": "Explore our journal",
+            "secondaryHref": "/journal"
+          }
+        },
+        "bottom": {
+          "label": "Copyright",
+          "fields": {
+            "copyright": "© {year} Axivers Clothing (Pvt) Ltd. All rights reserved.",
+            "tagline": "Made in Sri Lanka. Own your axis."
+          }
+        }
+      }
+    },
+    "home": {
+      "label": "Home",
+      "path": "/",
+      "sections": {
+        "hero": {
+          "label": "Hero carousel",
+          "fields": {
+            "label": "Axivers collections",
+            "secondaryButton": "Our story",
+            "secondaryHref": "/our-story",
+            "note": "Thoughtfully made. Unmistakably Axivers.",
+            "previous": "Previous campaign",
+            "next": "Next campaign",
+            "dot": "Go to campaign {number}"
+          },
+          "items": [
+            {
+              "eyebrow": "THE SIGNATURE COLLECTION",
+              "title": "OWN YOUR",
+              "secondLine": "AXIS.",
+              "description": "Considered essentials. Confident silhouettes. Find the pieces that move through every day with you.",
+              "image": "/images/Urban Minimalist Fashion Duo.png",
+              "alt": "Axivers black and white essentials styled against an urban backdrop",
+              "button": "Shop the collection",
+              "href": "/shop"
+            },
+            {
+              "eyebrow": "EVERYDAY, ELEVATED",
+              "title": "LESS NOISE.",
+              "secondLine": "MORE YOU.",
+              "description": "Clean lines and an effortless fit. A fresh perspective on your everyday wardrobe.",
+              "image": "/images/Axivers Urban Luxury Duo.png",
+              "alt": "Axivers essentials styled in the city",
+              "button": "Explore new arrivals",
+              "href": "/collections/new-arrivals"
+            },
+            {
+              "eyebrow": "FROM SRI LANKA",
+              "title": "MADE FOR",
+              "secondLine": "YOUR DAY.",
+              "description": "From the first plan to the last stop. Discover your own way to wear Axivers.",
+              "image": "/images/Axivers Luxury City Duo.png",
+              "alt": "Two models wearing Axivers tees on a city street",
+              "button": "Explore the lookbook",
+              "href": "/lookbook"
+            }
+          ]
+        },
+        "benefits": {
+          "label": "Store benefits",
+          "fields": {
+            "label": "Shopping with Axivers"
+          },
+          "items": [
+            {
+              "icon": "delivery",
+              "title": "Islandwide Delivery",
+              "description": "Explore delivery options",
+              "href": "/shipping"
+            },
+            {
+              "icon": "ruler",
+              "title": "Find Your Fit",
+              "description": "Your size, made simple",
+              "href": "/size-guide"
+            },
+            {
+              "icon": "fabric",
+              "title": "Considered Fabrics",
+              "description": "Comfort in every detail",
+              "href": "/fabric-technology"
+            },
+            {
+              "icon": "support",
+              "title": "Here To Help",
+              "description": "Talk to the Axivers team",
+              "href": "/contact"
+            }
+          ]
+        },
+        "categories": {
+          "label": "Shop by collection",
+          "fields": {
+            "eyebrow": "FIND YOUR FIT",
+            "title": "Shop By Collection",
+            "button": "Explore all essentials",
+            "href": "/shop"
+          },
+          "items": [
+            {
+              "title": "Men",
+              "description": "Everyday confidence",
+              "image": "/images/Minimalist Axivers Studio Portrait.png",
+              "alt": "Men collection",
+              "href": "/collections/men"
+            },
+            {
+              "title": "Women",
+              "description": "Your own perspective",
+              "image": "/images/editorial-women-black.png",
+              "alt": "Women collection",
+              "href": "/collections/women"
+            },
+            {
+              "title": "Signature",
+              "description": "The original essential",
+              "image": "/images/flagship-tee-black.jpg",
+              "alt": "Signature collection",
+              "href": "/collections/flagship-piping"
+            },
+            {
+              "title": "Essentials",
+              "description": "Less, but better",
+              "image": "/images/Modern Portrait in White Tee.png",
+              "alt": "Essentials collection",
+              "href": "/collections/minimalist-essentials"
+            },
+            {
+              "title": "New Arrivals",
+              "description": "A fresh everyday",
+              "image": "/images/pdp_white_piping.jpg",
+              "alt": "New Arrivals collection",
+              "href": "/collections/new-arrivals"
+            }
+          ]
+        },
+        "arrivals": {
+          "label": "New Arrivals",
+          "fields": {
+            "eyebrow": "LATEST COLLECTION",
+            "title": "New Arrivals",
+            "button": "",
+            "href": "/shop",
+            "empty": "Our next essentials are on their way. Explore the lookbook while we get ready."
+          }
+        },
+        "marquee": {
+          "label": "Logo marquee",
+          "fields": {
+            "image": "/brand/axivers-logo-white-clean.png",
+            "alt": "Axivers",
+            "label": "Axivers brand showcase"
+          }
+        },
+        "wardrobe": {
+          "label": "Wardrobe stories",
+          "fields": {
+            "eyebrow": "DRESS FOR YOUR EVERYDAY",
+            "title": "Begin With What You Love",
+            "button": "Explore the lookbook",
+            "href": "/lookbook"
+          },
+          "items": [
+            {
+              "eyebrow": "LOOK 01",
+              "title": "Make it your own",
+              "description": "Everyday essentials. Endless possibilities.",
+              "image": "/images/Axivers Urban Luxury Duo.png",
+              "alt": "Axivers city styling",
+              "number": "",
+              "button": "Explore the collection",
+              "href": "/collections/men"
+            },
+            {
+              "eyebrow": "LOOK 02",
+              "title": "Keep it essential",
+              "description": "A signature for your everyday.",
+              "image": "/images/Minimalist Axivers Studio Portrait.png",
+              "alt": "The signature black Axivers tee",
+              "number": "",
+              "button": "Find your signature",
+              "href": "/collections/flagship-piping"
+            },
+            {
+              "eyebrow": "LOOK 03",
+              "title": "A fresh perspective",
+              "description": "Discover the latest additions to Axivers.",
+              "image": "",
+              "alt": "",
+              "number": "03",
+              "button": "Shop new arrivals",
+              "href": "/collections/new-arrivals"
+            }
+          ]
+        },
+        "featured": {
+          "label": "Featured Essentials",
+          "fields": {
+            "eyebrow": "THE AXIVERS EDIT",
+            "title": "Featured Essentials",
+            "button": "View all essentials",
+            "href": "/shop",
+            "empty": "Our next essentials are on their way. Explore the lookbook while we get ready."
+          }
+        },
+        "values": {
+          "label": "Brand values",
+          "fields": {
+            "eyebrow": "THE AXIVERS APPROACH",
+            "title": "Considered In Every Detail",
+            "description": "From the fabric to the finishing touch."
+          },
+          "items": [
+            {
+              "number": "01",
+              "title": "Feel the difference",
+              "description": "Our signature essential starts with 180 GSM mercerized cotton: a smooth feel and an easy, breathable drape.",
+              "button": "Meet the fabric",
+              "href": "/fabric-technology"
+            },
+            {
+              "number": "02",
+              "title": "Details with purpose",
+              "description": "A considered neckline, tipped cuffs, and a clean silhouette. Small details bring a familiar essential into focus.",
+              "button": "Explore the signature",
+              "href": "/product/flagship-tee-black"
+            },
+            {
+              "number": "03",
+              "title": "An everyday of your own",
+              "description": "Built around a simple idea: fewer distractions, more room for you. Get to know the story behind Axivers.",
+              "button": "Read our story",
+              "href": "/our-story"
+            }
+          ]
+        },
+        "compact": {
+          "label": "Everyday Favorites",
+          "fields": {
+            "eyebrow": "FIND YOUR NEXT ESSENTIAL",
+            "title": "Everyday Favorites",
+            "button": "View all essentials",
+            "href": "/shop",
+            "empty": "Our next essentials are on their way. Explore the lookbook while we get ready."
+          }
+        },
+        "statement": {
+          "label": "Brand statement",
+          "fields": {
+            "image": "/images/Axivers Luxury City Duo.png",
+            "alt": "Axivers essentials, worn in the city",
+            "caption": "Own your axis.",
+            "note": "Designed in Sri Lanka. Made for your everyday.",
+            "eyebrow": "GOOD THINGS, THOUGHTFULLY MADE",
+            "title": "Everyday Essentials.",
+            "secondLine": "A Different Standard.",
+            "description": "Comfort you feel. Details you notice. We start with the things that matter and bring them together in the signature Axivers essential.",
+            "button": "Discover the details",
+            "href": "/fabric-technology",
+            "secondaryButton": "Meet Axivers",
+            "secondaryHref": "/our-story"
+          },
+          "items": [
+            {
+              "text": "100% mercerized cotton with a smooth hand feel"
+            },
+            {
+              "text": "180 GSM fabric for an effortless everyday drape"
+            },
+            {
+              "text": "Considered collar and cuff finishing"
+            }
+          ]
+        },
+        "wordmarks": {
+          "label": "Brand wordmarks",
+          "fields": {
+            "label": "Our design principles"
+          },
+          "items": [
+            {
+              "text": "AXIVERS"
+            },
+            {
+              "text": "EVERYDAY"
+            },
+            {
+              "text": "CONSIDERED"
+            },
+            {
+              "text": "ESSENTIALS"
+            },
+            {
+              "text": "SRI LANKA"
+            },
+            {
+              "text": "OWN YOUR AXIS"
+            }
+          ]
+        },
+        "discovery": {
+          "label": "Journal highlights",
+          "fields": {
+            "eyebrow": "FROM THE JOURNAL",
+            "title": "Latest Stories & Inspiration",
+            "button": "View all stories",
+            "href": "/journal"
+          },
+          "items": [
+            {
+              "article": "the-art-of-mercerized-cotton",
+              "image": "/images/fabricbg.png",
+              "alt": "",
+              "button": "Read more"
+            },
+            {
+              "article": "how-to-style-minimalist-athletic-luxury",
+              "image": "/images/Urban Minimalist Fashion Duo.png",
+              "alt": "",
+              "button": "Read more"
+            },
+            {
+              "article": "made-in-sri-lanka-the-global-garment-hub",
+              "image": "/images/Axivers Luxury City Duo.png",
+              "alt": "",
+              "button": "Read more"
+            }
+          ]
+        },
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "",
+            "description": "",
+            "image": "",
+            "alt": ""
+          },
+          "enabled": false
+        }
+      }
+    },
+    "shop": {
+      "label": "Shop all",
+      "path": "/shop",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Shop All Garments — Axivers Athletic Luxury",
+            "description": "Browse the complete catalog of Axivers athletic luxury apparel, flagship piping crewnecks, minimalist tops, and technical activewear.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "intro": {
+          "label": "Page introduction",
+          "fields": {
+            "eyebrow": "An everyday of your own",
+            "title": "All essentials",
+            "description": "Find your fit. Make it your own. Thoughtful essentials, crafted in Sri Lanka."
+          }
+        },
+        "search": {
+          "label": "Search",
+          "fields": {
+            "label": "Search the collection",
+            "placeholder": "Search garments by name or fabric...",
+            "clear": "Clear"
+          }
+        },
+        "filters": {
+          "label": "Filters",
+          "fields": {
+            "categories": "Categories:",
+            "allCategories": "All essentials",
+            "size": "Size:",
+            "allSizes": "All",
+            "maxPrice": "Max Price:",
+            "priceLabel": "Maximum price in LKR",
+            "reset": "Clear all filters"
+          }
+        },
+        "sort": {
+          "label": "Sort",
+          "fields": {
+            "title": "Sort:",
+            "label": "Sort products",
+            "default": "Default",
+            "featured": "Featured First",
+            "low": "Price: Low to High",
+            "high": "Price: High to Low"
+          }
+        },
+        "products": {
+          "label": "Product results",
+          "fields": {
+            "label": "Shop essentials",
+            "loading": "Loading Products...",
+            "empty": "No garments found matching your current filter criteria.",
+            "button": "Reset Filters"
+          }
+        }
+      }
+    },
+    "products": {
+      "label": "Products",
+      "path": "/products",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Core Collection — Axivers Essentials",
+            "description": "Explore the Axivers Core Collection. Engineered athletic luxury garments crafted from 180 GSM Mercerized Cotton in Sri Lanka.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "intro": {
+          "label": "Page introduction",
+          "fields": {
+            "eyebrow": "An everyday of your own",
+            "title": "All essentials",
+            "description": "Find your fit. Make it your own. Thoughtful essentials, crafted in Sri Lanka."
+          }
+        },
+        "search": {
+          "label": "Search",
+          "fields": {
+            "label": "Search the collection",
+            "placeholder": "Search garments by name or fabric...",
+            "clear": "Clear"
+          }
+        },
+        "filters": {
+          "label": "Filters",
+          "fields": {
+            "categories": "Categories:",
+            "allCategories": "All essentials",
+            "size": "Size:",
+            "allSizes": "All",
+            "maxPrice": "Max Price:",
+            "priceLabel": "Maximum price in LKR",
+            "reset": "Clear all filters"
+          }
+        },
+        "sort": {
+          "label": "Sort",
+          "fields": {
+            "title": "Sort:",
+            "label": "Sort products",
+            "default": "Default",
+            "featured": "Featured First",
+            "low": "Price: Low to High",
+            "high": "Price: High to Low"
+          }
+        },
+        "products": {
+          "label": "Product results",
+          "fields": {
+            "label": "Shop essentials",
+            "loading": "Loading Products...",
+            "empty": "No garments found matching your current filter criteria.",
+            "button": "Reset Filters"
+          }
+        }
+      }
+    },
+    "collection-best-sellers": {
+      "label": "Best Sellers",
+      "path": "/collections/best-sellers",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Best Sellers — Axivers Most Coveted Garments",
+            "description": "Our most celebrated, highly requested essentials. Discover the Flagship Contrast Piping Crewneck, Heavyweight Boxy Tee, and signature athletic silhouettes.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "breadcrumb": {
+          "label": "Breadcrumb",
+          "fields": {
+            "button": "Home",
+            "href": "/",
+            "title": "Best Sellers"
+          }
+        },
+        "banner": {
+          "label": "Collection banner",
+          "fields": {
+            "badge": "Customer Favorites",
+            "title": "Best Sellers",
+            "tagline": "Most Celebrated. Tested & Proven.",
+            "description": "The foundational pieces our community returns to time and again. Enduring quality, timeless athletic proportions, and proven durability in real-world wear.",
+            "image": "/images/Urban Minimalist Fashion Duo.png",
+            "alt": "Best Sellers"
+          },
+          "enabled": false
+        }
+      },
+      "template": "collection"
+    },
+    "collection-flagship-piping": {
+      "label": "Signature Essential Collection",
+      "path": "/collections/flagship-piping",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Signature Essential Collection — Axivers Athletic Luxury",
+            "description": "The iconic Axivers Signature Crewneck Collection. Distinctive tipped ribbing with outer white stripe and contrasting gray collar, crafted from 180 GSM mercerized cotton.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "breadcrumb": {
+          "label": "Breadcrumb",
+          "fields": {
+            "button": "Home",
+            "href": "/",
+            "title": "Signature Essential Collection"
+          }
+        },
+        "banner": {
+          "label": "Collection banner",
+          "fields": {
+            "badge": "Signature Collection",
+            "title": "Signature Essential Collection",
+            "tagline": "Signature Detail. Precision Craftsmanship.",
+            "description": "Our defining silhouette. Masterfully engineered with contrasting gray rib-knit collar, outer-edge white tipped cuffs, and reflective metallic-gold branding on 180 GSM mercerized cotton.",
+            "image": "/images/editorial-pedestal-black.png",
+            "alt": "Signature Essential Collection"
+          },
+          "enabled": false
+        }
+      },
+      "template": "collection"
+    },
+    "collection-men": {
+      "label": "Men's Collection",
+      "path": "/collections/men",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Men's Collection — Axivers Athletic Luxury",
+            "description": "Explore the Axivers Men's Collection. Engineered with an athletic drape, tailored shoulder lines, and our signature 180 GSM mercerized cotton for refined everyday comfort.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "breadcrumb": {
+          "label": "Breadcrumb",
+          "fields": {
+            "button": "Home",
+            "href": "/",
+            "title": "Men's Collection"
+          }
+        },
+        "banner": {
+          "label": "Collection banner",
+          "fields": {
+            "badge": "Men's Apparel",
+            "title": "Men's Collection",
+            "tagline": "Tailored Athletic Fit. Uncompromised Comfort.",
+            "description": "Engineered for the modern masculine silhouette. Clean through the torso with freedom across the chest and shoulders, crafted from 180 GSM mercerized cotton single jersey knit.",
+            "image": "/images/editorial-men-black.jpg",
+            "alt": "Men's Collection"
+          },
+          "enabled": false
+        }
+      },
+      "template": "collection"
+    },
+    "collection-minimalist-essentials": {
+      "label": "Minimalist Essentials",
+      "path": "/collections/minimalist-essentials",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Minimalist Essentials — Axivers Clothing",
+            "description": "Understated, everyday premium garments with clean silhouettes, refined details, and heavyweight combed cotton. Streetwear drape with architectural precision.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "breadcrumb": {
+          "label": "Breadcrumb",
+          "fields": {
+            "button": "Home",
+            "href": "/",
+            "title": "Minimalist Essentials"
+          }
+        },
+        "banner": {
+          "label": "Collection banner",
+          "fields": {
+            "badge": "Pure Essentials",
+            "title": "Minimalist Essentials",
+            "tagline": "Clean Lines. Unadorned Luxury.",
+            "description": "Architectural silhouettes focused on pure form and fabric density. Featuring 240 GSM combed cotton heavyweight boxy tees and unadorned crewnecks that hold their structure.",
+            "image": "/images/Modern Portrait in White Tee.png",
+            "alt": "Minimalist Essentials"
+          },
+          "enabled": false
+        }
+      },
+      "template": "collection"
+    },
+    "collection-new-arrivals": {
+      "label": "New Arrivals",
+      "path": "/collections/new-arrivals",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "New Arrivals — Axivers Latest Releases",
+            "description": "Discover the latest garment drops and seasonal releases from Axivers Clothing. New silhouettes in signature 60/40 cotton-modal and heavyweight combed cotton.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "breadcrumb": {
+          "label": "Breadcrumb",
+          "fields": {
+            "button": "Home",
+            "href": "/",
+            "title": "New Arrivals"
+          }
+        },
+        "banner": {
+          "label": "Collection banner",
+          "fields": {
+            "badge": "Seasonal Releases",
+            "title": "New Arrivals",
+            "tagline": "Fresh Drops. Contemporary Silhouettes.",
+            "description": "Explore the newest garments to emerge from our Colombo design studio. Fresh colorways, refined cuts, and limited seasonal runs engineered to elevate everyday wear.",
+            "image": "/images/HeroBg.png",
+            "alt": "New Arrivals"
+          },
+          "enabled": false
+        }
+      },
+      "template": "collection"
+    },
+    "collection-technical": {
+      "label": "Technical Garments",
+      "path": "/collections/technical",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Technical Garments — Axivers Athletic Performance",
+            "description": "Garments designed around comfort, breathability, and contemporary athletic lifestyles. Engineered with modal micro-knit yarns for moisture management and dynamic mobility.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "breadcrumb": {
+          "label": "Breadcrumb",
+          "fields": {
+            "button": "Home",
+            "href": "/",
+            "title": "Technical Garments"
+          }
+        },
+        "banner": {
+          "label": "Collection banner",
+          "fields": {
+            "badge": "Performance Knit",
+            "title": "Technical Garments",
+            "tagline": "High Performance. Seamless Athletic Drape.",
+            "description": "Textile engineering meets athletic luxury. Built with micro-mesh breathability, high yarn resilience, and thermoregulating modal fibers suited for active metropolitan life.",
+            "image": "/images/Axivers Luxury City Duo.png",
+            "alt": "Technical Garments"
+          },
+          "enabled": false
+        }
+      },
+      "template": "collection"
+    },
+    "collection-women": {
+      "label": "Women's Collection",
+      "path": "/collections/women",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Women's Collection — Axivers Athletic Luxury",
+            "description": "Discover the Axivers Women's Collection. Effortless silhouettes, cloud-soft modal drape, and minimalist design engineered for feminine form and all-day versatility.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "breadcrumb": {
+          "label": "Breadcrumb",
+          "fields": {
+            "button": "Home",
+            "href": "/",
+            "title": "Women's Collection"
+          }
+        },
+        "banner": {
+          "label": "Collection banner",
+          "fields": {
+            "badge": "Women's Apparel",
+            "title": "Women's Collection",
+            "tagline": "Effortless Drape. Cloud-Soft Hand Feel.",
+            "description": "Minimalist elegance designed for fluid movement. Featuring relaxed shoulder lines, refined necklines, and our proprietary cotton-modal textile that never clings.",
+            "image": "/images/cat-women-bg.png",
+            "alt": "Women's Collection"
+          },
+          "enabled": false
+        }
+      },
+      "template": "collection"
+    },
+    "product": {
+      "label": "Product detail",
+      "path": "/product/[slug]",
+      "sections": {
+        "unavailable": {
+          "label": "Unavailable product",
+          "fields": {
+            "description": "This product is no longer available.",
+            "button": "Back to shop",
+            "href": "/shop"
+          }
+        },
+        "breadcrumb": {
+          "label": "Breadcrumb",
+          "fields": {
+            "button": "Home",
+            "href": "/",
+            "secondaryButton": "Shop",
+            "secondaryHref": "/shop"
+          }
+        },
+        "gallery": {
+          "label": "Product gallery",
+          "fields": {
+            "fallbackImage": "/images/flagship-tee-black.jpg",
+            "alt": "{name} - View {number}",
+            "expand": "Expand product image",
+            "thumbnail": "View product image {number}"
+          }
+        },
+        "badges": {
+          "label": "Availability badges",
+          "fields": {
+            "preview": "Inaugural Release",
+            "soldOut": "Sold Out",
+            "inStock": "In Stock"
+          }
+        },
+        "zoom": {
+          "label": "Image zoom",
+          "fields": {
+            "button": "Click to Expand",
+            "label": "Expanded product image",
+            "close": "Close zoom"
+          }
+        },
+        "intro": {
+          "label": "Product heading",
+          "fields": {
+            "eyebrow": "Crafted in Sri Lanka • Athletic Luxury",
+            "title": "{name}",
+            "tagline": "{tagline}"
+          }
+        },
+        "price": {
+          "label": "Price & delivery",
+          "fields": {
+            "delivery": "Islandwide Delivery"
+          }
+        },
+        "description": {
+          "label": "Product description",
+          "fields": {
+            "description": "{description}"
+          }
+        },
+        "colors": {
+          "label": "Color options",
+          "fields": {
+            "label": "Color:"
+          }
+        },
+        "sizes": {
+          "label": "Size options",
+          "fields": {
+            "label": "Select Size:",
+            "button": "Size Guide"
+          }
+        },
+        "quantity": {
+          "label": "Quantity",
+          "fields": {
+            "decrease": "Decrease quantity",
+            "increase": "Increase quantity"
+          }
+        },
+        "purchase": {
+          "label": "Purchase button",
+          "fields": {
+            "button": "Add to Bag",
+            "soldOut": "Sold Out",
+            "adding": "Adding to Bag...",
+            "added": "Added to Shopping Bag",
+            "earlyAccess": "GET EARLY ACCESS FOR THIS SIZE",
+            "note": "Islandwide Sri Lanka delivery • Cash on Delivery & Bank Transfer available"
+          }
+        },
+        "fabric": {
+          "label": "Fabric specifications",
+          "fields": {
+            "title": "Fabric & Material Specification",
+            "specification": "Specification:",
+            "material": "Material:",
+            "origin": "Origin: Milled and assembled in Colombo, Sri Lanka."
+          }
+        },
+        "fit": {
+          "label": "Fit details",
+          "fields": {
+            "title": "Fit & Product Details",
+            "sizes": "Available Sizes:",
+            "colors": "Colorways:"
+          }
+        },
+        "care": {
+          "label": "Garment care",
+          "fields": {
+            "title": "Garment Care Guide"
+          }
+        },
+        "delivery": {
+          "label": "Delivery & exchanges",
+          "fields": {
+            "title": "Island-Wide Delivery & Exchanges",
+            "delivery": "Colombo Delivery: 1–2 business days. Outstation: 2–4 business days.",
+            "payments": "Payment Options: Cash on Delivery (COD), Bank Transfer, Visa / Mastercard.",
+            "rates": "Rates: Flat rate LKR 350.00. Free delivery on orders over LKR 10,000.00.",
+            "exchanges": "Exchanges: 7-day exchange window for unworn garments with tags intact."
+          }
+        },
+        "earlyAccess": {
+          "label": "Early access dialog",
+          "fields": {
+            "label": "Early access",
+            "eyebrow": "Inaugural Launch Registry",
+            "title": "Early Access for Size",
+            "close": "Close early access",
+            "description": "Register your email below to receive private release notification as soon as inventory for size {size} opens for ordering.",
+            "placeholder": "Enter your email address",
+            "button": "CONFIRM EARLY ACCESS",
+            "registered": "REGISTERED",
+            "success": "Thank you. You have been added to the priority notification list!"
+          }
+        },
+        "sizeGuide": {
+          "label": "Size guide dialog",
+          "fields": {
+            "label": "Size guide",
+            "eyebrow": "Axivers Sizing Specification",
+            "title": "Size Guide & Fit Profiles",
+            "close": "Close size guide",
+            "description": "Sizes confirmed: S, M, L, XL. Measure around the fullest part of your chest with a soft tape to choose your size.",
+            "size": "Size",
+            "fit": "Fit Description",
+            "chest": "Chest Recommendation",
+            "href": "/size-guide",
+            "button": "Open Full Size Guide",
+            "dismiss": "Close"
+          },
+          "items": [
+            {
+              "size": "S",
+              "fit": "Athletic Tailored",
+              "chest": "36 – 38 in / 91 – 96 cm"
+            },
+            {
+              "size": "M",
+              "fit": "Athletic Tailored",
+              "chest": "39 – 41 in / 99 – 104 cm"
+            },
+            {
+              "size": "L",
+              "fit": "Athletic Tailored",
+              "chest": "42 – 44 in / 106 – 111 cm"
+            },
+            {
+              "size": "XL",
+              "fit": "Athletic Tailored",
+              "chest": "45 – 47 in / 114 – 119 cm"
+            }
+          ]
+        },
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "",
+            "description": "",
+            "image": "",
+            "alt": ""
+          },
+          "enabled": false
+        }
+      }
+    },
+    "shopping": {
+      "label": "Product cards, sliders & quick add",
+      "path": "Shared components",
+      "sections": {
+        "slider": {
+          "label": "Slider controls",
+          "fields": {
+            "singular": "item",
+            "plural": "items",
+            "previous": "Previous items in {label}",
+            "next": "Next items in {label}",
+            "instructions": "{label}. Scroll horizontally or use the previous and next buttons.",
+            "position": "{number} of {count}"
+          }
+        },
+        "card": {
+          "label": "Product card",
+          "fields": {
+            "title": "{name}",
+            "view": "View",
+            "options": "View options for {name}",
+            "choose": "Choose size for {name}"
+          }
+        },
+        "images": {
+          "label": "Product images",
+          "fields": {
+            "fallbackImage": "/images/flagship-tee-black.jpg",
+            "alt": "{name}",
+            "secondaryAlt": "{name} alternate view"
+          }
+        },
+        "badge": {
+          "label": "Product badges",
+          "fields": {
+            "soldOut": "Sold out",
+            "new": "New",
+            "bestSeller": "Best Seller",
+            "default": "Essential"
+          }
+        },
+        "price": {
+          "label": "Product price",
+          "fields": {}
+        },
+        "quickAdd": {
+          "label": "Quick add dialog",
+          "fields": {
+            "label": "Choose your size and color",
+            "close": "Close product options",
+            "preview": "Limited Preview",
+            "fallbackImage": "/images/flagship-tee-black.jpg",
+            "alt": "{name}",
+            "category": "{category}",
+            "title": "{name}",
+            "details": "View full product details"
+          }
+        },
+        "options": {
+          "label": "Quick add options",
+          "fields": {
+            "size": "Select Size:",
+            "color": "Color:"
+          }
+        },
+        "purchase": {
+          "label": "Quick add button",
+          "fields": {
+            "button": "Add to Bag",
+            "soldOut": "Sold Out",
+            "adding": "Adding to Bag...",
+            "added": "Added to Bag ✓"
+          }
+        }
+      }
+    },
+    "search": {
+      "label": "Search dialog",
+      "path": "Shared dialog",
+      "sections": {
+        "search": {
+          "label": "Search field",
+          "fields": {
+            "title": "Search the collection",
+            "label": "Search garments",
+            "placeholder": "Search garments by name, fabric, or collection...",
+            "clear": "Clear",
+            "close": "Close search"
+          }
+        },
+        "suggestions": {
+          "label": "Suggested collections",
+          "fields": {
+            "title": "Suggested Collections"
+          },
+          "items": [
+            {
+              "label": "Signature Essential",
+              "href": "/product/flagship-tee-black"
+            },
+            {
+              "label": "Men's Collection",
+              "href": "/collections/men"
+            },
+            {
+              "label": "Mercerized Cotton",
+              "href": "/fabric-technology"
+            },
+            {
+              "label": "Our Story",
+              "href": "/our-story"
+            },
+            {
+              "label": "Lookbook",
+              "href": "/lookbook"
+            }
+          ]
+        },
+        "results": {
+          "label": "Search results",
+          "fields": {
+            "title": "Results ({count})",
+            "button": "View",
+            "fallback": "Essential",
+            "fallbackImage": "/images/flagship-tee-black.jpg"
+          }
+        },
+        "empty": {
+          "label": "Empty search",
+          "fields": {
+            "title": "No garments found for “{query}”",
+            "description": "Try searching for \"Crewneck\", \"Mercerized\", or \"Onyx Black\"."
+          }
+        }
+      }
+    },
+    "our-story": {
+      "label": "Our story",
+      "path": "/our-story",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Our Story — Crafted with Purpose. Designed for Everyday.",
+            "description": "Discover the vision behind Axivers Clothing (Pvt) Ltd. Founded in Colombo, Sri Lanka to create globally competitive everyday apparel through minimalist design and precision craftsmanship.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "hero": {
+          "label": "Story hero",
+          "fields": {
+            "image": "/images/editorial-men-black.jpg",
+            "alt": "Axivers Brand Story",
+            "location": "Colombo, Sri Lanka",
+            "eyebrow": "Own Your Axis",
+            "title": "Crafted with Purpose.",
+            "secondLine": "Designed for Everyday.",
+            "description": "Axivers was created around a simple belief: the essentials we wear every day deserve thoughtful design, considered materials, and exceptional attention to detail."
+          }
+        },
+        "origin": {
+          "label": "Origin",
+          "fields": {
+            "eyebrow": "Origin & Foundation",
+            "title": "Elevated Essentials, Defined",
+            "description": "Axivers Clothing (Pvt) Ltd was founded in Colombo with a focused ambition: to bridge minimalist contemporary fashion aesthetics with the precision engineering of Sri Lankan apparel craftsmanship.",
+            "paragraph": "We reject the cycle of generic fast-fashion and excessive decoration. Instead, we channel our creative focus into perfecting everyday wardrobe foundations — garments defined by considered silhouettes, refined textile choices, and lasting construction integrity.",
+            "image": "/images/flagship-tee-black.jpg",
+            "alt": "Axivers Garment Craftsmanship"
+          }
+        },
+        "philosophy": {
+          "label": "Philosophy",
+          "fields": {
+            "eyebrow": "Brand Philosophy",
+            "title": "Own Your Axis",
+            "description": "An axis is a center of balance, rotation, and purpose. “Own Your Axis” represents self-assurance, clarity, and intentional living. When your wardrobe foundations fit impeccably and feel exceptional, you move through your everyday pursuits with natural poise."
+          }
+        },
+        "vision": {
+          "label": "Vision",
+          "fields": {
+            "eyebrow": "Our Long-Term Vision",
+            "title": "Internationally Competitive",
+            "description": "Our vision is to build an apparel brand originating in Sri Lanka that stands shoulder-to-shoulder with global minimalist labels. We measure progress not through rapid volume expansion, but through the uncompromising quality of each garment we release."
+          }
+        },
+        "craft": {
+          "label": "Craftsmanship",
+          "fields": {
+            "image": "/images/editorial-pedestal-black.png",
+            "alt": "Precision Craftsmanship",
+            "eyebrow": "Ethical Pedigree",
+            "title": "Sri Lankan Craftsmanship",
+            "description": "Sri Lanka is internationally renowned for producing apparel of exceptional technical precision for the world’s leading lifestyle and luxury brands, while upholding respected labor standards and responsible manufacturing methods.",
+            "paragraph": "Axivers brings that technical expertise directly to our community. Every garment is cut, assembled, and finished by skilled apparel technicians who treat construction consistency as a matter of pride."
+          }
+        },
+        "journey": {
+          "label": "Journey",
+          "fields": {
+            "eyebrow": "The Journey Ahead",
+            "title": "Experience The Collection",
+            "description": "We are beginning our journey with a single, thoroughly considered flagship piece — the Men’s Crewneck T-Shirt in 180 GSM mercerized cotton. We invite you to experience the difference thoughtful design makes.",
+            "href": "/shop",
+            "button": "Explore Collection",
+            "secondaryHref": "/fabric-technology",
+            "secondaryButton": "Fabric & Craftsmanship"
+          }
+        }
+      }
+    },
+    "lookbook": {
+      "label": "Lookbook",
+      "path": "/lookbook",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Lookbook — Campaign Season 01",
+            "description": "Explore the Axivers Editorial Lookbook. Minimalist athletic luxury, contemporary silhouettes, and architectural restraint captured in motion.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "intro": {
+          "label": "Page introduction",
+          "fields": {
+            "eyebrow": "Editorial Series • Season 01",
+            "title": "The Axivers Lookbook",
+            "description": "An exploration of form, drape, and movement. Documenting everyday essentials refined through athletic luxury and precision Sri Lankan craftsmanship."
+          }
+        },
+        "looks": {
+          "label": "Lookbook gallery",
+          "fields": {},
+          "items": [
+            {
+              "title": "Athletic Tailored Silhouette",
+              "subtitle": "Men’s Flagship Crewneck — Onyx Black",
+              "image": "/images/editorial-men-black.jpg",
+              "alt": "Athletic Tailored Silhouette",
+              "specs": "180 GSM Mercerized Cotton • LKR 4,000.00",
+              "description": "Sculpted shoulder lines with a gentle athletic taper, worn with minimalist casual tailoring in contemporary charcoal surroundings.",
+              "button": "Garment Details",
+              "href": "/product/flagship-tee-black"
+            },
+            {
+              "title": "The Signature Essential (Flat Lay)",
+              "subtitle": "Front View — Onyx Black with Gold Accent",
+              "image": "/images/flagship-tee-black.jpg",
+              "alt": "The Signature Essential (Flat Lay)",
+              "specs": "Tipped Rib Sleeve Cuffs • Gray Rib Crewneck Collar",
+              "description": "Clean garment silhouette featuring contrasting gray rib collar, outer-edge tipped rib cuffs, and small centered reflective metallic-gold logo.",
+              "button": "Garment Details",
+              "href": "/product/flagship-tee-black"
+            },
+            {
+              "title": "Architectural Staging",
+              "subtitle": "Sculpted Monolith Display",
+              "image": "/images/editorial-pedestal-black.png",
+              "alt": "Architectural Staging",
+              "specs": "Monochrome Palette • Studio Lighting",
+              "description": "A celebration of fabric weight and drape against architectural dark stone, emphasizing the clean form of everyday essentials.",
+              "button": "Garment Details",
+              "href": "/product/flagship-tee-black"
+            },
+            {
+              "title": "Contemporary Editorial Styling",
+              "subtitle": "Minimalist Urban Context",
+              "image": "/images/editorial-women-black.png",
+              "alt": "Contemporary Editorial Styling",
+              "specs": "Effortless Drape • Minimalist Luxury",
+              "description": "Refined everyday comfort paired with relaxed tailoring, capturing the versatile character of Axivers foundations.",
+              "button": "Garment Details",
+              "href": "/product/flagship-tee-black"
+            },
+            {
+              "title": "Alternative White Colourway Study",
+              "subtitle": "Approved Revision Concept",
+              "image": "/images/flagship-tee-white.jpg",
+              "alt": "Alternative White Colourway Study",
+              "specs": "180 GSM Mercerized Cotton • Clean Metallic Gold Print",
+              "description": "A study in optic white jersey featuring the same reflective metallic-gold logo screen print. Planned for upcoming seasonal capsule releases.",
+              "button": "Garment Details",
+              "href": "/shop"
+            }
+          ]
+        },
+        "action": {
+          "label": "Collection link",
+          "fields": {
+            "title": "Own Your Axis",
+            "description": "Register for our private launch registry to receive invitations to inaugural small-batch releases.",
+            "href": "/shop",
+            "button": "Explore Collection"
+          }
+        }
+      }
+    },
+    "fabric-technology": {
+      "label": "Fabric technology",
+      "path": "/fabric-technology",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Fabric & Craftsmanship — Mercerized Cotton Innovation",
+            "description": "Discover the considered materials and construction behind Axivers everyday essentials. 180 GSM mercerized cotton, contrasting gray ribbing, tipped sleeve cuffs, and Sri Lankan craftsmanship.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "hero": {
+          "label": "Fabric hero",
+          "fields": {
+            "image": "/images/flagship-tee-black.jpg",
+            "alt": "Axivers Fabric & Craftsmanship",
+            "eyebrow": "Materials & Construction",
+            "title": "Refined from The Fibre.",
+            "description": "Discover the materials and considered construction behind Axivers everyday essentials."
+          }
+        },
+        "highlights": {
+          "label": "Material highlights",
+          "fields": {},
+          "items": [
+            {
+              "eyebrow": "Fiber Base",
+              "title": "100% Mercerized Cotton",
+              "description": "Long-staple combed cotton treated to maximize surface smoothness, tensile strength, and color depth."
+            },
+            {
+              "eyebrow": "Knit Weight",
+              "title": "180 GSM Single Jersey",
+              "description": "Optimized medium density that drapes cleanly without sheer transparency or unnecessary heat retention."
+            },
+            {
+              "eyebrow": "Origin",
+              "title": "Crafted in Sri Lanka",
+              "description": "Milled, tailored, and inspected in Colombo, upholding global apparel engineering benchmarks."
+            }
+          ]
+        },
+        "details": {
+          "label": "Construction details",
+          "fields": {
+            "title": "Construction Specifications & Material Story",
+            "description": "Documented design targets and material specifications for our inaugural flagship garment."
+          },
+          "items": [
+            {
+              "num": "01",
+              "title": "Mercerized Cotton",
+              "subtitle": "Surface Lustre & Smooth Hand Feel",
+              "desc": "The flagship Axivers T-shirt is crafted from 100% combed long-staple cotton subjected to precision mercerization. This specialized finishing process aligns the cellulose structure, removes protruding micro-fibers, and flattens the yarn profile. The result is a distinctly smooth hand feel, enriched dye depth, and a subtle natural lustre that elevates the garment beyond standard cotton jerseys.",
+              "highlight": "Engineered smooth surface with natural low-sheen finish"
+            },
+            {
+              "num": "02",
+              "title": "Fabric Weight (180 GSM)",
+              "subtitle": "Substantial Yet Breathable Single Jersey",
+              "desc": "At 180 grams per square meter (GSM), this single jersey knit strikes a calibrated balance between structural presence and warm-climate breathability. It provides an opaque, clean drape along the body without feeling excessively heavy, stiff, or trapping unnecessary heat.",
+              "highlight": "180 GSM single jersey: non-sheer drape without excessive weight"
+            },
+            {
+              "num": "03",
+              "title": "Silhouette and Drape",
+              "subtitle": "Refined Everyday Fit, Not Boxy Streetwear",
+              "desc": "Designed around contemporary athletic-luxury proportions rather than an exaggeratedly oversized or heavy streetwear cut. The shoulder seam is tailored cleanly to sit at the natural acromion point, tapering gently through the torso to provide a relaxed yet composed silhouette.",
+              "highlight": "Sculpted athletic luxury drape designed for daily confidence"
+            },
+            {
+              "num": "04",
+              "title": "Collar Construction",
+              "subtitle": "Contrasting Gray Rib with Spandex Recovery",
+              "desc": "The crewneck collar features a contrasting premium gray rib-knit in a 1×1 or 2×2 construction, fortified with 3–5% spandex. This structural blend ensures immediate shape recovery after wear and laundering, preventing the unsightly collar ripples commonly found in mass-market tees.",
+              "highlight": "3–5% spandex collar integration for enduring shape retention"
+            },
+            {
+              "num": "05",
+              "title": "Signature Sleeve Detail",
+              "subtitle": "Yarn-Dyed Tipped Ribbing with Outer White Stripe",
+              "desc": "The sleeve cuffs feature premium black yarn-dyed tipped ribbing with a single crisp white stripe engineered strictly at the absolute outer edge of each cuff. Unlike manually inserted piping, this yarn-dyed construction lies completely flat against the arm without stiffness or interior bulk.",
+              "highlight": "Crisp white outer stripe on tipped ribbing; no inserted piping"
+            },
+            {
+              "num": "06",
+              "title": "Branding and Finishing",
+              "subtitle": "Reflective Metallic-Gold Screen Print & Tagless Marking",
+              "desc": "Chest branding features the exact lowercase \"axivers\" wordmark rendered in a restrained, small metallic-gold reflective screen print. Inside the neck, a tagless heat-transfer label provides verified size and care information, eliminating friction against the nape of the neck.",
+              "highlight": "Metallic-gold reflective print & tagless interior comfort"
+            },
+            {
+              "num": "07",
+              "title": "Sri Lankan Craftsmanship",
+              "subtitle": "Ethical Engineering & Global Pedigree",
+              "desc": "Axivers garments are engineered and manufactured in Colombo, Sri Lanka. Sri Lanka’s apparel industry is celebrated internationally for ethical manufacturing practices, progressive labor standards, and technical garment mastery for leading world luxury houses.",
+              "highlight": "Made in Sri Lanka, global quality standards"
+            }
+          ]
+        },
+        "action": {
+          "label": "Discover more",
+          "fields": {
+            "title": "Experience Considered Quality",
+            "description": "Discover how considered construction and refined materials redefine your everyday wardrobe.",
+            "href": "/product/flagship-tee-black",
+            "button": "View Flagship Garment",
+            "secondaryHref": "/our-story",
+            "secondaryButton": "Our Story"
+          }
+        }
+      }
+    },
+    "journal": {
+      "label": "Journal",
+      "path": "/journal",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Journal — Axivers Editorial & Fashion Stories",
+            "description": "Read the Axivers Journal. Insights into fabric technology, style guides, behind the brand in Colombo, and product craftsmanship stories.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "intro": {
+          "label": "Page introduction",
+          "fields": {
+            "eyebrow": "Axivers Editorial Magazine",
+            "title": "The Axivers Journal",
+            "description": "Essays on textile engineering, athletic luxury aesthetics, and behind-the-scenes craftsmanship from our Colombo studio."
+          }
+        },
+        "featured": {
+          "label": "Featured article",
+          "fields": {
+            "button": "Read Article"
+          }
+        },
+        "recent": {
+          "label": "Recent stories",
+          "fields": {
+            "title": "Recent Articles & Guides",
+            "countLabel": "Stories",
+            "button": "Continue Reading"
+          }
+        }
+      }
+    },
+    "article-the-art-of-mercerized-cotton": {
+      "label": "The Art of 180 GSM Mercerized Cotton: Redefining Everyday Essentials",
+      "path": "/journal/the-art-of-mercerized-cotton",
+      "sections": {
+        "back": {
+          "label": "Back link",
+          "fields": {
+            "href": "/journal",
+            "button": "Back to Journal"
+          }
+        },
+        "header": {
+          "label": "Article heading",
+          "fields": {
+            "category": "Fabric & Technology",
+            "readTime": "4 min read",
+            "publishedAt": "October 2026",
+            "title": "The Art of 180 GSM Mercerized Cotton: Redefining Everyday Essentials",
+            "excerpt": "Mercerization is a specialized finishing treatment that alters the molecular structure of cotton cellulose. Here is why it elevates our 180 GSM single jersey into an enduring everyday luxury."
+          }
+        },
+        "cover": {
+          "label": "Cover",
+          "fields": {
+            "image": "/images/flagship-tee-black.jpg",
+            "alt": "The Art of 180 GSM Mercerized Cotton: Redefining Everyday Essentials"
+          }
+        },
+        "body": {
+          "label": "Article body",
+          "fields": {
+            "lead": "In developing the inaugural Axivers flagship crewneck, conventional cotton simply did not deliver the level of luster, structural recovery, and smooth hand-feel our design philosophy demanded.",
+            "quote": "“Mercerized cotton represents the intersection of natural fiber comfort and meticulous textile finishing.”"
+          },
+          "items": [
+            {
+              "text": "Pure 100% long-staple cotton is treated under controlled tension in an alkaline bath during the mercerization process. This round-shapes the natural kidney-bean cross-section of cotton fibers and un-twists their natural convolutions."
+            },
+            {
+              "text": "The optical result is a distinctive, refined surface sheen that reflects ambient light uniformly, bringing deep chromatic depth to our solid Onyx Black knit."
+            },
+            {
+              "text": "At 180 GSM, the single jersey knit achieves an ideal balance: substantial enough to drape cleanly over the torso without clinging, yet breathable and fluid for warm tropical and metropolitan environments alike."
+            },
+            {
+              "text": "Unlike synthetic coatings that wash off over time, mercerization is a permanent structural enhancement that preserves the garment’s lustrous appearance and tactile softness."
+            }
+          ]
+        },
+        "related": {
+          "label": "Related product",
+          "fields": {
+            "title": "Featured In This Article",
+            "productSlug": "flagship-tee-black",
+            "button": "View Garment"
+          }
+        },
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "",
+            "description": "",
+            "image": "",
+            "alt": ""
+          },
+          "enabled": false
+        }
+      }
+    },
+    "article-how-to-style-minimalist-athletic-luxury": {
+      "label": "Modern Silhouette Guide: How to Style Athletic Luxury Essentials",
+      "path": "/journal/how-to-style-minimalist-athletic-luxury",
+      "sections": {
+        "back": {
+          "label": "Back link",
+          "fields": {
+            "href": "/journal",
+            "button": "Back to Journal"
+          }
+        },
+        "header": {
+          "label": "Article heading",
+          "fields": {
+            "category": "Style Guides",
+            "readTime": "3 min read",
+            "publishedAt": "October 2026",
+            "title": "Modern Silhouette Guide: How to Style Athletic Luxury Essentials",
+            "excerpt": "From tailoring to drape, mastering monochrome athletic luxury requires understanding proportions, subtle accents, and restrained silhouettes."
+          }
+        },
+        "cover": {
+          "label": "Cover",
+          "fields": {
+            "image": "/images/editorial-men-black.jpg",
+            "alt": "Modern Silhouette Guide: How to Style Athletic Luxury Essentials"
+          }
+        },
+        "body": {
+          "label": "Article body",
+          "fields": {
+            "lead": "Athletic luxury is not sportswear. It is the art of applying high-grade tailoring principles and ergonomic comfort to clean, elevated everyday silhouettes.",
+            "quote": "“True luxury speaks quietly. When the silhouette and textile are considered, simplicity commands the room.”"
+          },
+          "items": [
+            {
+              "text": "When dressing in monochrome palettes like Onyx Black, visual interest comes from textural contrast, precise ribbing, and subtle finishing details rather than loud logos."
+            },
+            {
+              "text": "Pair our Signature Crewneck with relaxed tailored trousers, raw denim, or structured shorts. The contrasting gray rib-knit collar anchors the neckline, while the tipped ribbing on the sleeve cuffs provides an intentional flash of clean white contrast at the outer hem."
+            },
+            {
+              "text": "For layering, the refined 180 GSM weight sits smoothly under unstructured blazers or overshirts without adding unnecessary bulk around the arms or chest."
+            }
+          ]
+        },
+        "related": {
+          "label": "Related product",
+          "fields": {
+            "title": "Featured In This Article",
+            "productSlug": "flagship-tee-black",
+            "button": "View Garment"
+          }
+        },
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "",
+            "description": "",
+            "image": "",
+            "alt": ""
+          },
+          "enabled": false
+        }
+      }
+    },
+    "article-made-in-sri-lanka-the-global-garment-hub": {
+      "label": "Behind the Brand: Why Colombo is the Hidden Epicenter of Modern Fashion",
+      "path": "/journal/made-in-sri-lanka-the-global-garment-hub",
+      "sections": {
+        "back": {
+          "label": "Back link",
+          "fields": {
+            "href": "/journal",
+            "button": "Back to Journal"
+          }
+        },
+        "header": {
+          "label": "Article heading",
+          "fields": {
+            "category": "Behind the Brand",
+            "readTime": "5 min read",
+            "publishedAt": "October 2026",
+            "title": "Behind the Brand: Why Colombo is the Hidden Epicenter of Modern Fashion",
+            "excerpt": "Sri Lanka has long engineered technical garments for the world’s most prestigious athletic labels. Axivers brings that caliber directly home."
+          }
+        },
+        "cover": {
+          "label": "Cover",
+          "fields": {
+            "image": "/images/editorial-pedestal-black.png",
+            "alt": "Behind the Brand: Why Colombo is the Hidden Epicenter of Modern Fashion"
+          }
+        },
+        "body": {
+          "label": "Article body",
+          "fields": {
+            "lead": "For over four decades, Sri Lanka has been quietly revered across international fashion capitals as the gold standard for high-end apparel engineering.",
+            "quote": "“Our ambition is to prove that Sri Lankan craftsmanship can set the benchmark for elevated everyday apparel worldwide.”"
+          },
+          "items": [
+            {
+              "text": "Global leaders in athletic luxury and designer fashion choose Sri Lankan facilities because of our country’s technical knitting precision, ethical manufacturing standards, and skilled artisan workforce."
+            },
+            {
+              "text": "Axivers Clothing (Pvt) Ltd was founded to bring that world-class capability directly to the forefront under an independent Sri Lankan luxury label. By conducting product development, precision cutting, and assembly in Colombo, we maintain rigorous oversight of every stitch line, seam tension, and trim placement."
+            },
+            {
+              "text": "Our artisans take pride in crafting garments that rival the benchmark quality of international fashion capitals, proudly carrying the identification: Made in Sri Lanka."
+            }
+          ]
+        },
+        "related": {
+          "label": "Related product",
+          "fields": {
+            "title": "Featured In This Article",
+            "productSlug": "flagship-tee-black",
+            "button": "View Garment"
+          }
+        },
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "",
+            "description": "",
+            "image": "",
+            "alt": ""
+          },
+          "enabled": false
+        }
+      }
+    },
+    "article-anatomy-of-the-signature-cuff": {
+      "label": "Product Story: The Anatomy of Our Signature Tipped Sleeve & Rib Collar",
+      "path": "/journal/anatomy-of-the-signature-cuff",
+      "sections": {
+        "back": {
+          "label": "Back link",
+          "fields": {
+            "href": "/journal",
+            "button": "Back to Journal"
+          }
+        },
+        "header": {
+          "label": "Article heading",
+          "fields": {
+            "category": "Product Stories",
+            "readTime": "3 min read",
+            "publishedAt": "September 2026",
+            "title": "Product Story: The Anatomy of Our Signature Tipped Sleeve & Rib Collar",
+            "excerpt": "A deep dive into why our master blueprint specifies yarn-dyed tipped ribbing with an outer-edge white stripe and spandex-reinforced crewneck collar."
+          }
+        },
+        "cover": {
+          "label": "Cover",
+          "fields": {
+            "image": "/images/editorial-women-black.png",
+            "alt": "Product Story: The Anatomy of Our Signature Tipped Sleeve & Rib Collar"
+          }
+        },
+        "body": {
+          "label": "Article body",
+          "fields": {
+            "lead": "A premium T-shirt lives or dies by its neckline and sleeve cuffs. Here is the engineering behind the Axivers flagship construction.",
+            "quote": "“Subtle design signatures require the most disciplined technical construction.”"
+          },
+          "items": [
+            {
+              "text": "Standard commercial T-shirt collars frequently stretch and lose their circular recovery after a few wears. To ensure resilience, our contrasting gray crewneck incorporates 3–5% spandex within the 1×1 rib construction, retaining its crisp frame around the collarbone throughout the garment’s lifespan."
+            },
+            {
+              "text": "On the sleeves, earlier prototypes tested manually inserted piping, which risked uneven tension. The master specification replaced this with yarn-dyed black ribbing featuring a crisp white stripe positioned strictly at the absolute outer edge of the cuff."
+            },
+            {
+              "text": "Knitted as a continuous tipped-rib element, this eliminates bulky internal seams, rests flush against the bicep, and provides a distinctive signature identity exclusive to Axivers."
+            }
+          ]
+        },
+        "related": {
+          "label": "Related product",
+          "fields": {
+            "title": "Featured In This Article",
+            "productSlug": "flagship-tee-black",
+            "button": "View Garment"
+          }
+        },
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "",
+            "description": "",
+            "image": "",
+            "alt": ""
+          },
+          "enabled": false
+        }
+      }
+    },
+    "care-guide": {
+      "label": "Care guide",
+      "path": "/care-guide",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Garment Care Guide — Preserving Mercerized Cotton Essentials",
+            "description": "Care guidelines for Axivers 180 GSM mercerized cotton garments. Washing, drying, and ironing recommendations to preserve print and collar shape.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "intro": {
+          "label": "Page introduction",
+          "fields": {
+            "eyebrow": "Garment Longevity Protocol",
+            "title": "Care & Maintenance",
+            "description": "Preserve the lustre, drape, and structural recovery of your 180 GSM mercerized cotton essentials with our recommended care practices."
+          }
+        },
+        "guide1": {
+          "label": "1. Machine Washing",
+          "fields": {
+            "title": "1. Machine Washing"
+          },
+          "items": [
+            {
+              "text": "Turn garments inside out prior to washing to protect the reflective metallic-gold chest print and outer ribbing."
+            },
+            {
+              "text": "Wash in cold water on a gentle cycle with similar dark colors."
+            },
+            {
+              "text": "Use mild liquid detergents free from optical brighteners and chlorine bleach."
+            },
+            {
+              "text": "Avoid overloading the drum to reduce unnecessary friction against the cotton fibers."
+            }
+          ]
+        },
+        "guide2": {
+          "label": "2. Drying Protocol",
+          "fields": {
+            "title": "2. Drying Protocol"
+          },
+          "items": [
+            {
+              "text": "Gently reshape the contrasting gray collar and tipped sleeve cuffs while the garment is damp."
+            },
+            {
+              "text": "Lay flat to dry in a shaded, well-ventilated area away from direct harsh sunlight."
+            },
+            {
+              "text": "Avoid high-heat machine tumble drying, which can subject cotton fibers and collar spandex to unnecessary stress."
+            },
+            {
+              "text": "Do not wring or twist wet garments forcefully."
+            }
+          ]
+        },
+        "guide3": {
+          "label": "3. Ironing & Steaming",
+          "fields": {
+            "title": "3. Ironing & Steaming"
+          },
+          "items": [
+            {
+              "text": "Garment steaming is recommended to release fabric creases naturally without pressing down on the single jersey knit."
+            },
+            {
+              "text": "If using a flat iron, use a low-to-medium heat setting."
+            },
+            {
+              "text": "Always iron the garment inside out, and never apply direct iron heat over the metallic-gold chest print or tagless inner label."
+            }
+          ]
+        },
+        "guide4": {
+          "label": "4. Wardrobe Storage",
+          "fields": {
+            "title": "4. Wardrobe Storage"
+          },
+          "items": [
+            {
+              "text": "Fold neatly and store in a cool, dry wardrobe."
+            },
+            {
+              "text": "If hanging, use wide contoured wooden or padded hangers to maintain the sculpted shoulder silhouette."
+            },
+            {
+              "text": "Avoid hanging damp garments on thin wire hangers."
+            }
+          ]
+        },
+        "fabric": {
+          "label": "Fabric notes",
+          "fields": {
+            "title": "Why Mercerized Cotton Behaves Differently",
+            "description": "Mercerization alters the cotton fiber from a kidney-bean cross section to an elliptical, lustrous profile. This finishing process naturally minimizes shrinkage and fiber piling, allowing your garment to retain its smooth hand feel for years when laundered according to these recommendations."
+          }
+        },
+        "contact": {
+          "label": "Contact support",
+          "fields": {
+            "description": "Have questions regarding stain treatment or garment care?",
+            "href": "/contact",
+            "button": "Contact Axivers Concierge"
+          }
+        }
+      }
+    },
+    "faq": {
+      "label": "FAQs",
+      "path": "/faq",
+      "sections": {
+        "intro": {
+          "label": "Page introduction",
+          "fields": {
+            "eyebrow": "Frequently Asked Questions",
+            "title": "Questions & Answers",
+            "description": "Find answers regarding our master textile specifications, initial launch, ordering procedures, and shipping policies."
+          }
+        },
+        "group1": {
+          "label": "Flagship Garment & Fabric",
+          "fields": {
+            "title": "Flagship Garment & Fabric"
+          },
+          "items": [
+            {
+              "question": "What is 180 GSM Mercerized Cotton?",
+              "answer": "Our flagship single jersey knit is crafted from 100% combed long-staple cotton treated through precision mercerization. This process flattens the yarn structure, removing micro-fuzz to create a silky, smooth surface texture, enhanced dye depth, and a fluid, breathable drape at a balanced 180 GSM weight."
+            },
+            {
+              "question": "What makes the collar construction distinctive?",
+              "answer": "The crewneck collar features a contrasting premium gray rib-knit in a 1×1 or 2×2 construction integrated with 3–5% spandex. This gives the collar structural shape recovery, ensuring the neckline lies flat and retains its shape wash after wash without rippling."
+            },
+            {
+              "question": "How are the sleeve cuffs detailed?",
+              "answer": "The cuffs feature black yarn-dyed tipped ribbing with a single crisp white stripe engineered strictly at the absolute outer edge of each cuff. It is seamlessly integrated without manually inserted piping, avoiding interior seam stiffness."
+            },
+            {
+              "question": "Where are Axivers essentials manufactured?",
+              "answer": "All Axivers garments are designed, cut, assembled, and inspected in Colombo, Sri Lanka—drawing upon the island’s world-class reputation for apparel engineering and ethical labor standards."
+            }
+          ]
+        },
+        "group2": {
+          "label": "Sizes & Fitting",
+          "fields": {
+            "title": "Sizes & Fitting"
+          },
+          "items": [
+            {
+              "question": "What sizes are available for the initial launch?",
+              "answer": "The initial flagship release is confirmed in S, M, L, and XL. Refer to our Size Guide for body measurement recommendations in centimetres."
+            },
+            {
+              "question": "How does the flagship T-shirt fit?",
+              "answer": "The garment is designed around a refined athletic luxury silhouette—tailored across the shoulders and upper chest with comfortable ease through the torso. It is not an exaggeratedly oversized or heavy streetwear cut."
+            }
+          ]
+        },
+        "group3": {
+          "label": "Orders & Launch Access",
+          "fields": {
+            "title": "Orders & Launch Access"
+          },
+          "items": [
+            {
+              "question": "How does the prelaunch early-access registry work?",
+              "answer": "Prior to public inventory release, customers can register their email on the product or launch sections. Registered members receive private notification as soon as inventory for their size is released for ordering."
+            },
+            {
+              "question": "How can I track my order once placed?",
+              "answer": "Once your order is verified and dispatched, you will receive an email and SMS confirmation containing your order reference number. You can check real-time progress on our Track Order page."
+            }
+          ]
+        },
+        "group4": {
+          "label": "Payments & Shipping",
+          "fields": {
+            "title": "Payments & Shipping"
+          },
+          "items": [
+            {
+              "question": "What payment methods are supported in Sri Lanka?",
+              "answer": "We accept Cash on Delivery (COD) across major postal codes in Sri Lanka, direct Bank Transfer, as well as Visa and Mastercard credit and debit cards."
+            },
+            {
+              "question": "What are the delivery timelines and charges?",
+              "answer": "Standard island-wide shipping is flat rate LKR 350.00. We offer complimentary free shipping on all orders valued above LKR 10,000.00. Delivery to Colombo and surrounding suburbs typically takes 1 to 2 business days; outstation regions take 2 to 4 business days."
+            },
+            {
+              "question": "What is your exchange policy?",
+              "answer": "We provide a 7-day exchange window for unworn, unwashed garments in their original condition with all branding and packaging intact."
+            }
+          ]
+        },
+        "contact": {
+          "label": "Contact support",
+          "fields": {
+            "description": "Have a question that is not addressed here?",
+            "href": "/contact",
+            "button": "Inquire Directly with Concierge"
+          }
+        },
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "",
+            "description": "",
+            "image": "",
+            "alt": ""
+          },
+          "enabled": false
+        }
+      }
+    },
+    "returns": {
+      "label": "Returns & exchanges",
+      "path": "/returns",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Returns & Exchanges — Axivers Assurance",
+            "description": "Axivers 7-day exchange policy. Learn about exchange conditions, garment condition requirements, and how to initiate a size exchange.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "intro": {
+          "label": "Page introduction",
+          "fields": {
+            "eyebrow": "Customer Assurance",
+            "title": "Returns & Exchanges",
+            "description": "We want you to feel complete confidence in your fit and fabric. If your size needs adjustment, our 7-day exchange window has you covered."
+          }
+        },
+        "steps": {
+          "label": "Exchange steps",
+          "fields": {
+            "label": "Step"
+          },
+          "items": [
+            {
+              "num": "01",
+              "title": "Verify Eligibility",
+              "desc": "Ensure your garment is within 7 calendar days of delivery, completely unworn, unwashed, and with original packaging intact."
+            },
+            {
+              "num": "02",
+              "title": "Notify Concierge",
+              "desc": "Email support@axivers.com with your order reference number, reason, and requested replacement size."
+            },
+            {
+              "num": "03",
+              "title": "Courier Pick-up",
+              "desc": "Our fulfillment team coordinates domestic courier routing to exchange the item at your door or designated return facility."
+            },
+            {
+              "num": "04",
+              "title": "Inspection & Resolution",
+              "desc": "Upon quality inspection at our Colombo facility, your replacement garment is dispatched promptly."
+            }
+          ]
+        },
+        "conditions": {
+          "label": "Conditions",
+          "fields": {
+            "title": "Exchange Conditions & Guidelines"
+          },
+          "items": [
+            {
+              "text": "Timeframe: Exchanges must be initiated within 7 calendar days from the date of recorded delivery."
+            },
+            {
+              "text": "Condition: Items must be in their original, unwashed, unworn condition with all original brand packaging intact."
+            },
+            {
+              "text": "Size Availability: If the requested replacement size is unavailable, our team will provide store credit or priority reservation for our next restock batch."
+            },
+            {
+              "text": "Defective Items: In the rare instance of a verified manufacturing flaw, Axivers provides an immediate free courier replacement."
+            }
+          ]
+        },
+        "contact": {
+          "label": "Contact support",
+          "fields": {
+            "description": "Ready to initiate an exchange or have questions?",
+            "href": "/contact",
+            "button": "Contact Axivers Concierge"
+          }
+        }
+      }
+    },
+    "shipping": {
+      "label": "Shipping",
+      "path": "/shipping",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Shipping & Delivery Policy — Axivers Island-Wide Service",
+            "description": "Learn about Axivers island-wide shipping across Sri Lanka. Estimated delivery timelines, rates, order processing, and Cash on Delivery availability.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "intro": {
+          "label": "Page introduction",
+          "fields": {
+            "eyebrow": "Fulfillment Protocol",
+            "title": "Shipping & Delivery",
+            "description": "We deliver island-wide across Sri Lanka with trusted domestic courier partners. Clear timelines, door-to-door delivery, and secure package fulfillment."
+          }
+        },
+        "regions": {
+          "label": "Delivery regions",
+          "fields": {},
+          "items": [
+            {
+              "eyebrow": "Region 01",
+              "title": "Colombo & Suburbs",
+              "duration": "1 – 2 Days",
+              "description": "Dispatched from our Colombo fulfillment center. Same-day or next-day courier routing for metropolitan areas."
+            },
+            {
+              "eyebrow": "Region 02",
+              "title": "Outstation Cities",
+              "duration": "2 – 3 Days",
+              "description": "Major provincial centers (Kandy, Galle, Kurunegala, Gampaha, Matara, Negombo, etc.)."
+            },
+            {
+              "eyebrow": "Region 03",
+              "title": "Remote Districts",
+              "duration": "3 – 4 Days",
+              "description": "Northern, Eastern, and remote highland regions serviced via registered domestic postal couriers."
+            }
+          ]
+        },
+        "rates": {
+          "label": "Shipping rates",
+          "fields": {
+            "title": "Shipping Rates & Free Delivery Policy"
+          },
+          "items": [
+            {
+              "title": "Standard Delivery Fee",
+              "description": "A flat fee of LKR 350.00 applies to domestic orders below our free shipping threshold. This covers secure poly-bagged packaging, courier handling, and tracking."
+            },
+            {
+              "title": "Free Shipping Threshold",
+              "description": "All domestic orders with a subtotal of LKR 10,000.00 or more qualify automatically for Free Delivery anywhere across Sri Lanka."
+            },
+            {
+              "title": "Cash on Delivery (COD)",
+              "description": "Cash on Delivery is available across 100% of serviceable domestic pin codes. Please prepare the exact cash amount for your delivery representative."
+            }
+          ]
+        },
+        "tracking": {
+          "label": "Tracking",
+          "fields": {
+            "title": "Tracking & Confirmation",
+            "description": "Once dispatched, you will receive your unique tracking reference via SMS and email. You can check live status directly on our {button} page.",
+            "button": "Track Order",
+            "href": "/track-order"
+          }
+        },
+        "contact": {
+          "label": "Contact support",
+          "fields": {
+            "description": "Have questions regarding an upcoming shipment or special delivery instruction?",
+            "href": "/contact",
+            "button": "Contact Axivers Concierge"
+          }
+        }
+      }
+    },
+    "size-guide": {
+      "label": "Size guide",
+      "path": "/size-guide",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Size & Measuring Guide — Axivers Essentials",
+            "description": "Axivers official size and measuring guide. Learn how to take accurate body measurements for S, M, L, and XL to ensure an athletic luxury drape.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "intro": {
+          "label": "Page introduction",
+          "fields": {
+            "eyebrow": "Fit & Sizing Specification",
+            "title": "Size & Fit Guide",
+            "description": "Axivers foundations are engineered with tailored athletic proportions. Follow our measurement recommendations below to find your intended fit."
+          }
+        },
+        "notice": {
+          "label": "Sizing notice",
+          "fields": {
+            "title": "Production Sizing Notice",
+            "description": "Initial production sizing is confirmed in S, M, L, and XL for our flagship Men’s Crewneck T-Shirt. Below are standard body measurement recommendations (in centimetres) to guide your size selection."
+          }
+        },
+        "chart": {
+          "label": "Measurement chart",
+          "fields": {
+            "title": "Recommended Body Measurements (Centimetres)",
+            "description": "Measure directly around your body for the intended athletic tailored fit.",
+            "label": "Centimetre Standard",
+            "size": "Size",
+            "chest": "Target Chest Circumference",
+            "shoulder": "Shoulder Breadth Reference",
+            "fit": "Intended Fit Character"
+          },
+          "items": [
+            {
+              "size": "S (Small)",
+              "chest": "91 – 96 cm",
+              "shoulder": "43 – 44 cm",
+              "fit": "Athletic Tailored"
+            },
+            {
+              "size": "M (Medium)",
+              "chest": "99 – 104 cm",
+              "shoulder": "45 – 46 cm",
+              "fit": "Athletic Tailored"
+            },
+            {
+              "size": "L (Large)",
+              "chest": "106 – 111 cm",
+              "shoulder": "47 – 48 cm",
+              "fit": "Athletic Tailored"
+            },
+            {
+              "size": "XL (Extra Large)",
+              "chest": "114 – 119 cm",
+              "shoulder": "49 – 50 cm",
+              "fit": "Athletic Tailored"
+            }
+          ]
+        },
+        "steps": {
+          "label": "How to measure",
+          "fields": {
+            "title": "How to Measure Accurately",
+            "description": "Use a flexible tape measure while standing in a relaxed, natural posture."
+          },
+          "items": [
+            {
+              "eyebrow": "Step 01",
+              "title": "Chest Measurement",
+              "description": "Wrap the measuring tape horizontally around the fullest part of your chest, keeping the tape level under your arms and across your shoulder blades."
+            },
+            {
+              "eyebrow": "Step 02",
+              "title": "Shoulder Width",
+              "description": "Measure straight across the back from the prominent bone tip of one shoulder (acromion) to the tip of the other shoulder."
+            },
+            {
+              "eyebrow": "Step 03",
+              "title": "Between Sizes?",
+              "description": "If your chest measurement falls on the borderline between two sizes, choose the smaller size for a clean athletic fit, or the larger size for a relaxed drape."
+            }
+          ]
+        },
+        "contact": {
+          "label": "Contact support",
+          "fields": {
+            "description": "Have questions regarding sizing or fit preference?",
+            "href": "/contact",
+            "button": "Contact Axivers Concierge"
+          }
+        }
+      }
+    },
+    "privacy-policy": {
+      "label": "Privacy policy",
+      "path": "/privacy-policy",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Privacy Policy — Axivers Clothing",
+            "description": "Axivers Clothing (Pvt) Ltd privacy policy. How we collect, use, and protect your personal information.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "intro": {
+          "label": "Page introduction",
+          "fields": {
+            "eyebrow": "Governance & Privacy",
+            "title": "Privacy Policy",
+            "description": "Axivers Clothing (Pvt) Ltd • Colombo, Sri Lanka"
+          }
+        },
+        "clause1": {
+          "label": "1. Information We Collect",
+          "fields": {
+            "title": "1. Information We Collect",
+            "description": "When you purchase garments from Axivers, register for early launch access, or submit concierge inquiries, we collect the necessary details you provide, including:"
+          },
+          "items": [
+            {
+              "text": "Recipient name and contact details (email address, mobile phone number)."
+            },
+            {
+              "text": "Delivery address details within Sri Lanka."
+            },
+            {
+              "text": "Size preferences and garment selection history."
+            }
+          ]
+        },
+        "clause2": {
+          "label": "2. How We Use Your Data",
+          "fields": {
+            "title": "2. How We Use Your Data",
+            "description": "We utilize customer data strictly for legitimate operational purposes:"
+          },
+          "items": [
+            {
+              "text": "Processing and delivering your garment orders."
+            },
+            {
+              "text": "Sending live delivery status and tracking updates."
+            },
+            {
+              "text": "Delivering priority invitations to launch-registry subscribers."
+            },
+            {
+              "text": "Facilitating size exchanges and customer care inquiries."
+            }
+          ]
+        },
+        "clause3": {
+          "label": "3. Data Protection & Confidentiality",
+          "fields": {
+            "title": "3. Data Protection & Confidentiality",
+            "description": "Axivers Clothing (Pvt) Ltd does not sell, rent, or trade your personal data. Recipient information is shared solely with licensed courier partners in Sri Lanka for delivery completion."
+          }
+        }
+      }
+    },
+    "terms-and-conditions": {
+      "label": "Terms & conditions",
+      "path": "/terms-and-conditions",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Terms & Conditions — Axivers Clothing",
+            "description": "Axivers Clothing (Pvt) Ltd general terms and conditions of purchase, sale, and website usage.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "intro": {
+          "label": "Page introduction",
+          "fields": {
+            "eyebrow": "Legal Agreement",
+            "title": "Terms & Conditions",
+            "description": "Axivers Clothing (Pvt) Ltd • Colombo, Sri Lanka"
+          }
+        },
+        "clause1": {
+          "label": "1. Scope & Acceptance",
+          "fields": {
+            "title": "1. Scope & Acceptance",
+            "description": "By accessing, browsing, or placing an order on axivers.com, you agree to be bound by these Terms and Conditions. These terms govern all purchases made through Axivers Clothing (Pvt) Ltd within Sri Lanka."
+          }
+        },
+        "clause2": {
+          "label": "2. Products, Pricing & Accuracy",
+          "fields": {
+            "title": "2. Products, Pricing & Accuracy",
+            "description": "We endeavor to describe the materials, construction details, and specifications of our garments with maximum fidelity. All prices are listed in Sri Lankan Rupees (LKR) without hidden surcharges. We reserve the right to correct typographical pricing discrepancies prior to order dispatch."
+          }
+        },
+        "clause3": {
+          "label": "3. Order Acceptance & Fulfillment",
+          "fields": {
+            "title": "3. Order Acceptance & Fulfillment",
+            "description": "Receipt of an electronic order confirmation does not constitute our final legal acceptance of an order. We reserve the right to decline or cancel orders in cases of stock limitations, unverified contact credentials, or unserviceable delivery locations."
+          }
+        },
+        "clause4": {
+          "label": "4. Intellectual Property",
+          "fields": {
+            "title": "4. Intellectual Property",
+            "description": "All trademarks, the lowercase \"axivers\" wordmark, garment designs, photographic assets, and editorial copy published on axivers.com are the exclusive intellectual property of Axivers Clothing (Pvt) Ltd. Any unauthorized reproduction or commercial mimicry is strictly prohibited."
+          }
+        }
+      }
+    },
+    "refund-policy": {
+      "label": "Refund policy",
+      "path": "/refund-policy",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Refund & Cancellation Policy — Axivers Clothing",
+            "description": "Axivers Clothing (Pvt) Ltd refund and exchange policy, eligibility requirements, and reimbursement procedure.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "intro": {
+          "label": "Page introduction",
+          "fields": {
+            "eyebrow": "Policy Terms",
+            "title": "Refund & Cancellation Policy",
+            "description": "Axivers Clothing (Pvt) Ltd • Colombo, Sri Lanka"
+          }
+        },
+        "clause1": {
+          "label": "1. 7-Day Exchange Window",
+          "fields": {
+            "title": "1. 7-Day Exchange Window",
+            "description": "We stand behind the construction and textile engineering of every Axivers garment. We provide a 7-day exchange window for all full-price garments to ensure you find your perfect fit."
+          }
+        },
+        "clause2": {
+          "label": "2. Circumstances for Monetary Refunds",
+          "fields": {
+            "title": "2. Circumstances for Monetary Refunds",
+            "description": "Monetary refunds are issued under the following verified conditions:"
+          },
+          "items": [
+            {
+              "text": "An item arrives with a confirmed manufacturing flaw verified by our inspection team."
+            },
+            {
+              "text": "An incorrect garment was shipped due to a fulfillment error and an exchange is unavailable."
+            },
+            {
+              "text": "An order cannot be fulfilled due to unforeseen inventory limitations."
+            }
+          ]
+        },
+        "clause3": {
+          "label": "3. Processing Timelines",
+          "fields": {
+            "title": "3. Processing Timelines",
+            "description": "Approved card refunds are processed back to the original issuing bank account within 5 to 10 business days. For orders paid via Bank Transfer or Cash on Delivery, refunds are remitted directly to the customer’s verified Sri Lankan bank account via CEFT transfer within 3 business days of quality inspection."
+          }
+        },
+        "contact": {
+          "label": "Contact support",
+          "fields": {
+            "href": "/contact",
+            "button": "Contact Support to Initiate a Refund"
+          }
+        }
+      }
+    },
+    "contact": {
+      "label": "Contact",
+      "path": "/contact",
+      "sections": {
+        "intro": {
+          "label": "Page introduction",
+          "fields": {
+            "eyebrow": "Customer Concierge",
+            "title": "Get in Touch",
+            "description": "Whether you have questions regarding our flagship release, sizing guidance, or corporate inquiries, our Colombo team is here to assist."
+          }
+        },
+        "company": {
+          "label": "Company details",
+          "fields": {
+            "title": "Company Details"
+          }
+        },
+        "email": {
+          "label": "Email inquiries",
+          "fields": {
+            "title": "Email Inquiries",
+            "href": "mailto:contact@axivers.com",
+            "button": "contact@axivers.com",
+            "secondaryHref": "mailto:support@axivers.com",
+            "secondaryButton": "support@axivers.com",
+            "description": "Inquiries are addressed within 24 business hours."
+          }
+        },
+        "hours": {
+          "label": "Hours",
+          "fields": {
+            "title": "Concierge Hours",
+            "hours": "Monday – Friday: 9:00 AM – 6:00 PM",
+            "timezone": "Sri Lanka Time: Asia/Colombo (UTC+05:30)"
+          }
+        },
+        "office": {
+          "label": "Headquarters",
+          "fields": {
+            "title": "Registered Headquarters",
+            "company": "Axivers Clothing (Pvt) Ltd",
+            "address": "Colombo, Western Province, Sri Lanka"
+          }
+        },
+        "social": {
+          "label": "Social channels",
+          "fields": {
+            "title": "Official Channels"
+          },
+          "items": [
+            {
+              "label": "Instagram",
+              "href": "https://www.instagram.com/axivers.clothing/"
+            },
+            {
+              "label": "Facebook",
+              "href": "https://web.facebook.com/profile.php?id=61583403234776"
+            },
+            {
+              "label": "LinkedIn",
+              "href": "https://www.linkedin.com/company/110519950"
+            }
+          ]
+        },
+        "help": {
+          "label": "Quick assistance",
+          "fields": {
+            "title": "Quick Assistance",
+            "description": "For sizing recommendations or delivery questions, please consult our guides:"
+          },
+          "items": [
+            {
+              "label": "Size Guide",
+              "href": "/size-guide"
+            },
+            {
+              "label": "Shipping Policy",
+              "href": "/shipping"
+            },
+            {
+              "label": "FAQ",
+              "href": "/faq"
+            }
+          ]
+        },
+        "form": {
+          "label": "Inquiry form",
+          "fields": {
+            "title": "Send an Inquiry",
+            "description": "Fill out the form below and our team will get back to you promptly.",
+            "name": "Full Name *",
+            "namePlaceholder": "Your name",
+            "email": "Email Address *",
+            "emailPlaceholder": "you@example.com",
+            "phone": "Phone Number (Optional)",
+            "phonePlaceholder": "0771234567",
+            "subject": "Subject",
+            "message": "Message *",
+            "messagePlaceholder": "How can our concierge team assist you?",
+            "button": "Submit Inquiry",
+            "submitting": "Sending Inquiry..."
+          }
+        },
+        "subjects": {
+          "label": "Inquiry subjects",
+          "fields": {},
+          "items": [
+            {
+              "label": "General Inquiries"
+            },
+            {
+              "label": "Sizing & Fit Advice"
+            },
+            {
+              "label": "Order Status / Delivery"
+            },
+            {
+              "label": "Corporate / Wholesale"
+            },
+            {
+              "label": "Editorial / Press"
+            }
+          ]
+        },
+        "success": {
+          "label": "Inquiry received",
+          "fields": {
+            "title": "Inquiry Received",
+            "description": "Thank you for contacting Axivers. A member of our team will review your message and reply via email.",
+            "button": "Send Another Message"
+          }
+        },
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "",
+            "description": "",
+            "image": "",
+            "alt": ""
+          },
+          "enabled": false
+        }
+      }
+    },
+    "account": {
+      "label": "Account",
+      "path": "/account",
+      "sections": {
+        "intro": {
+          "label": "Page introduction",
+          "fields": {
+            "eyebrow": "Customer Portal",
+            "title": "Axivers Client Account",
+            "description": "Access your order history, delivery status, and saved address information."
+          }
+        },
+        "lookup": {
+          "label": "Order lookup",
+          "fields": {
+            "title": "Quick Order Access",
+            "description": "Enter your order reference and registered phone number to view live fulfillment updates.",
+            "reference": "Order Reference Number *",
+            "referencePlaceholder": "e.g. AXV-84920",
+            "phone": "Registered Phone Number",
+            "phonePlaceholder": "e.g. 077 123 4567",
+            "button": "Lookup Order Details"
+          }
+        },
+        "privileges": {
+          "label": "Client privileges",
+          "fields": {
+            "title": "Client Services & Privileges"
+          },
+          "items": [
+            {
+              "text": "Priority dispatch for verified client accounts."
+            },
+            {
+              "text": "7-day instant doorstep exchange service in Colombo."
+            },
+            {
+              "text": "Invitations to limited-run 180 GSM mercerized cotton seasonal drops."
+            }
+          ]
+        },
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "",
+            "description": "",
+            "image": "",
+            "alt": ""
+          },
+          "enabled": false
+        }
+      }
+    },
+    "track-order": {
+      "label": "Track order",
+      "path": "/track-order",
+      "sections": {
+        "intro": {
+          "label": "Page introduction",
+          "fields": {
+            "eyebrow": "Order Status & Timeline",
+            "title": "Track Your Order",
+            "description": "Enter your order reference and registered phone number or email to view live fulfillment updates."
+          }
+        },
+        "lookup": {
+          "label": "Order lookup",
+          "fields": {
+            "order": "Order Number *",
+            "orderPlaceholder": "e.g. AXV-84920",
+            "phone": "Phone Number or Email *",
+            "phonePlaceholder": "0771234567 or email@domain.com",
+            "button": "Track",
+            "searching": "Searching...",
+            "loading": "Loading order tracker..."
+          }
+        },
+        "errors": {
+          "label": "Lookup messages",
+          "fields": {
+            "missing": "Please enter both your Order Number and Phone Number.",
+            "noMatch": "No matching order found. Please check your credentials.",
+            "failure": "Failed to locate order. Please try again."
+          }
+        },
+        "reference": {
+          "label": "Order reference",
+          "fields": {
+            "title": "Order Reference",
+            "date": "Placed on",
+            "payment": "Payment:",
+            "bank": "Bank Transfer",
+            "card": "PayHere",
+            "cash": "COD",
+            "status": "Status:"
+          }
+        },
+        "timeline": {
+          "label": "Fulfillment timeline",
+          "fields": {
+            "title": "Fulfillment Progress:",
+            "cancelled": "This order has been marked as Cancelled.",
+            "pending": "Pending",
+            "confirmed": "Confirmed",
+            "processing": "Processing",
+            "shipped": "Shipped",
+            "delivered": "Delivered"
+          }
+        },
+        "items": {
+          "label": "Ordered garments",
+          "fields": {
+            "title": "Ordered Garments ({count})",
+            "size": "Size:",
+            "quantity": "Qty:",
+            "unit": "each",
+            "fallbackImage": "/images/flagship-tee-black.jpg"
+          }
+        },
+        "destination": {
+          "label": "Delivery destination",
+          "fields": {
+            "title": "Delivery Destination",
+            "contact": "Contact:"
+          }
+        },
+        "summary": {
+          "label": "Order summary",
+          "fields": {
+            "subtotal": "Subtotal:",
+            "delivery": "Delivery Fee:",
+            "free": "FREE",
+            "total": "Total:"
+          }
+        },
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "",
+            "description": "",
+            "image": "",
+            "alt": ""
+          },
+          "enabled": false
+        }
+      }
+    },
+    "order-confirmation": {
+      "label": "Order confirmation",
+      "path": "/order-confirmation",
+      "sections": {
+        "intro": {
+          "label": "Page introduction",
+          "fields": {
+            "eyebrow": "Order Successfully Placed",
+            "title": "Thank You For Choosing Axivers",
+            "description": "Your order has been transmitted to our Colombo fulfillment studio. We are preparing your garment with considered craftsmanship."
+          }
+        },
+        "reference": {
+          "label": "Order reference",
+          "fields": {
+            "title": "Order Reference Number",
+            "description": "A confirmation SMS & email will be dispatched to your registered contact."
+          }
+        },
+        "actions": {
+          "label": "Order actions",
+          "fields": {
+            "track": "Track Live Status",
+            "href": "/shop",
+            "button": "Continue Shopping"
+          }
+        },
+        "loading": {
+          "label": "Loading",
+          "fields": {
+            "label": "Loading confirmation..."
+          }
+        },
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "",
+            "description": "",
+            "image": "",
+            "alt": ""
+          },
+          "enabled": false
+        }
+      }
+    },
+    "cart": {
+      "label": "Cart",
+      "path": "/cart",
+      "sections": {
+        "intro": {
+          "label": "Shopping bag heading",
+          "fields": {
+            "eyebrow": "Shopping Experience",
+            "title": "Your Shopping Bag",
+            "href": "/shop",
+            "button": "Continue Shopping"
+          }
+        },
+        "empty": {
+          "label": "Empty bag",
+          "fields": {
+            "title": "Your Shopping Bag is Empty",
+            "description": "Discover our signature 180 GSM mercerized cotton essentials and find your perfect fit.",
+            "href": "/shop",
+            "button": "Explore The Collection"
+          }
+        },
+        "progress": {
+          "label": "Free delivery progress",
+          "fields": {
+            "success": "🎉 You qualify for Free Island-Wide Delivery!",
+            "remaining": "Add {amount} more to qualify for Free Delivery",
+            "threshold": "Free Threshold:"
+          }
+        },
+        "items": {
+          "label": "Bag items",
+          "fields": {
+            "label": "Signature Essential",
+            "size": "Size:",
+            "color": "Color:",
+            "decrease": "Decrease quantity",
+            "increase": "Increase quantity",
+            "remove": "Remove item",
+            "clear": "Clear Shopping Bag",
+            "fallbackImage": "/images/flagship-tee-black.jpg"
+          }
+        },
+        "summary": {
+          "label": "Order summary",
+          "fields": {
+            "title": "Order Summary",
+            "subtotal": "Subtotal ({count} items)",
+            "delivery": "Island-Wide Delivery",
+            "free": "FREE",
+            "total": "Total"
+          }
+        },
+        "checkout": {
+          "label": "Checkout action",
+          "fields": {
+            "href": "/checkout",
+            "button": "Proceed to Checkout",
+            "description": "Cash on Delivery, Bank Transfer & Card options available during checkout."
+          }
+        },
+        "registry": {
+          "label": "Launch registry",
+          "fields": {
+            "href": "/#early-access",
+            "button": "Join Launch Registry",
+            "description": "Axivers is currently in launch preview mode. Register for early access notification."
+          }
+        },
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "",
+            "description": "",
+            "image": "",
+            "alt": ""
+          },
+          "enabled": false
+        }
+      }
+    },
+    "checkout": {
+      "label": "Checkout",
+      "path": "/checkout",
+      "sections": {
+        "intro": {
+          "label": "Checkout heading",
+          "fields": {
+            "eyebrow": "Axivers Storefront",
+            "title": "Checkout"
+          }
+        },
+        "paused": {
+          "label": "Pre-launch notice",
+          "fields": {
+            "description": "Pre-Launch Mode: Direct online ordering is currently paused while our inaugural release allocation is being finalized.",
+            "href": "/#early-access",
+            "button": "Join Launch Registry"
+          }
+        },
+        "empty": {
+          "label": "Empty checkout",
+          "fields": {
+            "description": "Your shopping bag is empty. Please add items before checking out.",
+            "href": "/shop",
+            "button": "Explore Collection"
+          }
+        },
+        "shipping": {
+          "label": "Shipping information",
+          "fields": {
+            "title": "Shipping Information",
+            "name": "Full Name *",
+            "namePlaceholder": "e.g. Kasun Perera",
+            "phone": "Phone Number *",
+            "phonePlaceholder": "0771234567",
+            "email": "Email Address",
+            "emailPlaceholder": "kasun@example.com",
+            "address": "Shipping Address *",
+            "addressPlaceholder": "Street address, apartment or house number",
+            "city": "City *",
+            "cityPlaceholder": "e.g. Colombo",
+            "postalCode": "Postal Code",
+            "postalCodePlaceholder": "10100"
+          }
+        },
+        "payment": {
+          "label": "Payment choices",
+          "fields": {
+            "title": "Payment Method *",
+            "cash": "Cash on Delivery",
+            "cashDescription": "Pay upon doorstep receipt",
+            "bank": "Bank Transfer",
+            "bankDescription": "Direct deposit slip transfer",
+            "card": "Card / Online",
+            "cardDescription": "Visa / Mastercard / Genie"
+          }
+        },
+        "bank": {
+          "label": "Bank transfer instructions",
+          "fields": {
+            "title": "Bank Transfer Account:",
+            "bankLabel": "Bank:",
+            "accountLabel": "Account Name:",
+            "numberLabel": "Account No:",
+            "instructions": "Use your order number as reference and notify us via email upon transfer."
+          }
+        },
+        "notes": {
+          "label": "Order notes",
+          "fields": {
+            "title": "Order Notes (Optional)",
+            "placeholder": "Gate instructions, landmark, etc."
+          }
+        },
+        "items": {
+          "label": "Ordered items",
+          "fields": {
+            "quantity": "Qty:",
+            "size": "Size:",
+            "fallbackImage": "/images/flagship-tee-black.jpg"
+          }
+        },
+        "summary": {
+          "label": "Order summary",
+          "fields": {
+            "title": "Order Summary",
+            "subtotal": "Subtotal",
+            "delivery": "Standard Delivery Fee",
+            "free": "FREE",
+            "total": "Total Amount"
+          }
+        },
+        "submit": {
+          "label": "Place order",
+          "fields": {
+            "button": "Place Order — {amount}",
+            "processing": "Processing Order...",
+            "href": "/#early-access",
+            "registryButton": "Join Launch Registry"
+          }
+        },
+        "errors": {
+          "label": "Checkout messages",
+          "fields": {
+            "paused": "Axivers is currently in pre-launch mode. Direct ordering will open with our inaugural release.",
+            "missing": "Please complete all required shipping fields.",
+            "empty": "Your shopping bag is empty.",
+            "failure": "Failed to complete order. Insufficient stock or server error.",
+            "retry": "Failed to complete order. Please try again."
+          }
+        },
+        "success": {
+          "label": "Confirmation",
+          "fields": {
+            "title": "Order Confirmed",
+            "description": "Thank you for ordering with Axivers. Your order has been placed in our unified system.",
+            "orderNumber": "Order Number"
+          }
+        },
+        "transfer": {
+          "label": "Transfer confirmation",
+          "fields": {
+            "title": "Bank Transfer Details:",
+            "branchLabel": "Branch:",
+            "reference": "Reference:",
+            "instructions": "Please transfer the amount ({amount}) and email your transfer confirmation to",
+            "href": "mailto:contact@axivers.com",
+            "button": "contact@axivers.com"
+          }
+        },
+        "actions": {
+          "label": "Confirmation actions",
+          "fields": {
+            "track": "Track Your Order",
+            "href": "/shop",
+            "button": "Continue Shopping"
+          }
+        },
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "",
+            "description": "",
+            "image": "",
+            "alt": ""
+          },
+          "enabled": false
+        }
+      }
+    },
+    "drawer": {
+      "label": "Cart drawer",
+      "path": "Shared dialog",
+      "sections": {
+        "header": {
+          "label": "Drawer heading",
+          "fields": {
+            "label": "Your shopping bag",
+            "close": "Close shopping bag",
+            "bag": "Your Shopping Bag",
+            "shipping": "Shipping & Payment",
+            "success": "Order Confirmed"
+          }
+        },
+        "empty": {
+          "label": "Empty bag",
+          "fields": {
+            "title": "Your bag is currently empty",
+            "description": "Discover our athletic luxury essentials designed in Sri Lanka.",
+            "href": "/shop",
+            "button": "Explore Collection"
+          }
+        },
+        "items": {
+          "label": "Bag items",
+          "fields": {
+            "size": "Size:",
+            "color": "Color:",
+            "remove": "Remove {name} from bag",
+            "decrease": "Decrease quantity of {name}",
+            "increase": "Increase quantity of {name}",
+            "fallbackImage": "/images/flagship-tee-black.jpg"
+          }
+        },
+        "summary": {
+          "label": "Bag summary",
+          "fields": {
+            "subtotal": "Subtotal",
+            "delivery": "Delivery Fee",
+            "free": "FREE",
+            "total": "Total Amount"
+          }
+        },
+        "paused": {
+          "label": "Pre-launch notice",
+          "fields": {
+            "description": "Launch Preview Mode: Online orders open with our inaugural release.",
+            "href": "/#early-access",
+            "button": "Join Launch Registry"
+          }
+        },
+        "checkout": {
+          "label": "Checkout action",
+          "fields": {
+            "button": "Proceed to Checkout"
+          }
+        },
+        "shipping": {
+          "label": "Shipping information",
+          "fields": {
+            "name": "Full Name *",
+            "namePlaceholder": "e.g. Kasun Perera",
+            "phone": "Phone Number *",
+            "phonePlaceholder": "0771234567",
+            "email": "Email Address",
+            "emailPlaceholder": "kasun@example.com",
+            "address": "Shipping Address *",
+            "addressPlaceholder": "Street address, apartment or house number",
+            "city": "City *",
+            "cityPlaceholder": "e.g. Colombo",
+            "postalCode": "Postal Code",
+            "postalCodePlaceholder": "10100"
+          }
+        },
+        "payment": {
+          "label": "Payment choices",
+          "fields": {
+            "title": "Select Payment Method:",
+            "cash": "COD",
+            "cashDescription": "Pay at door",
+            "bank": "Bank Transfer",
+            "bankDescription": "Slip upload",
+            "card": "Card",
+            "cardDescription": "Online card"
+          }
+        },
+        "notes": {
+          "label": "Order notes",
+          "fields": {
+            "title": "Order Notes (Optional)",
+            "placeholder": "Delivery instructions, gate code, etc."
+          }
+        },
+        "submit": {
+          "label": "Submit order",
+          "fields": {
+            "total": "Total Payable",
+            "processing": "Processing Order...",
+            "button": "Submit Order ({amount})",
+            "back": "Back to Bag"
+          }
+        },
+        "errors": {
+          "label": "Checkout messages",
+          "fields": {
+            "paused": "We are currently not accepting new orders due to maintenance.",
+            "missing": "Please complete all required fields (Name, Phone, Address, City).",
+            "failure": "Failed to complete checkout. Out of stock or server error.",
+            "retry": "Failed to place order. Please try again."
+          }
+        },
+        "success": {
+          "label": "Confirmation",
+          "fields": {
+            "title": "Order Confirmed!",
+            "description": "Thank you for ordering with Axivers. Your order has been placed in our unified system.",
+            "orderNumber": "Order Number"
+          }
+        },
+        "receipt": {
+          "label": "Confirmation summary",
+          "fields": {
+            "title": "Order Summary:",
+            "customer": "Customer:",
+            "payment": "Payment:",
+            "total": "Total:"
+          }
+        },
+        "actions": {
+          "label": "Confirmation actions",
+          "fields": {
+            "track": "Track Order Status",
+            "button": "Continue Shopping"
+          }
+        }
+      }
+    }
+  }
+}

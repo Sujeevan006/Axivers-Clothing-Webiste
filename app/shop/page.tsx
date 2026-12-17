@@ -1,26 +1,15 @@
-import { Suspense } from 'react';
-import type { Metadata } from 'next';
-import { ProductsPage } from '../components/ProductsPage';
+import { Frame, metadata } from '@/lib/storefront/server';
+import { ProductsPage } from '@/app/components/ProductsPage';
 import { getProducts, serializeProduct } from '@/services/productService';
-
-export const metadata: Metadata = {
-  title: 'Shop All Garments — Axivers Athletic Luxury',
-  description: 'Browse the complete catalog of Axivers athletic luxury apparel, flagship piping crewnecks, minimalist tops, and technical activewear.',
-};
-
-export const dynamic = 'force-dynamic';
-
-export default async function ShopPage() {
-  const rawProducts = await getProducts({ activeOnly: true });
-  const initialProducts = JSON.parse(JSON.stringify(rawProducts.map(serializeProduct)));
-
+async function Catalog() {
+  const products = await getProducts({ activeOnly: true }).catch(() => []);
+  return <ProductsPage initialProducts={JSON.parse(JSON.stringify(products.map(serializeProduct)))} />;
+}
+export const generateMetadata = () => metadata('shop');
+export default function Page() {
   return (
-    <Suspense fallback={
-      <div className="pt-32 pb-24 text-center bg-ink text-paper min-h-screen">
-        <p className="text-sm normal-case tracking-widest font-display text-zinc-500">Loading catalog...</p>
-      </div>
-    }>
-      <ProductsPage initialProducts={initialProducts} />
-    </Suspense>
+    <Frame id="shop">
+      <Catalog />
+    </Frame>
   );
 }

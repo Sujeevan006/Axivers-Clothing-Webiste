@@ -1,33 +1,79 @@
 'use client';
-
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { formatCurrency } from '@/lib/utils/formatters';
 import type { Product } from '@/types/product';
 import { subscribeToActiveProducts } from '@/services/productService';
 import { QuickAddModal } from './QuickAddModal';
-import { ProductCard } from './ProductCard';
+import { ProductCard, cardData } from './ProductCard';
 import { ProductSlider } from './ProductSlider';
-
-export function FeaturedCollection({ variant = 'arrivals', initialProducts = [] }: {
+import { Heading, heading, useCopy } from './Content';
+export function FeaturedCollection({
+  variant = 'arrivals',
+  initialProducts = [],
+}: {
   variant?: 'arrivals' | 'featured' | 'compact';
   initialProducts?: Product[];
 }) {
-  const [products, setProducts] = useState<Product[]>(initialProducts);
-  const [quickAddProduct, setQuickAddProduct] = useState<Product | null>(null);
-
-  useEffect(() => subscribeToActiveProducts(setProducts), []);
-
-  const heading = variant === 'arrivals' ? 'New Arrivals' : variant === 'featured' ? 'Featured Essentials' : 'Everyday Favorites';
-  const eyebrow = variant === 'arrivals' ? 'LATEST COLLECTION' : variant === 'featured' ? 'THE AXIVERS EDIT' : 'FIND YOUR NEXT ESSENTIAL';
-  const visible = variant === 'arrivals' ? [...products].sort((a, b) => Number(!!b.isNewArrival) - Number(!!a.isNewArrival)) : variant === 'featured' ? products.filter(p => p.featured) : products;
-  return <section className={`featured-section site-shell collection-${variant}`} id={`collection-${variant}`}>
-    <div className={variant !== 'compact' ? 'collection-content' : undefined}>
-    <div className="section-heading"><div><span className="eyebrow">{eyebrow}</span><h2>{heading}</h2></div>{variant !== 'arrivals' && <Link href="/shop" className="text-link">View all essentials <span aria-hidden="true">→</span></Link>}</div>
-    {variant === 'compact' ? <div className="compact-products">{visible.slice(0, 8).map(product => <Link href={`/product/${product.slug || product.id}`} key={product.id} className="compact-product"><Image src={product.images?.[0] || '/images/flagship-tee-black.jpg'} alt={product.name} width={120} height={120} sizes="(max-width: 760px) 50vw, 120px" quality={90} /><div><span className="product-material">{product.categoryLabel || 'Axivers'}</span><h3>{product.name}</h3><strong>{formatCurrency(product.price, product.currency || 'LKR', true)}</strong></div></Link>)}</div> : variant === 'featured' ? <div className="featured-grid">{visible.map(product => <ProductCard key={product.id} product={product} onQuickAdd={setQuickAddProduct} />)}</div> : <ProductSlider label="New arrivals" autoPlay suspended={quickAddProduct !== null}>{visible.map(product => <ProductCard key={product.id} product={product} onQuickAdd={setQuickAddProduct} />)}</ProductSlider>}
-    {visible.length === 0 && <p className="collection-empty">Our next essentials are on their way. Explore the lookbook while we get ready.</p>}
-    </div>
-    {quickAddProduct && <QuickAddModal product={products.find(p => p.id === quickAddProduct.id) ?? null} onClose={() => setQuickAddProduct(null)} />}
-  </section>;
+  const { f } = useCopy('home'),
+    v = f[variant];
+  const [products, set] = useState(initialProducts);
+  useEffect(() => subscribeToActiveProducts(set), []);
+  const visible =
+    variant === 'arrivals'
+      ? [...products].sort((a, b) => Number(!!b.isNewArrival) - Number(!!a.isNewArrival))
+      : variant === 'featured'
+        ? products.filter((p) => p.featured)
+        : products;
+  const { f: shopping, failed } = useCopy('shopping');
+  if (
+    !v ||
+    (!heading(v) &&
+      !(visible.length ? visible.some((p) => cardData(p, shopping, failed).visible) : v.empty))
+  )
+    return null;
+  return (
+    <section className={'featured-section site-shell collection-' + variant} id={'collection-' + variant}>
+      <div className={variant !== 'compact' ? 'collection-content' : undefined}>
+        <Heading v={v} />
+        <ProductList products={visible} label={v.title} variant={variant} />
+        {!visible.length && v.empty && <p className="collection-empty">{v.empty}</p>}
+      </div>
+    </section>
+  );
+}
+export function ProductList({
+  products,
+  label,
+  variant,
+}: {
+  products: Product[];
+  label?: string;
+  variant?: string;
+}) {
+  const { f, failed } = useCopy('shopping');
+  const [selected, set] = useState<Product | null>(null);
+  const compact = variant === 'compact';
+  const visible = products.filter((p) => {
+    const d = cardData(p, f, failed);
+    return compact ? d.images.length || d.title || f.price || (f.card && p.categoryLabel) : d.visible;
+  });
+  const current = visible.find((p) => p.id === selected?.id);
+  useEffect(() => {
+    if (!current || !f.quickAdd) set(null);
+  }, [current, f.quickAdd]);
+  if (!visible.length) return null;
+  const cards = (compact ? visible.slice(0, 8) : visible).map((p) => (
+    <ProductCard key={p.id} product={p} compact={compact} onQuickAdd={set} />
+  ));
+  return (
+    <>
+      {compact || variant === 'featured' ? (
+        <div className={compact ? 'compact-products' : 'featured-grid'}>{cards}</div>
+      ) : (
+        <ProductSlider label={label || 'Products'} autoPlay={variant === 'arrivals'} suspended={!!current}>
+          {cards}
+        </ProductSlider>
+      )}
+      {current && f.quickAdd && <QuickAddModal product={current} onClose={() => set(null)} />}
+    </>
+  );
 }

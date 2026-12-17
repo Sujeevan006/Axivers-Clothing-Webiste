@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint app lib services types",
+    "test:storefront": "node --test scripts/storefront.test.cjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.0.0",

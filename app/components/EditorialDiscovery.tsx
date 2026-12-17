@@ -1,8 +1,16 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { journalArticles } from '../data/journal';
-
-const images = ['/images/fabricbg.png', '/images/Urban Minimalist Fashion Duo.png', '/images/Axivers Luxury City Duo.png'];
+'use client';
+import { useCopy, Heading, heading } from './Content';
+import { story, StoryCard } from './Journal';
 export function EditorialDiscovery() {
-  return <section className="discovery-section site-shell"><div className="section-heading"><div><span className="eyebrow">FROM THE JOURNAL</span><h2>Latest Stories & Inspiration</h2></div><Link href="/journal" className="text-link">View all stories <span aria-hidden="true">→</span></Link></div><div className="discovery-grid">{journalArticles.slice(0, 3).map((article, index) => <article key={article.slug} className="discovery-card"><Link href={`/journal/${article.slug}`} className="discovery-image"><Image src={images[index]} alt={article.title} fill quality={90} sizes="(max-width: 760px) 100vw, 33vw" className="object-cover" /></Link><div className="discovery-caption"><span className="article-meta">{article.category} · {article.readTime}</span><h3><Link href={`/journal/${article.slug}`}>{article.title}</Link></h3><p>{article.excerpt}</p><Link href={`/journal/${article.slug}`} className="text-link">Read more <span aria-hidden="true">→</span></Link></div></article>)}</div></section>;
+  const { f, items, docs, failed } = useCopy();
+  const cards = items('discovery').flatMap((i) => {
+    const data = story(docs['article-' + i.article], failed, i);
+    return data ? [<StoryCard data={data} key={i.id} button={i.button} />] : [];
+  });
+  return cards.length || heading(f.discovery) ? (
+    <section className="discovery-section site-shell">
+      <Heading v={f.discovery} />
+      {!!cards.length && <div className="discovery-grid">{cards}</div>}
+    </section>
+  ) : null;
 }

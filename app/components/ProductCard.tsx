@@ -1,82 +1,119 @@
 'use client';
-
 import Link from 'next/link';
-import Image from 'next/image';
 import type { Product } from '@/types/product';
 import { formatCurrency } from '@/lib/utils/formatters';
 import { StoreIcon } from './StoreIcon';
-
+import { useCopy, tokens, Media } from './Content';
+import type { Fields } from '@/lib/storefront/content';
+export function cardData(p: Product, f: Record<string, Fields>, failed: Set<string>) {
+  const values = { name: p.name, category: p.categoryLabel || p.category };
+  const images = f.images ? p.images.filter((src) => src && !failed.has(src)) : [];
+  if (!images.length && f.images?.fallbackImage) images.push(f.images.fallbackImage);
+  const title = tokens(f.card?.title, values);
+  const action = tokens(p.stock <= 0 ? f.card?.options : f.card?.choose, values);
+  const badge =
+    f.badge?.[
+      p.stock <= 0 ? 'soldOut' : p.isNewArrival ? 'new' : p.isBestSeller ? 'bestSeller' : 'default'
+    ];
+  return {
+    title,
+    images,
+    action,
+    badge,
+    values,
+    href: '/product/' + (p.slug || p.id),
+    visible: !!(title || images.length || f.price || action || badge || f.card?.view),
+  };
+}
 export function ProductCard({
-  product,
+  product: p,
   onQuickAdd,
+  compact = false,
 }: {
   product: Product;
-  onQuickAdd: (product: Product) => void;
+  onQuickAdd: (p: Product) => void;
+  compact?: boolean;
 }) {
-  const unavailable = product.stock <= 0;
-  const primaryImage = product.images?.[0] || '/images/flagship-tee-black.jpg';
-  const secondaryImage = product.images?.[1];
-
-  const badgeText = unavailable
-    ? 'Sold out'
-    : product.isNewArrival
-      ? 'New'
-      : product.isBestSeller
-        ? 'Best Seller'
-        : 'Essential';
-
+  const { f, failed } = useCopy('shopping'),
+    { title, images, action, badge, values, href, visible } = cardData(p, f, failed);
+  if (!visible) return null;
+  const [src, secondary] = images,
+    alt = tokens(f.images?.alt, values);
+  const price = f.price && <strong>{formatCurrency(p.price, p.currency || 'LKR', true)}</strong>;
+  if (compact)
+    return (
+      <Link href={href} className="compact-product" aria-label={title || p.name}>
+        {src && <Media src={src} alt={alt} width={120} height={120} quality={90} />}
+        <div>
+          {f.card && p.categoryLabel && <span className="product-material">{p.categoryLabel}</span>}
+          {title && <h3>{title}</h3>}
+          {price}
+        </div>
+      </Link>
+    );
+  const icon = <StoreIcon name="cart" width={22} height={22} />;
   return (
     <article className="product-card group">
-      <Link
-        href={`/product/${product.slug || product.id}`}
-        className="product-card-image"
-      >
-        <Image
-          src={primaryImage}
-          alt={product.name}
-          fill
-          sizes="(max-width: 760px) 50vw, (max-width: 1000px) 33vw, 25vw"
-          quality={90}
-          className={`object-cover object-center product-card-img-primary ${
-            secondaryImage
-              ? 'transition-opacity duration-300 group-hover:opacity-0'
-              : ''
-          }`}
-        />
-        {secondaryImage && (
-          <Image
-            src={secondaryImage}
-            alt={`${product.name} alternate view`}
-            fill
-            sizes="(max-width: 760px) 50vw, (max-width: 1000px) 33vw, 25vw"
-            quality={90}
-            className="object-cover object-center product-card-img-secondary opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          />
-        )}
-        <span className="product-badge">{badgeText}</span>
-        <span className="product-view">View</span>
-      </Link>
-      <div className="product-card-info">
-        <Link href={`/product/${product.slug || product.id}`}>
-          <h3>{product.name}</h3>
-        </Link>
-      </div>
-      <div className="product-card-bottom">
-        <strong>
-          {formatCurrency(product.price, product.currency || 'LKR', true)}
-        </strong>
-        <button
-          type="button"
-          className="product-cart-button"
-          onClick={(e) => {
-            e.preventDefault();
-            onQuickAdd(product);
-          }}
-          aria-label={`${unavailable ? 'View options for' : 'Choose size for'} ${product.name}`}
+      {(src || badge || f.card?.view) && (
+        <Link
+          href={href}
+          aria-label={title || p.name}
+          className={src ? 'product-card-image' : 'flex flex-wrap gap-2 text-sm'}
         >
-          <StoreIcon name="cart" width={22} height={22} />
-        </button>
-      </div>
+          {src && (
+            <Media
+              src={src}
+              alt={alt}
+              fill
+              quality={90}
+              sizes="(max-width:760px) 50vw,25vw"
+              className={
+                'object-cover product-card-img-primary ' +
+                (secondary ? 'transition-opacity duration-300 group-hover:opacity-0' : '')
+              }
+            />
+          )}
+          {secondary && (
+            <Media
+              src={secondary}
+              alt={tokens(f.images.secondaryAlt, values)}
+              fill
+              sizes="(max-width:760px) 50vw,25vw"
+              quality={90}
+              className="object-cover product-card-img-secondary opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            />
+          )}
+          {badge && <span className={src ? 'product-badge' : ''}>{badge}</span>}
+          {f.card?.view && <span className={src ? 'product-view' : ''}>{f.card.view}</span>}
+        </Link>
+      )}
+      {title && (
+        <div className="product-card-info">
+          <Link href={href}>
+            <h3>{title}</h3>
+          </Link>
+        </div>
+      )}
+      {(price || action) && (
+        <div className="product-card-bottom">
+          {price}
+          {action &&
+            (f.quickAdd && (f.quickAdd.details || (f.purchase?.button && f.options)) ? (
+              <button
+                type="button"
+                className="product-cart-button"
+                aria-label={action}
+                onClick={() => onQuickAdd(p)}
+              >
+                {icon}
+              </button>
+            ) : (
+              <Link className="product-cart-button" href={href} aria-label={action}>
+                {icon}
+              </Link>
+            ))}
+        </div>
+      )}
     </article>
   );
 }

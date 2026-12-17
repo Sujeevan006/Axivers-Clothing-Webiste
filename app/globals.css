@@ -8,12 +8,9 @@
   --text-xs: 0.875rem;
   --text-sm: 0.9375rem;
   --text-sm--line-height: 1.5;
-  --font-sans:
-    'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display:
-    'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono:
-    'Roboto', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Roboto', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Monochrome brand palette: charcoal, soft gray, and muted white. */
   --color-canvas: #ededed;
@@ -45,8 +42,7 @@
   --animate-fade-in: fade-in 0.4s ease-out forwards;
   --animate-slide-up: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-slide-left: slide-left 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-slide-right: slide-right 0.35s cubic-bezier(0.16, 1, 0.3, 1)
-    forwards;
+  --animate-slide-right: slide-right 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes fade-in {
@@ -137,7 +133,7 @@
 
 /* Shared storefront foundations. Type sizes follow the Torvex reference. */
 html {
-  scroll-padding-top: 110px;
+  scroll-padding-top: 0;
 }
 body {
   font-size: 15px;
@@ -1051,11 +1047,13 @@ body:has(dialog[open]) {
 .craft-section {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 590px;
+
   gap: 65px;
   padding-block: 20px 70px;
 }
 .craft-image {
+  display: grid;
+  align-items: end;
   position: relative;
   min-height: 520px;
   border: 1px solid #c9c9c9;
@@ -1063,10 +1061,8 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 .craft-image-note {
-  position: absolute;
-  left: 24px;
-  right: 24px;
-  bottom: 24px;
+  position: relative;
+  margin: 24px;
   padding: 24px;
   background: #000e;
   color: #eee;
@@ -1111,14 +1107,17 @@ body:has(dialog[open]) {
   font-weight: 700;
 }
 .craft-copy .text-link {
-  margin-left: 24px;
+  margin-left: 0;
+}
+.craft-copy .button-primary + .text-link {
+  margin-inline-start: 16px;
 }
 .brand-wordmarks {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 25px;
   align-items: center;
-  min-height: 170px;
+  padding-block: 48px;
   border-block: 1px solid #d1d1d1;
   text-align: center;
 }
@@ -1344,7 +1343,7 @@ body:has(dialog[open]) {
   min-height: 44px;
   min-width: 44px;
 }
-.cart-panel .quantity-button {
+.quantity-button {
   position: relative;
   display: grid;
   place-items: center;
@@ -1354,18 +1353,19 @@ body:has(dialog[open]) {
   transition: background-color 150ms;
 }
 /* Keep a 44px tap target around each compact control. */
-.cart-panel .quantity-button::before {
+.quantity-button::before {
   content: '';
   position: absolute;
   inset: -6px -5px;
 }
-.cart-panel .quantity-button:enabled:hover {
+.quantity-button:enabled:hover {
   background-color: var(--color-zinc-100);
 }
-.cart-panel .quantity-button:enabled:active {
+.quantity-button:enabled:active {
   background-color: var(--color-zinc-200);
 }
-.cart-panel :is(.icon-button, .quantity-button):focus-visible {
+.cart-panel .icon-button:focus-visible,
+.quantity-button:focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: -4px;
 }
@@ -1520,9 +1520,7 @@ body:has(dialog[open]) {
   .hero-actions {
     gap: 20px;
   }
-  .hero-arrow {
-    top: 25%;
-  }
+
   .campaign-note {
     font-size: 14px;
   }
@@ -1795,5 +1793,449 @@ body:has(dialog[open]) {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Content-driven columns and spacing */
+html:has(.store-header) {
+  scroll-padding-top: 84px;
+}
+:where(main, header, footer, dialog, .cart-panel, .search-panel) {
+  overflow-wrap: anywhere;
+}
+:where(main, header, footer, dialog, .cart-panel, .search-panel)
+  :where(div, form, section, article, label, fieldset, select, input, a, button, h1, h2, h3, p) {
+  min-width: 0;
+}
+:where(main, header, footer, dialog, .cart-panel, .search-panel) :where(select, input, button, textarea) {
+  max-width: 100%;
+}
+.cms-page {
+  margin-inline: auto;
+  padding-block: clamp(32px, 5vw, 72px);
+  width: 100%;
+}
+.cms-page:not([class*='max-w-']) {
+  max-width: 1200px;
+}
+#main-content > .cms-page {
+  width: auto;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+.cms-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3vw, 42px);
+}
+.cms-stack > * {
+  min-width: 0;
+}
+.cms-columns,
+.cms-grid,
+.cms-looks {
+  display: grid;
+  gap: clamp(16px, 3vw, 40px);
+  align-items: start;
+}
+.cms-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+.cms-panel {
+  border: 1px solid var(--color-zinc-200);
+  background: var(--color-surface);
+  padding: clamp(16px, 3vw, 30px);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px #0001;
+}
+.cms-panel:not(.cms-columns, .flex) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cms-panel h2,
+.cms-information h2 {
+  font-weight: 700;
+  line-height: 1.3;
+  font-size: clamp(18px, 2vw, 26px);
+}
+.cms-panel.flex > label,
+.cms-panel .flex > label {
+  flex: 1 1 140px;
+}
+
+.cms-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  background: #0009;
+  padding: 16px;
+}
+.cms-overlay > .cms-panel {
+  width: min(100%, 580px);
+  max-height: 90dvh;
+  overflow: auto;
+}
+.cms-overlay .icon-button {
+  margin: -10px -10px -10px auto;
+}
+.cms-page .button-primary,
+.cms-overlay .button-primary,
+.cart-panel .button-primary {
+  white-space: normal;
+  text-align: center;
+  justify-content: center;
+}
+.cms-columns > :only-child,
+.craft-section > :only-child,
+.footer-grid > :only-child,
+.discovery-grid > :only-child,
+.values-grid > :only-child,
+.wardrobe-grid > :only-child,
+.cms-looks > :last-child:nth-child(odd) {
+  grid-column: 1/-1;
+  max-width: 780px;
+  width: 100%;
+  margin-inline: auto;
+}
+.header-inner,
+.desktop-nav,
+.footer-socials,
+.section-heading,
+.brand-wordmarks,
+.product-card-bottom,
+.collection-breadcrumb > div,
+.slider-toolbar {
+  flex-wrap: wrap;
+}
+.header-tools {
+  margin-left: auto;
+}
+.desktop-nav a,
+.text-link,
+.button-primary,
+.button-light,
+.button-outline,
+.brand-wordmarks span {
+  white-space: normal;
+  max-width: 100%;
+}
+.desktop-nav a {
+  max-width: 22rem;
+}
+.header-inner > .mobile-menu-button:only-child {
+  display: inline-flex;
+}
+.header-inner:not(:has(.desktop-nav)) .mobile-menu-button {
+  display: inline-flex;
+}
+.store-header:has(.desktop-nav a:nth-child(n + 10)) {
+  position: relative;
+}
+.store-footer:not(:has(.footer-grid)) {
+  padding-top: 0;
+}
+.footer-bottom:only-child {
+  border: 0;
+}
+.section-heading:last-child,
+.footer-grid h3:last-child {
+  margin-bottom: 0;
+}
+.section-heading:has(> .text-link:only-child) {
+  justify-content: center;
+}
+.campaign-hero.copy-only,
+.copy-only .campaign-inner,
+.wardrobe-text {
+  min-height: 0;
+}
+.copy-only .campaign-inner {
+  padding-block: 64px;
+}
+.campaign-copy > :first-child {
+  margin-top: 0;
+}
+.campaign-copy > :last-child {
+  margin-bottom: 0;
+}
+.campaign-copy {
+  width: 100%;
+}
+.wardrobe-text::after,
+.wardrobe-tile.image-only::after {
+  content: none;
+}
+.wardrobe-number {
+  max-width: 100%;
+  overflow: hidden;
+  max-height: 100%;
+  z-index: -1;
+}
+.wardrobe-tile.image-only {
+  min-height: 0;
+  aspect-ratio: 4/5;
+}
+.category-section .category-grid:not(:has(> :nth-child(5))) .category-tile {
+  flex-grow: 1;
+}
+.category-caption:not(:has(> span)) p {
+  padding-right: 0;
+}
+.discovery-caption:only-child {
+  padding-top: 0;
+}
+.collection-arrivals .section-heading:not(:has(~ .product-slider .slider-controls)) {
+  padding-right: 0;
+}
+.collection-arrivals .product-slider:only-child .slider-toolbar {
+  position: static;
+  justify-content: flex-end;
+}
+.collection-arrivals .slider-toolbar:not(:has(.slider-controls)) {
+  display: none;
+}
+.product-slider-track:has(> :only-child) .product-slide {
+  flex-basis: min(100%, 420px);
+}
+.product-card-bottom:only-child {
+  border: 0;
+}
+.product-slide:only-child {
+  margin-inline: auto;
+}
+.cms-looks > article:only-child {
+  max-width: 680px;
+}
+@media (min-width: 761px) {
+  .cms-columns,
+  .cms-looks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cms-looks {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .cms-looks > article {
+    grid-column: span 6;
+  }
+  .cms-looks > article:nth-child(4n + 1),
+  .cms-looks > article:nth-child(4n) {
+    grid-column: span 7;
+  }
+  .cms-looks > article:nth-child(4n + 2),
+  .cms-looks > article:nth-child(4n + 3) {
+    grid-column: span 5;
+  }
+  .cms-looks > article:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+  :is(
+    .wardrobe-grid,
+    .values-grid,
+    .discovery-grid,
+    .footer-grid,
+    .featured-grid,
+    .benefits-strip,
+    .compact-products,
+    .category-grid
+  ):has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :is(.featured-grid, .footer-grid, .benefits-strip, .compact-products, .category-grid):has(
+    > :nth-child(3):last-child
+  ) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .header-inner {
+    gap: 4px;
+  }
+  .account-button:only-child {
+    display: flex;
+  }
+  .category-section .category-caption:not(:has(h3)) p {
+    display: block;
+  }
+  .mobile-navigation {
+    overflow: auto;
+  }
+  .product-card-bottom:only-child .product-cart-button {
+    display: grid;
+  }
+  .campaign-copy h1 {
+    overflow-wrap: anywhere;
+  }
+}
+:is(.category-grid, .benefits-strip, .featured-grid, .compact-products) > :only-child {
+  grid-column: 1/-1;
+  max-width: 480px;
+  width: 100%;
+  margin-inline: auto;
+}
+#main-content > :empty,
+.storefront-home:empty,
+.cms-panel:empty,
+.cms-stack:empty,
+.cms-page:empty,
+.cms-columns:empty,
+.cms-information:empty,
+:is(
+    .cms-columns,
+    .cms-panel,
+    .cms-stack,
+    .cms-page,
+    .cms-information,
+    .product-page,
+    .collection-page,
+    .catalog-page,
+    .cart-panel,
+    .product-purchase-panel,
+    .product-card,
+    .compact-product
+  )
+  :where(div, form, section, article, fieldset):empty:not([aria-hidden], .campaign-shade),
+:is(
+  .cms-columns,
+  .cms-stack,
+  .cms-page,
+  .cms-panel,
+  .cms-information,
+  .collection-page,
+  .catalog-page,
+  .product-page
+):not(
+  :has(
+    :is(
+      h1,
+      h2,
+      h3,
+      h4,
+      p,
+      span,
+      button,
+      a,
+      img,
+      table,
+      input,
+      textarea,
+      select,
+      strong,
+      ul,
+      ol,
+      progress,
+      blockquote,
+      svg
+    )
+  )
+) {
+  display: none;
+}
+
+.cms-overlay table,
+.cms-page table {
+  overflow-wrap: normal;
+}
+.cms-overlay th:first-child,
+.cms-page th:first-child {
+  min-width: 4rem;
+}
+.hero-dots {
+  max-width: calc(100% - 116px);
+  margin-inline: auto;
+  overflow-x: auto;
+  justify-content: safe center;
+  padding-block: 4px;
+}
+.hero-dots button {
+  flex-shrink: 0;
+}
+.hero-dots span {
+  background: #555;
+  box-shadow: 0 0 0 1px #eee;
+}
+.campaign-hero .hero-arrow {
+  z-index: 1;
+}
+@media (max-width: 1160px) {
+  .campaign-hero .hero-arrow {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+  .campaign-hero:has(.hero-arrow) .campaign-inner {
+    padding-bottom: 82px;
+  }
+}
+.cms-panel .button-primary {
+  align-self: center;
+}
+.cms-panel label {
+  min-width: 0;
+}
+.storefront-home > .featured-section:first-child {
+  padding-top: clamp(28px, 4vw, 60px);
+}
+.cms-columns:not(:has(> :nth-child(2):not(:empty))) > :first-child,
+.cms-columns > :empty + * {
+  grid-column: 1/-1;
+}
+.cms-columns:has(> .cms-panel:empty) > :not(:empty) {
+  grid-column: 1/-1;
+}
+.product-page .product-purchase-panel:only-child {
+  position: static;
+}
+.cart-panel .button-primary {
+  display: flex;
+}
+.category-caption {
+  overflow-wrap: anywhere;
+}
+.collection-arrivals .collection-content:not(:has(.section-heading)) .slider-toolbar {
+  position: static;
+  justify-content: flex-end;
+}
+@media (max-width: 420px) {
+  .cms-overlay table :is(th, td) {
+    padding: 8px;
+  }
+  .cms-overlay .cms-panel {
+    padding: 14px;
+  }
+}
+
+.brand-wordmarks:not(:has(> :nth-child(6))) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+}
+.wardrobe-grid:not(:has(img)) .wardrobe-tile {
+  min-height: 0;
+}
+.wardrobe-grid:has(> .wardrobe-tile:nth-child(4)) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+}
+.category-caption h3 {
+  padding-inline-end: 12px;
+}
+.category-tile:not(a) .category-caption h3,
+.collection-navigation .category-caption h3 {
+  padding-inline-end: 0;
+}
+.cms-columns > div:has(> .cms-panel:only-child):only-child {
+  max-width: 760px;
+}
+.cms-panel .text-link,
+.cms-page .text-link,
+.craft-copy .text-link {
+  border-color: var(--color-zinc-300);
+}
+.cms-page .cms-panel .button-primary {
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  .craft-copy .button-primary + .text-link {
+    margin-inline-start: 0;
   }
 }

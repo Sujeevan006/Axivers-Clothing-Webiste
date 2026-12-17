@@ -1,0 +1,4 @@
+const fs=require('node:fs'),read=f=>fs.readFileSync(f,'utf8').replaceAll('\r',''),write=(f,v)=>{fs.mkdirSync(require('path').dirname(f),{recursive:true});fs.writeFileSync(f,v.trim()+'\n')},edit=(f,fn)=>write(f,fn(read(f))),d=require('./lib/storefront/defaults.json'),p=d.pages,c='app/components/';
+const prettier=require(pathJoin(process.env.USERPROFILE,'.vscode/extensions/esbenp.prettier-vscode-12.4.0/node_modules/prettier'));function pathJoin(...v){return require('path').join(...v)}
+const files=require('child_process').execFileSync('git',['-c','core.fsmonitor=false','status','--porcelain','-uall'],{encoding:'utf8'}).trimEnd().split('\n').map(l=>l.slice(3)).filter(f=>/^(app|lib|scripts)\/.*\.(ts|tsx|css|cjs)$/.test(f)&&!f.endsWith('storefront/content.ts'))
+;(async()=>{for(const f of files)write(f,await prettier.format(read(f),{filepath:f,singleQuote:true,printWidth:108}));console.log(files.length+' formatted')})()

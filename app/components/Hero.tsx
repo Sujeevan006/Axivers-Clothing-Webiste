@@ -1,39 +1,94 @@
 'use client';
-
 import { useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-
-const slides = [
-  { image: '/images/Urban Minimalist Fashion Duo.png', eyebrow: 'THE SIGNATURE COLLECTION', first: 'OWN YOUR', second: 'AXIS.', copy: 'Considered essentials. Confident silhouettes. Find the pieces that move through every day with you.', href: '/shop', action: 'Shop the collection', alt: 'Axivers black and white essentials styled against an urban backdrop' },
-  { image: '/images/Axivers Urban Luxury Duo.png', eyebrow: 'EVERYDAY, ELEVATED', first: 'LESS NOISE.', second: 'MORE YOU.', copy: 'Clean lines and an effortless fit. A fresh perspective on your everyday wardrobe.', href: '/collections/new-arrivals', action: 'Explore new arrivals', alt: 'Axivers essentials styled in the city' },
-  { image: '/images/Axivers Luxury City Duo.png', eyebrow: 'FROM SRI LANKA', first: 'MADE FOR', second: 'YOUR DAY.', copy: 'From the first plan to the last stop. Discover your own way to wear Axivers.', href: '/lookbook', action: 'Explore the lookbook', alt: 'Two models wearing Axivers tees on a city street' },
-];
-
+import { useCopy, Media, Action, heading, linked, pair, tokens } from './Content';
 export function Hero() {
-  const [active, setActive] = useState(0);
-  const slide = slides[active];
+  const { f, items } = useCopy(),
+    h = f.hero;
+  const slides = items('hero').filter((i) => heading(i) || i.image || i.secondLine);
+  const [active, set] = useState('');
+  if (!slides.length) return null;
+  const index = Math.max(
+      0,
+      slides.findIndex((i) => i.id === active),
+    ),
+    v = slides[index],
+    multi = slides.length > 1;
+  const actions = linked(v) || pair(h);
+  const copy = heading(v) || v.secondLine || actions || h.note;
+  const move = (step: number) => set(slides[(index + step + slides.length) % slides.length].id);
   return (
-    <section className="campaign-hero" aria-label="Axivers collections" aria-roledescription="carousel">
-      <div className="campaign-backdrop" key={slide.image}>
-        <Image src={slide.image} alt={slide.alt} fill quality={90} priority={active === 0} sizes="100vw" className="campaign-photo" />
-      </div>
-      <div className="campaign-shade" />
-      <div className="campaign-inner site-shell">
-        <div className="campaign-copy" aria-live="polite" aria-atomic="true">
-          <span className="eyebrow">{slide.eyebrow}</span>
-          <h1>{slide.first}<br /><span>{slide.second}</span></h1>
-          <p>{slide.copy}</p>
-          <div className="hero-actions">
-            <Link href={slide.href} className="button-primary">{slide.action} <span aria-hidden="true">↗</span></Link>
-            <Link href="/our-story" className="text-link">Our story <span aria-hidden="true">→</span></Link>
+    <section
+      className={'campaign-hero' + (!v.image ? ' copy-only' : '')}
+      aria-label={h.label}
+      aria-roledescription={multi ? 'carousel' : undefined}
+    >
+      {v.image && (
+        <>
+          <div className="campaign-backdrop" key={v.id}>
+            <Media
+              src={v.image}
+              alt={v.alt}
+              fill
+              quality={90}
+              priority={index === 0}
+              sizes="100vw"
+              className="campaign-photo"
+            />
           </div>
-          <div className="campaign-note"><span aria-hidden="true">✓</span> Thoughtfully made. Unmistakably Axivers.</div>
+          {copy && <div className="campaign-shade" />}
+        </>
+      )}
+      {copy && (
+        <div className="campaign-inner site-shell">
+          <div className="campaign-copy" aria-live="polite" aria-atomic="true">
+            {v.eyebrow && <span className="eyebrow">{v.eyebrow}</span>}
+            {(v.title || v.secondLine) && (
+              <h1>
+                {v.title}
+                {v.secondLine && <span className="block">{v.secondLine}</span>}
+              </h1>
+            )}
+            {v.description && <p>{v.description}</p>}
+            {actions && (
+              <div className="hero-actions">
+                <Action v={v} className="button-primary" arrow="↗" />
+                <Action v={h} second arrow="→" />
+              </div>
+            )}
+            {h.note && (
+              <div className="campaign-note">
+                <span aria-hidden="true">✓</span> {h.note}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-      <button className="hero-arrow hero-previous" aria-label="Previous campaign" onClick={() => setActive((active + slides.length - 1) % slides.length)}>‹</button>
-      <button className="hero-arrow hero-next" aria-label="Next campaign" onClick={() => setActive((active + 1) % slides.length)}>›</button>
-      <div className="hero-dots">{slides.map((item, index) => <button key={item.image} onClick={() => setActive(index)} aria-label={`Go to campaign ${index + 1}`} aria-pressed={active === index}><span /></button>)}</div>
+      )}
+      {multi && (
+        <>
+          <button
+            className="hero-arrow hero-previous"
+            aria-label={h.previous || 'Previous'}
+            onClick={() => move(-1)}
+          >
+            ‹
+          </button>
+          <button className="hero-arrow hero-next" aria-label={h.next || 'Next'} onClick={() => move(1)}>
+            ›
+          </button>
+          <div className="hero-dots">
+            {slides.map((i, n) => (
+              <button
+                key={i.id}
+                onClick={() => set(i.id)}
+                aria-label={tokens(h.dot, { number: n + 1 }) || String(n + 1)}
+                aria-pressed={n === index}
+              >
+                <span />
+              </button>
+            ))}
+          </div>
+        </>
+      )}
     </section>
   );
 }

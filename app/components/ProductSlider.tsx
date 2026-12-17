@@ -1,12 +1,30 @@
 'use client';
 
+import { useCopy, tokens } from './Content';
 import { Children, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 
-export function ProductSlider({ children, label, autoPlay = false, suspended = false }: { children: ReactNode; label: string; autoPlay?: boolean; suspended?: boolean }) {
+export function ProductSlider({
+  children,
+  label,
+  autoPlay = false,
+  suspended = false,
+}: {
+  children: ReactNode;
+  label: string;
+  autoPlay?: boolean;
+  suspended?: boolean;
+}) {
+  const {
+    f: { slider: s },
+  } = useCopy('shopping');
   const slides = Children.toArray(children);
   const trackRef = useRef<HTMLDivElement>(null);
   const trackId = useId();
   const [position, setPosition] = useState({ previous: false, next: slides.length > 2 });
+  const slideKeys = slides.map((slide) => (slide as { key?: string }).key).join('|');
+  useEffect(() => {
+    if (trackRef.current) trackRef.current.scrollLeft = 0;
+  }, [slideKeys]);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [touching, setTouching] = useState(false);
@@ -82,11 +100,14 @@ export function ProductSlider({ children, label, autoPlay = false, suspended = f
     });
   };
 
+  if (!slides.length) return null;
+  if (!s) return <div className="featured-grid">{slides}</div>;
+  const count = slides.length === 1 ? s.singular : s.plural;
   return (
     <section
       className="product-slider"
       aria-label={label}
-      aria-roledescription="carousel"
+      aria-roledescription={slides.length > 1 ? 'carousel' : undefined}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocusCapture={() => setFocused(true)}
@@ -97,39 +118,63 @@ export function ProductSlider({ children, label, autoPlay = false, suspended = f
       onTouchEnd={() => setTouching(false)}
       onTouchCancel={() => setTouching(false)}
     >
-      <div className="slider-toolbar">
-        <span className="slider-count">{slides.length} {slides.length === 1 ? 'item' : 'items'}</span>
-        <div className="slider-controls">
-          <button
-            type="button"
-            aria-label={`Previous items in ${label}`}
-            aria-controls={trackId}
-            disabled={!position.previous}
-            onClick={() => move(-1)}
-          >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="m14 6-6 6 6 6" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            aria-label={`Next items in ${label}`}
-            aria-controls={trackId}
-            disabled={!position.next}
-            onClick={() => move(1)}
-          >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="m10 6 6 6-6 6" />
-            </svg>
-          </button>
+      {(count || slides.length > 1) && (
+        <div className="slider-toolbar">
+          {count && (
+            <span className="slider-count">
+              {slides.length} {count}
+            </span>
+          )}
+          {slides.length > 1 && (
+            <div className="slider-controls">
+              <button
+                type="button"
+                aria-label={tokens(s.previous, { label }) || 'Previous'}
+                aria-controls={trackId}
+                disabled={!position.previous}
+                onClick={() => move(-1)}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="m14 6-6 6 6 6" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                aria-label={tokens(s.next, { label }) || 'Next'}
+                aria-controls={trackId}
+                disabled={!position.next}
+                onClick={() => move(1)}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="m10 6 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          )}
         </div>
-      </div>
+      )}
       <div
         id={trackId}
         ref={trackRef}
         className="product-slider-track"
-        tabIndex={0}
-        aria-label={`${label}. Scroll horizontally or use the previous and next buttons.`}
+        tabIndex={slides.length > 1 ? 0 : undefined}
+        aria-label={slides.length > 1 ? tokens(s.instructions, { label }) || label : label}
         onKeyDown={(event) => {
           if (event.target !== event.currentTarget) return;
           if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -144,7 +189,7 @@ export function ProductSlider({ children, label, autoPlay = false, suspended = f
             key={(slide as { key?: string }).key || index}
             role="group"
             aria-roledescription="slide"
-            aria-label={`${index + 1} of ${slides.length}`}
+            aria-label={tokens(s.position, { number: index + 1, count: slides.length }) || undefined}
           >
             {slide}
           </div>

@@ -1,191 +1,136 @@
-"use client";
-
-import React, { useState } from 'react';
-import Image from 'next/image';
+'use client';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { useDialogFocus } from './useDialogFocus';
 import type { Product } from '@/types/product';
 import { useCart } from '../context/CartContext';
 import { formatCurrency } from '@/lib/utils/formatters';
-
-interface QuickAddModalProps {
-  product: Product | null;
-  onClose: () => void;
-}
-
-export const QuickAddModal: React.FC<QuickAddModalProps> = ({ product, onClose }) => {
+import { useCopy, tokens, Media } from './Content';
+import { useDialogFocus } from './useDialogFocus';
+import { StoreIcon } from './StoreIcon';
+export function QuickAddModal({ product: p, onClose }: { product: Product | null; onClose: () => void }) {
+  const { f, failed } = useCopy('shopping'),
+    { quickAdd: q, options: o, purchase: a } = f;
   const { addToCart } = useCart();
-
-  const [selectedSize, setSelectedSize] = useState<string>(
-    product?.sizes?.[0] || 'M'
+  const [size, setSize] = useState(p?.sizes[0] || 'M'),
+    [color, setColor] = useState(p?.colors?.[0] || '');
+  const [status, set] = useState<'button' | 'adding' | 'added'>('button');
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const ref = useDialogFocus(!!p && !!q && status !== 'added', onClose);
+  if (!p || !q) return null;
+  const values = { name: p.name, category: p.categoryLabel || p.category };
+  const image = p.images?.find((src) => !failed.has(src)) || q.fallbackImage;
+  const category = tokens(q.category, values),
+    title = tokens(q.title, values);
+  const sold = p.stock <= 0;
+  const canBuy = !!(
+    o &&
+    a?.button &&
+    (!p.sizes.length || p.sizes.includes(size)) &&
+    (!p.colors?.length || p.colors.includes(color))
   );
-  const [selectedColor, setSelectedColor] = useState<string>(
-    product?.colors?.[0] || ''
-  );
-  const [quantity, setQuantity] = useState<number>(1);
-  const [isAdding, setIsAdding] = useState<boolean>(false);
-  const [addedSuccess, setAddedSuccess] = useState<boolean>(false);
-
-  const panelRef = useDialogFocus(Boolean(product), onClose);
-
-  if (!product) return null;
-
-  const isOutOfStock = product.stock !== undefined && product.stock <= 0;
-  const sizes = product.sizes && product.sizes.length > 0 ? product.sizes : ['S', 'M', 'L', 'XL'];
-  const colors = product.colors && product.colors.length > 0 ? product.colors : [];
-  const displayImage = product.images?.[0] || '/images/flagship-tee-black.jpg';
-
-  const handleAdd = () => {
-    if (isOutOfStock) return;
-    setIsAdding(true);
-    setTimeout(() => {
-      addToCart(product, selectedSize, selectedColor, quantity);
-      setIsAdding(false);
-      setAddedSuccess(true);
-      setTimeout(() => {
-        setAddedSuccess(false);
-        onClose();
-      }, 700);
+  const add = () => {
+    if (sold || status !== 'button' || !canBuy) return;
+    set('adding');
+    timer.current = setTimeout(() => {
+      addToCart(p, size, color, 1);
+      set('added');
+      timer.current = setTimeout(onClose, 700);
     }, 300);
   };
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      {/* Backdrop */}
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" inert={status === 'added'}>
       <div
         onClick={onClose}
-        className="absolute inset-0 bg-ink/60 backdrop-blur-sm animate-fade-in cursor-pointer"
+        aria-hidden
+        className="absolute inset-0 bg-ink/60 backdrop-blur-sm animate-fade-in"
       />
-
-      {/* Modal Card */}
-      <div ref={panelRef} role="dialog" aria-modal="true" aria-label="Choose your size and color" tabIndex={-1} className="quick-add-panel relative w-full max-w-2xl bg-surface border border-zinc-200 rounded-2xl shadow-2xl overflow-hidden z-10 animate-slide-up">
-        {/* Close Button */}
+      <div
+        ref={ref}
+        role="dialog"
+        aria-modal="true"
+        aria-label={q.label || p.name}
+        tabIndex={-1}
+        className="quick-add-panel relative w-full max-w-2xl bg-surface border border-zinc-200 rounded-2xl shadow-2xl z-10 animate-slide-up"
+      >
         <button
+          type="button"
           onClick={onClose}
-          aria-label="Close product options"
-          className="absolute top-4 right-4 text-zinc-400 hover:text-ink p-2 rounded-full hover:bg-zinc-100 transition-colors z-20 cursor-pointer"
+          className="absolute right-3 top-3 grid place-items-center rounded-full z-10"
+          aria-label={q.close || 'Close'}
         >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <StoreIcon name="close" />
         </button>
-
-        <div className="p-6 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-          {/* Product Image */}
-          <div className="sm:col-span-5 aspect-[3/4] bg-canvas rounded-xl overflow-hidden relative border border-zinc-200">
-            <Image
-              src={displayImage}
-              alt={product.name}
-              width={400}
-              height={500}
-              className={`w-full h-full object-cover ${isOutOfStock ? 'opacity-50 grayscale' : ''}`}
-            />
-            {isOutOfStock && (
-              <span className="absolute top-2 left-2 bg-surface border border-zinc-200 text-zinc-700 text-sm font-bold normal-case tracking-wider px-2 py-0.5 rounded shadow-sm">
-                Limited Preview
-              </span>
-            )}
-          </div>
-
-          {/* Details & Selectors */}
-          <div className="sm:col-span-7 space-y-4">
-            <div>
-              <span className="text-sm font-mono normal-case tracking-wider text-zinc-400">
-                {product.categoryLabel || product.category}
-              </span>
-              <h3 className="text-sm sm:text-base font-display font-medium normal-case tracking-wider text-ink leading-snug">
-                {product.name}
-              </h3>
-              <p className="text-sm font-mono font-bold text-ink mt-1">
-                {formatCurrency(product.price, product.currency || 'LKR', true)}
-              </p>
+        <div className="cms-columns">
+          {image && (
+            <div className="relative aspect-square">
+              <Media src={image} alt={tokens(q.alt, values)} fill sizes="340px" className="object-cover" />
+              {sold && q.preview && <span className="product-badge">{q.preview}</span>}
             </div>
-
-            {/* Size Selector */}
-            <div className="space-y-1.5">
-              <span className="text-sm normal-case tracking-wider font-display font-semibold text-zinc-600 block">
-                Select Size:
-              </span>
-              <div className="grid grid-cols-4 gap-1.5">
-                {sizes.map((sz) => (
-                  <button
-                    key={sz}
-                    aria-pressed={selectedSize === sz}
-                    onClick={() => setSelectedSize(sz)}
-                    className={`py-2 text-sm font-mono font-bold rounded-lg border transition-all cursor-pointer ${
-                      selectedSize === sz
-                        ? 'bg-ink text-paper border-ink font-bold shadow-sm'
-                        : 'bg-surface text-zinc-700 border-zinc-300 hover:border-ink'
-                    }`}
-                  >
-                    {sz}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Color Selector if present */}
-            {colors.length > 0 && (
-              <div className="space-y-1.5">
-                <span className="text-sm normal-case tracking-wider font-display font-semibold text-zinc-600 block">
-                  Color:
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {colors.map((c) => (
-                    <button
-                      key={c}
-                      aria-pressed={selectedColor === c}
-                      onClick={() => setSelectedColor(c)}
-                      className={`px-3 py-1 text-sm font-display rounded-lg border transition-all cursor-pointer ${
-                        selectedColor === c
-                          ? 'bg-ink text-paper border-ink font-bold'
-                          : 'bg-surface text-zinc-700 border-zinc-300 hover:border-ink'
-                      }`}
-                    >
-                      {c}
-                    </button>
-                  ))}
-                </div>
-              </div>
+          )}
+          <div className="p-6 pt-16 space-y-4">
+            {category && <span className="eyebrow">{category}</span>}
+            {title && <h2 className="text-xl font-bold">{title}</h2>}
+            {f.price && <strong>{formatCurrency(p.price, p.currency || 'LKR', true)}</strong>}
+            {o && (
+              <>
+                <Options label={o.size} name="Size" values={p.sizes} selected={size} choose={setSize} />
+                <Options
+                  label={o.color}
+                  name="Color"
+                  values={p.colors || []}
+                  selected={color}
+                  choose={setColor}
+                />
+              </>
             )}
-
-            {/* Add to Cart CTA */}
-            <div className="pt-2">
+            {canBuy && (sold ? a.soldOut : a[status]) && (
               <button
-                onClick={handleAdd}
-                disabled={isAdding || isOutOfStock}
-                className={`w-full py-3 px-4 rounded-lg font-display text-sm normal-case tracking-wider font-bold transition-all shadow-sm cursor-pointer flex items-center justify-center space-x-2 ${
-                  isOutOfStock
-                    ? 'bg-zinc-200 text-zinc-500 cursor-not-allowed'
-                    : addedSuccess
-                    ? 'bg-emerald-600 text-paper'
-                    : 'bg-ink text-paper hover:bg-zinc-800'
-                }`}
+                className="button-primary w-full"
+                disabled={sold || status !== 'button'}
+                onClick={add}
               >
-                <span>
-                  {isOutOfStock
-                    ? 'Sold Out'
-                    : isAdding
-                    ? 'Adding to Bag...'
-                    : addedSuccess
-                    ? 'Added to Bag ✓'
-                    : 'Add to Bag'}
-                </span>
+                {sold ? a.soldOut : a[status]}
               </button>
-
-              <div className="text-center pt-2">
-                <Link
-                  href={`/product/${product.slug || product.id}`}
-                  onClick={onClose}
-                  className="text-sm text-zinc-500 hover:text-ink underline font-display"
-                >
-                  View full product details
-                </Link>
-              </div>
-            </div>
+            )}
+            {q.details && (
+              <Link className="text-link" href={'/product/' + (p.slug || p.id)} onClick={onClose}>
+                {q.details}
+              </Link>
+            )}
           </div>
         </div>
       </div>
     </div>
   );
-};
+}
+export function Options({
+  name,
+  label,
+  values,
+  selected,
+  choose,
+}: {
+  name: string;
+  label?: string;
+  values: string[];
+  selected: string;
+  choose: (s: string) => void;
+}) {
+  return values.length ? (
+    <fieldset className="flex flex-wrap gap-2">
+      <legend className={label ? 'mb-2 font-semibold' : 'sr-only'}>{label || name}</legend>
+      {values.map((v) => (
+        <button
+          key={v}
+          type="button"
+          aria-pressed={v === selected}
+          className="border border-zinc-300 px-3 py-2"
+          onClick={() => choose(v)}
+        >
+          {v}
+        </button>
+      ))}
+    </fieldset>
+  ) : null;
+}
