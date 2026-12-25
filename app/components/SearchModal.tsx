@@ -68,7 +68,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
   const { f, items, failed } = useCopy('search'),
     { search: s, suggestions, results: r, empty } = f;
   if (!isOpen || !s) return null;
-  const rows = links(items('suggestions'));
+  const rows = links(items('suggestions')).filter(
+    (i) => !['/lookbook', '/journal'].some((p) => i.href === p || i.href.startsWith(p + '/')),
+  );
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-ink/60 backdrop-blur-sm animate-fade-in">
       <div className="fixed inset-0" onClick={onClose} aria-hidden />

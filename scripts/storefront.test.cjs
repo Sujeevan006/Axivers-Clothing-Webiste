@@ -171,7 +171,7 @@ test('allowlist, GET only, no-store, timeout and fallbacks', async () => {
     global.fetch = async (url, opts) => {
       calls++;
       assert.equal(url.href, 'https://admin.example/api/content?page=home');
-      assert.equal(opts.cache, 'no-store');
+      assert.equal(opts.next?.revalidate, 60);
       assert.equal(opts.credentials, 'omit');
       assert.ok(opts.signal);
       return Response.json({ schema: 1, id: 'home', sections: {} });
@@ -201,7 +201,6 @@ test('render every screen with defaults, each section off, each section alone, a
     global: 'Header',
     shopping: 'ProductCard',
     drawer: 'CartDrawer',
-    journal: 'Journal',
     search: 'SearchModal',
   };
   for (const [id, page] of Object.entries(pages)) {
@@ -210,11 +209,9 @@ test('render every screen with defaults, each section off, each section alone, a
       ? component(name)
       : page.template
         ? component('CollectionPage')
-        : id.startsWith('article-')
-          ? component('Journal', 'Article')
-          : fs.existsSync('app/' + id + '/Screen.tsx')
-            ? source('./app/' + id + '/Screen').default
-            : component('Information');
+        : fs.existsSync('app/' + id + '/Screen.tsx')
+          ? source('./app/' + id + '/Screen').default
+          : component('Information');
     const child = el(screen, {
       collectionKey: page.template ? id.slice('collection-'.length) : undefined,
       initialProducts: [product],
@@ -476,10 +473,4 @@ test('empty shell, header/footer gates, edited article and independent card acti
   const cards = render('home', el(component('HomeSections', 'ShopCategories')), home);
   assert.match(cards, /Edited label/);
   assert.doesNotMatch(cards, /href="\/collections\/men"/);
-  const id = 'article-' + home.sections.discovery.items[0].fields.article;
-  const article = docs[id].sections.header.fields;
-  const saved = article.title;
-  article.title = 'Current article name';
-  assert.match(render('home', el(component('EditorialDiscovery'))), /Current article name/);
-  article.title = saved;
 });

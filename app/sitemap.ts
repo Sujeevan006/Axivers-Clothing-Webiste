@@ -12,7 +12,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/accessories',
     '/fabric-technology',
     '/our-story',
-    '/lookbook',
     '/size-guide',
     '/shipping',
     '/returns',

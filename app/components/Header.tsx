@@ -13,18 +13,21 @@ export function Header() {
   const pathname = usePathname();
   const menu = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const rawNav = links(items('navigation')),
-    help = links(items('mobileHelp'));
+  const removedPaths = ['/lookbook', '/journal', '/contact'];
+  const filteredNav = links(items('navigation')).filter(
+    (i) => !removedPaths.some((p) => i.href === p || i.href.startsWith(p + '/')),
+  );
+  const help = links(items('mobileHelp'));
   const nav =
-    rawNav.length > 0 && !rawNav.some((i) => i.href === '/accessories')
+    filteredNav.length > 0 && !filteredNav.some((i) => i.href === '/accessories')
       ? (() => {
-          const shopIndex = rawNav.findIndex((i) => i.href === '/shop');
+          const shopIndex = filteredNav.findIndex((i) => i.href === '/shop');
           const entry = { id: 'accessories-nav', href: '/accessories', label: 'Accessories' };
           return shopIndex >= 0
-            ? [...rawNav.slice(0, shopIndex + 1), entry, ...rawNav.slice(shopIndex + 1)]
-            : [...rawNav, entry];
+            ? [...filteredNav.slice(0, shopIndex + 1), entry, ...filteredNav.slice(shopIndex + 1)]
+            : [...filteredNav, entry];
         })()
-      : rawNav;
+      : filteredNav;
   const search = !!(t?.search && docs.search.sections.search),
     hasHeader = !!h;
   const account = t?.account && t.accountHref;

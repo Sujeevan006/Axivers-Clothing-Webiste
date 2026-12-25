@@ -5,10 +5,18 @@ export function Footer() {
   const { f, items } = useCopy('global'),
     { brand: b, contact: c, bottom } = f;
   if (!f.footer) return null;
-  const social = links(items('social')),
-    groups = ['help', 'policy'].filter((k) => f[k]?.title || links(items(k)).length);
+  const removed = ['/lookbook', '/journal'];
+  const cleanLinks = (rows: ReturnType<typeof links>) =>
+    rows.filter((i) => !removed.some((p) => i.href === p || i.href.startsWith(p + '/')));
+  const social = cleanLinks(links(items('social'))),
+    groups = ['help', 'policy'].filter((k) => f[k]?.title || cleanLinks(links(items(k))).length);
   const brand = b?.image || b?.description || b?.location || social.length > 0;
-  const contact = heading(c) || pair(c);
+  const contactFields = c
+    ? removed.some((p) => c.secondaryHref === p || c.secondaryHref?.startsWith(p + '/'))
+      ? { ...c, secondaryButton: '', secondaryHref: '' }
+      : c
+    : c;
+  const contact = heading(contactFields) || pair(contactFields);
   const row = bottom?.copyright || bottom?.tagline;
   if (!brand && !groups.length && !contact && !row) return null;
   return (
@@ -36,22 +44,29 @@ export function Footer() {
                 )}
               </div>
             )}
-            {groups.map((k) => (
-              <nav key={k} aria-label={f[k].title || k}>
-                {f[k].title && <h3>{f[k].title}</h3>}
-                {links(items(k)).map((i) => (
-                  <Link key={i.id} href={i.href}>
-                    {i.label}
-                  </Link>
-                ))}
-              </nav>
-            ))}
+            {groups.map((k) => {
+              const rows = cleanLinks(links(items(k)));
+              const groupLinks =
+                k === 'help' && !rows.some((i) => i.href === '/contact')
+                  ? [{ id: 'contact-footer', href: '/contact', label: 'Contact us' }, ...rows]
+                  : rows;
+              return (
+                <nav key={k} aria-label={f[k].title || k}>
+                  {f[k].title && <h3>{f[k].title}</h3>}
+                  {groupLinks.map((i) => (
+                    <Link key={i.id} href={i.href}>
+                      {i.label}
+                    </Link>
+                  ))}
+                </nav>
+              );
+            })}
             {contact && (
               <div className="footer-contact" id="early-access">
-                {c.title && <h3>{c.title}</h3>}
-                {c.description && <p>{c.description}</p>}
-                <Action v={c} className="footer-contact-link" arrow="→" />
-                <Action v={c} second />
+                {contactFields.title && <h3>{contactFields.title}</h3>}
+                {contactFields.description && <p>{contactFields.description}</p>}
+                <Action v={contactFields} className="footer-contact-link" arrow="→" />
+                <Action v={contactFields} second />
               </div>
             )}
           </div>

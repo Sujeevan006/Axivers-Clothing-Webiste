@@ -30,8 +30,6 @@
       "app/components/BrandStatement.tsx",
       "app/components/LogoMarquee.tsx",
       "app/components/FeaturedCollection.tsx",
-      "app/components/EditorialDiscovery.tsx",
-      "app/components/Journal.tsx",
       "app/components/Content.tsx",
       "lib/storefront/server.tsx"
     ],
@@ -47,7 +45,6 @@
       "compact": "eyebrow title button href empty",
       "statement": "image alt caption note eyebrow title secondLine description button href secondaryButton secondaryHref | text",
       "wordmarks": "label | text",
-      "discovery": "eyebrow title button href | article image alt button",
       "metadata": "title description image alt"
     }
   },
@@ -162,19 +159,6 @@
       "journey": "eyebrow title description href button secondaryHref secondaryButton"
     }
   },
-  "lookbook": {
-    "files": [
-      "app/components/Information.tsx",
-      "app/components/Content.tsx",
-      "lib/storefront/server.tsx"
-    ],
-    "sections": {
-      "metadata": "title description image alt",
-      "intro": "eyebrow title description",
-      "looks": "title subtitle image alt specs description button href",
-      "action": "title description href button"
-    }
-  },
   "fabric-technology": {
     "files": [
       "app/components/Information.tsx",
@@ -187,34 +171,6 @@
       "highlights": "eyebrow title description",
       "details": "title description | num title subtitle desc highlight",
       "action": "title description href button secondaryHref secondaryButton"
-    }
-  },
-  "journal": {
-    "files": [
-      "app/components/Journal.tsx",
-      "app/components/Content.tsx",
-      "lib/storefront/server.tsx"
-    ],
-    "sections": {
-      "metadata": "title description image alt",
-      "intro": "eyebrow title description",
-      "featured": "button",
-      "recent": "title countLabel button"
-    }
-  },
-  "article": {
-    "files": [
-      "app/components/Journal.tsx",
-      "app/components/Content.tsx",
-      "lib/storefront/server.tsx"
-    ],
-    "sections": {
-      "back": "href button",
-      "header": "category readTime publishedAt title excerpt",
-      "cover": "image alt",
-      "body": "lead quote | text",
-      "related": "title productSlug button",
-      "metadata": "title description image alt"
     }
   },
   "care-guide": {

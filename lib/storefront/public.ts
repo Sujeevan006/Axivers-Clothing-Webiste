@@ -33,9 +33,14 @@ export function validate(id: string, data: unknown): Document {
   if (!isPage(id) || !record(data) || data.schema !== 1 || data.id !== id || !record(data.sections))
     throw Error('Invalid page');
   const sections: Document['sections'] = {};
+  const deprecated: Record<string, string[]> = { home: ['discovery'] };
   for (const [key, s] of Object.entries(data.sections)) {
     const defs = pages[id].sections;
-    if (!Object.hasOwn(defs, key) || !record(s) || !Array.isArray(s.items) || s.items.length > maxItems)
+    if (!Object.hasOwn(defs, key)) {
+      if (deprecated[id]?.includes(key)) continue;
+      throw Error('Invalid section');
+    }
+    if (!record(s) || !Array.isArray(s.items) || s.items.length > maxItems)
       throw Error('Invalid section');
     const seen = new Set<string>();
     const items = s.items.map((item) => {
@@ -75,10 +80,10 @@ export async function requestPage(id: string, origin?: string): Promise<Result> 
       const url = new URL('/api/content', base);
       url.search = new URLSearchParams({ page: id }).toString();
       const response = await fetch(url, {
-        cache: 'no-store',
+        next: { revalidate: 60 },
         credentials: 'omit',
         redirect: 'error',
-        signal: AbortSignal.timeout(6000),
+        signal: AbortSignal.timeout(2500),
       });
       if (response.ok) {
         const text = await response.text();

@@ -11,7 +11,6 @@ import {
 import { LogoMarquee } from './LogoMarquee';
 import { FeaturedCollection } from './FeaturedCollection';
 import { BrandStatement } from './BrandStatement';
-import { EditorialDiscovery } from './EditorialDiscovery';
 import { useCopy } from './Content';
 export function Home({ initialProducts }: { initialProducts: Product[] }) {
   const { f } = useCopy();
@@ -29,7 +28,6 @@ export function Home({ initialProducts }: { initialProducts: Product[] }) {
       {f.compact && <FeaturedCollection initialProducts={initialProducts} variant="compact" />}
       <BrandStatement />
       <BrandWordmarks />
-      <EditorialDiscovery />
     </div>
   );
 }

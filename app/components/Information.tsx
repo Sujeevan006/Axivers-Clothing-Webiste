@@ -2,7 +2,6 @@
 import { Fragment } from 'react';
 import type { Fields } from '@/lib/storefront/content';
 import { useCopy, Media, Intro, Action, Chart, linked, heading, pair } from './Content';
-import { LookbookView } from './LookbookView';
 function Copy({ v }: { v?: Fields }) {
   if (!v) return null;
   return (
@@ -106,11 +105,7 @@ function Tracking({ v }: { v: Fields }) {
   );
 }
 export function Information() {
-  const { f, items, route } = useCopy();
-  const looks = items('looks').filter((i) => heading(i) || i.image || i.specs || i.subtitle);
-  if (route === 'lookbook') {
-    return <LookbookView intro={f.intro} looks={looks} action={f.action} />;
-  }
+  const { f, items } = useCopy();
   const chart = f.chart,
     keys = ['size', 'chest', 'shoulder', 'fit'];
   const rows = items('chart').filter((i) => keys.some((k) => chart[k] && i[k]));
@@ -130,13 +125,9 @@ export function Information() {
     'clause4',
   ];
   return (
-    <div className={'cms-information' + (route === 'lookbook' ? ' lookbook-page' : '')}>
+    <div className="cms-information">
       <Masthead v={f.hero} />
-      <div
-        className={
-          'cms-page cms-stack ' + (route === 'lookbook' ? 'max-w-7xl' : f.hero ? 'max-w-5xl' : 'max-w-4xl')
-        }
-      >
+      <div className={'cms-page cms-stack ' + (f.hero ? 'max-w-5xl' : 'max-w-4xl')}>
         <Intro v={f.intro} />
         <Story v={f.origin} />
         {[f.philosophy, f.vision].some(heading) && (
@@ -151,36 +142,6 @@ export function Information() {
           </div>
         )}
         <Story v={f.craft} reverse />
-        {!!looks.length && (
-          <div className="cms-looks">
-            {looks.map((i) => (
-              <article key={i.id} className="lookbook-card group">
-                {i.image && (
-                  <div className="lookbook-card-media relative aspect-[4/5] overflow-hidden">
-                    <Media
-                      src={i.image}
-                      alt={i.alt}
-                      fill
-                      sizes="(max-width:760px) 100vw,50vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                )}
-                {(heading(i) || i.specs || i.subtitle) && (
-                  <div className="lookbook-card-body">
-                    <div className="lookbook-card-header">
-                      {i.title && <h3>{i.title}</h3>}
-                      {i.subtitle && <span className="lookbook-card-tag">{i.subtitle}</span>}
-                    </div>
-                    {i.specs && <p className="lookbook-card-specs">{i.specs}</p>}
-                    {i.description && <p className="lookbook-card-desc">{i.description}</p>}
-                    <Action v={i} arrow="→" className="lookbook-card-link" />
-                  </div>
-                )}
-              </article>
-            ))}
-          </div>
-        )}
         {heading(f.notice) && (
           <section className="cms-panel">
             <Copy v={f.notice} />

@@ -1,21 +1,12 @@
 import 'server-only';
 import { cache, type ReactNode } from 'react';
 import type { Metadata } from 'next';
-import { pages } from './content';
 import { requestPage } from './public';
 import { Storefront } from '@/app/components/Storefront';
 import { tokens } from './tokens';
 export const load = cache((id: string) => requestPage(id, process.env.AXIVERS_ADMIN_ORIGIN));
-const articles = Object.keys(pages).filter((id) => id.startsWith('article-'));
 export async function Frame({ id, children }: { id: string; children: ReactNode }) {
-  const ids = [
-    id,
-    'global',
-    'shopping',
-    'search',
-    'drawer',
-    ...(['home', 'journal'].includes(id) ? articles : []),
-  ];
+  const ids = [id, 'global', 'shopping', 'search', 'drawer'];
   const results = await Promise.all(ids.map(load));
   return (
     <Storefront id={id} results={results}>
@@ -37,16 +28,6 @@ export async function metadata(
       image: product.images?.[0] || '/images/flagship-tee-black.jpg',
       alt: product.name,
     };
-  if (!override && id.startsWith('article-')) {
-    const header = page.sections.header?.fields,
-      cover = page.sections.cover?.fields;
-    override = {
-      title: header?.title || '',
-      description: header?.excerpt || '',
-      image: cover?.image || '',
-      alt: cover?.alt || '',
-    };
-  }
   const values = product
     ? { name: product.name, description: product.description, tagline: product.tagline || '' }
     : {};
