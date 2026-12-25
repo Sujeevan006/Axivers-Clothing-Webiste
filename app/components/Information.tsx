@@ -126,7 +126,7 @@ export function Information() {
     'clause4',
   ];
   return (
-    <div className="cms-information">
+    <div className={'cms-information' + (route === 'lookbook' ? ' lookbook-page' : '')}>
       <Masthead v={f.hero} />
       <div
         className={
@@ -150,30 +150,27 @@ export function Information() {
         {!!looks.length && (
           <div className="cms-looks">
             {looks.map((i) => (
-              <article
-                key={i.id}
-                className="group rounded-2xl overflow-hidden bg-surface border border-zinc-200 shadow-sm"
-              >
+              <article key={i.id} className="lookbook-card group">
                 {i.image && (
-                  <div className="relative aspect-[4/5] overflow-hidden">
+                  <div className="lookbook-card-media relative aspect-[4/5] overflow-hidden">
                     <Media
                       src={i.image}
                       alt={i.alt}
                       fill
                       sizes="(max-width:760px) 100vw,50vw"
-                      className="object-cover group-hover:scale-102 transition-transform duration-700"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
                 )}
                 {(heading(i) || i.specs || i.subtitle) && (
-                  <div className="p-6 space-y-2">
-                    <div className="flex flex-wrap gap-2 justify-between">
-                      {i.title && <h3 className="font-bold">{i.title}</h3>}
-                      {i.subtitle && <span>{i.subtitle}</span>}
+                  <div className="lookbook-card-body">
+                    <div className="lookbook-card-header">
+                      {i.title && <h3>{i.title}</h3>}
+                      {i.subtitle && <span className="lookbook-card-tag">{i.subtitle}</span>}
                     </div>
-                    {i.specs && <p className="text-muted">{i.specs}</p>}
-                    {i.description && <p>{i.description}</p>}
-                    <Action v={i} arrow="→" />
+                    {i.specs && <p className="lookbook-card-specs">{i.specs}</p>}
+                    {i.description && <p className="lookbook-card-desc">{i.description}</p>}
+                    <Action v={i} arrow="→" className="lookbook-card-link" />
                   </div>
                 )}
               </article>

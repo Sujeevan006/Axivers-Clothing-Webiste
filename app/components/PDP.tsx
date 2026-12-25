@@ -37,7 +37,6 @@ export const PDP: React.FC<PDPProps> = ({ product: initial }) => {
   const [showWaitlistModal, setShowWaitlistModal] = useState<boolean>(false);
   const [waitlistEmail, setWaitlistEmail] = useState<string>('');
   const [waitlistSubmitted, setWaitlistSubmitted] = useState<boolean>(false);
-  const [openAccordion, setOpenAccordion] = useState<string | null>('fabric');
   const [storeSettings, setStoreSettings] = useState<StoreSettings>(DEFAULT_STORE_SETTINGS);
 
   const { addToCart } = useCart();
@@ -142,10 +141,6 @@ export const PDP: React.FC<PDPProps> = ({ product: initial }) => {
       setWaitlistSubmitted(false);
       setWaitlistEmail('');
     }, 2000);
-  };
-
-  const toggleAccordion = (section: string) => {
-    setOpenAccordion(openAccordion === section ? null : section);
   };
 
   if (!live) return <Intro v={f.unavailable} />;
@@ -368,34 +363,20 @@ export const PDP: React.FC<PDPProps> = ({ product: initial }) => {
               )}
             </div>
             {a?.note && <p className="text-center text-muted">{a.note}</p>}
-            {!!panels.length && (
-              <div className="space-y-2">
-                {panels.map((panel) => (
-                  <section
-                    key={panel.key}
-                    className="border border-zinc-200 rounded-xl overflow-hidden bg-surface"
-                  >
-                    {panel.title && (
-                      <button
-                        className="flex w-full text-left justify-between gap-2 px-4 py-3"
-                        aria-expanded={openAccordion === panel.key}
-                        onClick={() => toggleAccordion(panel.key)}
-                      >
-                        {panel.title}
-                        <span aria-hidden>{openAccordion === panel.key ? '−' : '+'}</span>
-                      </button>
-                    )}
-                    {(!panel.title || openAccordion === panel.key) && (
-                      <div className="p-4 space-y-2">
-                        {panel.lines.map((line, n) => (line ? <p key={n}>{line}</p> : null))}
-                      </div>
-                    )}
-                  </section>
-                ))}
-              </div>
-            )}
           </div>
         </div>
+        {!!panels.length && (
+          <div className="product-details-grid">
+            {panels.map((panel) => (
+              <section key={panel.key} className="product-detail-card">
+                {panel.title && <h2 className="product-detail-title">{panel.title}</h2>}
+                <div className="product-detail-content">
+                  {panel.lines.map((line, n) => (line ? <p key={n}>{line}</p> : null))}
+                </div>
+              </section>
+            ))}
+          </div>
+        )}
       </div>
       {isZoomed && canZoom && (
         <div

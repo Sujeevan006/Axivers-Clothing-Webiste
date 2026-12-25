@@ -35,7 +35,7 @@ export function StoryCard({
   featured?: boolean;
 }) {
   return (
-    <article className={featured ? 'cms-columns' : 'discovery-card'}>
+    <article className={featured ? 'journal-featured' : 'discovery-card journal-card'}>
       {a.src && (
         <Link
           href={a.href}
@@ -47,7 +47,7 @@ export function StoryCard({
             alt={a.alt}
             fill
             quality={90}
-            sizes="(max-width:760px) 100vw, 40vw"
+            sizes={featured ? '(max-width:760px) 100vw, 55vw' : '(max-width:760px) 100vw, 33vw'}
             className="object-cover"
           />
         </Link>
@@ -56,14 +56,14 @@ export function StoryCard({
         <div className="discovery-caption">
           {a.meta && <span className="article-meta">{a.meta}</span>}
           {a.title && (
-            <h3 className="text-xl font-bold">
+            <h3>
               <Link href={a.href}>{a.title}</Link>
             </h3>
           )}
           {a.excerpt && <p>{a.excerpt}</p>}
           {button && (
-            <Link className="text-link" href={a.href}>
-              {button} →
+            <Link className="journal-read-link" href={a.href}>
+              {button} <span aria-hidden="true">→</span>
             </Link>
           )}
         </div>
@@ -79,16 +79,16 @@ export function Journal() {
     .filter((i) => !!i);
   const recent = rows.slice(f.featured ? 1 : 0);
   return (
-    <div className="cms-page cms-stack">
-      <Intro v={f.intro} />
+    <div className="journal-page cms-page cms-stack">
+      <Intro v={f.intro} className="journal-intro" />
       {f.featured && rows[0] && <StoryCard featured data={rows[0]} button={f.featured.button} />}
       {f.recent && recent.length > 0 && (
-        <>
+        <section className="journal-recent">
           {(f.recent.title || f.recent.countLabel) && (
-            <div className="flex flex-wrap gap-4 justify-between">
-              {f.recent.title && <h2 className="text-2xl font-bold">{f.recent.title}</h2>}
+            <div className="journal-recent-header">
+              {f.recent.title && <h2>{f.recent.title}</h2>}
               {f.recent.countLabel && (
-                <span>
+                <span className="journal-count">
                   {recent.length} {tokens(f.recent.countLabel, { count: recent.length })}
                 </span>
               )}
@@ -99,7 +99,7 @@ export function Journal() {
               <StoryCard key={a.id} data={a} button={f.recent.button} />
             ))}
           </div>
-        </>
+        </section>
       )}
     </div>
   );
