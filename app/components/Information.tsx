@@ -2,6 +2,7 @@
 import { Fragment } from 'react';
 import type { Fields } from '@/lib/storefront/content';
 import { useCopy, Media, Intro, Action, Chart, linked, heading, pair } from './Content';
+import { LookbookView } from './LookbookView';
 function Copy({ v }: { v?: Fields }) {
   if (!v) return null;
   return (
@@ -107,6 +108,9 @@ function Tracking({ v }: { v: Fields }) {
 export function Information() {
   const { f, items, route } = useCopy();
   const looks = items('looks').filter((i) => heading(i) || i.image || i.specs || i.subtitle);
+  if (route === 'lookbook') {
+    return <LookbookView intro={f.intro} looks={looks} action={f.action} />;
+  }
   const chart = f.chart,
     keys = ['size', 'chest', 'shoulder', 'fit'];
   const rows = items('chart').filter((i) => keys.some((k) => chart[k] && i[k]));
