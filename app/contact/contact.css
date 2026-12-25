@@ -1,0 +1,252 @@
+.contact-page {
+  --panel-padding: clamp(20px, 3vw, 38px);
+  line-height: 1.55;
+}
+
+.contact-intro {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.contact-intro .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.contact-intro .eyebrow::before,
+.contact-intro .eyebrow::after {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+}
+
+#main-content .contact-intro h1 {
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.1;
+}
+
+.contact-intro p {
+  max-width: 650px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 80px);
+}
+
+.contact-layout > :only-child {
+  grid-column: 1 / -1;
+  width: min(100%, 660px);
+  margin-inline: auto;
+}
+
+.contact-layout h2 {
+  font-size: clamp(23px, 2vw, 28px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.contact-layout p {
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+.contact-details:not(:only-child) {
+  padding-top: calc(var(--panel-padding) + 1px);
+}
+
+.contact-detail {
+  display: flex;
+  align-items: start;
+  gap: 18px;
+}
+
+.contact-details h2 + .contact-detail {
+  margin-top: 26px;
+}
+
+.contact-detail + .contact-detail {
+  border-top: 1px solid var(--color-zinc-200);
+  padding-top: 19px;
+  margin-top: 19px;
+}
+
+.contact-detail .benefit-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.contact-detail h3 {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.4;
+  margin-bottom: 5px;
+}
+
+.contact-detail p + p,
+.contact-detail a + p {
+  margin-top: 3px;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.contact-detail p + .contact-links {
+  margin-top: 8px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 27px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-zinc-300);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms;
+}
+
+.contact-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.contact-page svg {
+  flex-shrink: 0;
+}
+
+.contact-panel {
+  display: grid;
+  gap: 22px;
+  border-radius: 16px;
+  padding: var(--panel-padding);
+  border: 1px solid #d1d1d1;
+  background: #f7f7f7;
+}
+
+.contact-form h2 + p {
+  margin-top: 8px;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.contact-form label > span {
+  margin: 0;
+}
+
+.contact-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 20px 16px;
+}
+
+.contact-options label {
+  flex: 1 1 200px;
+}
+
+.contact-form :is(input, textarea, select) {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #c9c9c9;
+  border-radius: 8px;
+  background: #fff;
+  line-height: 1.5;
+  font-weight: 400;
+  transition: border-color 160ms;
+}
+
+.contact-form :is(input, textarea, select):focus {
+  border-color: var(--color-ink);
+  outline: 1px solid var(--color-ink);
+  outline-offset: 0;
+}
+
+.contact-select {
+  display: grid;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+}
+
+.contact-select select {
+  appearance: none;
+  padding-right: 40px;
+  text-overflow: ellipsis;
+}
+
+.contact-select svg {
+  position: absolute;
+  right: 14px;
+  pointer-events: none;
+}
+
+.contact-form textarea {
+  min-height: 144px;
+  resize: vertical;
+}
+
+.contact-panel .button-primary {
+  gap: 12px;
+}
+
+.contact-form button:disabled {
+  opacity: 0.65;
+}
+
+.contact-success {
+  justify-items: center;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 660px);
+    margin-inline: auto;
+  }
+
+  .contact-details:not(:only-child) {
+    padding-top: 0;
+  }
+
+  .contact-detail {
+    gap: 14px;
+  }
+
+  .contact-detail p,
+  .contact-form textarea::placeholder {
+    text-wrap: balance;
+  }
+
+  .contact-detail .benefit-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .contact-form {
+    gap: 18px;
+  }
+}

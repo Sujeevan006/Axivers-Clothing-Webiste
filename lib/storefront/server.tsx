@@ -50,12 +50,11 @@ export async function metadata(
   const values = product
     ? { name: product.name, description: product.description, tagline: product.tagline || '' }
     : {};
-  const title = tokens(override?.title || site?.title, values);
-  const description = tokens(override?.description || site?.description, values);
-  const image = override?.image || site?.image;
-  const images = image
-    ? [{ url: image, alt: tokens(override?.image ? override.alt : site?.alt, values) }]
-    : [];
+  // A page override replaces the entire set, including explicitly cleared fields.
+  const source = override ?? site;
+  const title = tokens(source?.title, values);
+  const description = tokens(source?.description, values);
+  const images = source?.image ? [{ url: source.image, alt: tokens(source.alt, values) }] : [];
   return {
     title: title || null,
     description: description || null,

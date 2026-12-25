@@ -37,6 +37,9 @@ export function Input({
     </label>
   );
 }
+export function hasMoneyRows(v?: Fields): v is Fields {
+  return !!(v?.title || v?.subtotal || v?.delivery || v?.total);
+}
 export function MoneyRows({
   v,
   subtotal,
@@ -52,7 +55,7 @@ export function MoneyRows({
   count?: number;
   currency?: string;
 }) {
-  if (!v || !(v.title || v.subtotal || v.delivery || v.total)) return null;
+  if (!hasMoneyRows(v)) return null;
   return (
     <div className="space-y-2 text-sm">
       {v.title && <h2>{v.title}</h2>}

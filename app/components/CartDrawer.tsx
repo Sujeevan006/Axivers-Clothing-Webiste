@@ -20,13 +20,14 @@ export function CartDrawer() {
     set(false);
     done(undefined);
   };
-  const ref = useDialogFocus(isCartOpen, close);
+  const available = !!(h && f.items);
+  const ref = useDialogFocus(isCartOpen && available, close);
   const eligible =
     canCheckout(f) && totals.settings.ordersEnabled && !!cartItems.length && !!f.checkout?.button;
   useEffect(() => {
     if (!eligible) set(false);
   }, [eligible]);
-  if (!isCartOpen) return null;
+  if (!isCartOpen || !available) return null;
   const title = receipt ? h.success : details ? h.shipping : h.bag;
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">

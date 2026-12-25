@@ -90,6 +90,7 @@ export function ProductsPage({
   }
   const count = list.length === 1 ? sort?.singular : sort?.plural;
   const hasColor = v?.allColors && colors.length > 1;
+  const bannerCopy = banner?.badge || banner?.title || banner?.tagline || banner?.description;
   return (
     <div className={collectionKey ? 'collection-page' : 'catalog-page'}>
       {(linked(breadcrumb) || breadcrumb?.title) && (
@@ -101,7 +102,7 @@ export function ProductsPage({
           </div>
         </div>
       )}
-      {banner && (
+      {(bannerCopy || banner?.image) && (
         <div className="cms-columns site-shell">
           <Media
             src={banner.image}
@@ -110,12 +111,14 @@ export function ProductsPage({
             height={560}
             className="w-full object-cover"
           />
-          <div className="space-y-3">
-            {banner.badge && <span className="eyebrow">{banner.badge}</span>}
-            {banner.title && <h2 className="text-3xl font-bold">{banner.title}</h2>}
-            {banner.tagline && <strong>{banner.tagline}</strong>}
-            {banner.description && <p>{banner.description}</p>}
-          </div>
+          {bannerCopy && (
+            <div className="space-y-3">
+              {banner.badge && <span className="eyebrow">{banner.badge}</span>}
+              {banner.title && <h2 className="text-3xl font-bold">{banner.title}</h2>}
+              {banner.tagline && <strong>{banner.tagline}</strong>}
+              {banner.description && <p>{banner.description}</p>}
+            </div>
+          )}
         </div>
       )}
       {collectionKey && <ShopCategories navigation />}

@@ -25,6 +25,7 @@ const product = {
 };
 let cart = [];
 const mocks = {
+  'server-only': {},
   'next/link': ({ href, children, ...props }) => el('a', { href, ...props }, children),
   'next/image': ({ src, alt }) => el('img', { src, alt }),
   'next/navigation': {
@@ -215,7 +216,7 @@ test('render every screen with defaults, each section off, each section alone, a
             ? source('./app/' + id + '/Screen').default
             : component('Information');
     const child = el(screen, {
-      collectionKey: page.template ? 'men' : undefined,
+      collectionKey: page.template ? id.slice('collection-'.length) : undefined,
       initialProducts: [product],
       product,
       isOpen: true,
@@ -227,18 +228,115 @@ test('render every screen with defaults, each section off, each section alone, a
     for (const [key, section] of Object.entries(doc.sections)) {
       const copy = structuredClone(doc);
       delete copy.sections[key];
-      if (id === 'drawer' && key === 'header') continue;
       render(id, child, copy);
-      if (id !== 'drawer') render(id, child, { ...doc, sections: { [key]: section } });
+      render(id, child, { ...doc, sections: { [key]: section } });
+      if (section.items.length) {
+        for (const items of [[], section.items.slice(-1), section.items.toReversed()]) {
+          const edited = structuredClone(doc);
+          edited.sections[key].items = items;
+          render(id, child, validate(id, edited));
+        }
+      }
     }
-    if (id !== 'drawer')
-      assert.doesNotMatch(
-        render(id, child, { ...doc, sections: {} }),
-        /<(button|img|a |input|h1|h2|p>|form|table)/,
-        id,
-      );
+    assert.doesNotMatch(
+      render(id, child, { ...doc, sections: {} }),
+      /<(button|img|a |input|h1|h2|p>|form|table)/,
+      id,
+    );
     assert.equal(render(id, child), html);
   }
+});
+if (process.env.CHECK_PUBLIC_CONTENT === '1') {
+  test('published pages conform to the storefront contract', async () => {
+    const ids = Object.keys(pages);
+    const changed = [];
+    for (let offset = 0; offset < ids.length; offset += 5) {
+      await Promise.all(
+        ids.slice(offset, offset + 5).map(async (id) => {
+          const origin = 'https://admin.axivers.com';
+          const response = await fetch(origin + '/api/content?' + new URLSearchParams({ page: id }), {
+            credentials: 'omit',
+            redirect: 'error',
+            cache: 'no-store',
+            signal: AbortSignal.timeout(15000),
+          });
+          assert.equal(response.status, 200, id);
+          const page = validate(id, await response.json());
+          const baseline = defaults(id);
+          const keys = Object.keys(pages[id].sections);
+          const diff = keys.filter(
+            (k) => !require('node:util').isDeepStrictEqual(page.sections[k], baseline.sections[k]),
+          );
+          if (diff.length) changed.push([id, diff]);
+        }),
+      );
+    }
+    console.log('Validated documents', ids.length, 'Published differences', JSON.stringify(changed));
+  });
+}
+test('cleared overrides remain empty and disabled overrides retain product metadata', async () => {
+  const { metadata } = source('./lib/storefront/server');
+  const original = global.fetch;
+  const origin = process.env.AXIVERS_ADMIN_ORIGIN;
+  const home = defaults('home');
+  home.sections.metadata = { fields: {}, items: [] };
+  process.env.AXIVERS_ADMIN_ORIGIN = 'https://admin.example';
+  global.fetch = async (url) => {
+    const id = url.searchParams.get('page');
+    return Response.json(id === 'home' ? home : defaults(id));
+  };
+  try {
+    const cleared = await metadata('home');
+    assert.equal(cleared.title, null);
+    assert.equal(cleared.description, null);
+    assert.deepEqual(cleared.openGraph.images, []);
+    const detail = await metadata('product', product);
+    assert.match(detail.title, /Sample item/);
+    assert.equal(detail.description, product.description);
+  } finally {
+    global.fetch = original;
+    if (origin === undefined) delete process.env.AXIVERS_ADMIN_ORIGIN;
+    else process.env.AXIVERS_ADMIN_ORIGIN = origin;
+  }
+});
+test('all collection banners support image-only, copy-only and empty layouts', () => {
+  for (const [id, page] of Object.entries(pages)) {
+    if (!page.template) continue;
+    const child = el(component('CollectionPage'), { collectionKey: id.slice('collection-'.length) });
+    const banner = { fields: { image: '/images/banner.jpg' }, items: [] };
+    const doc = { schema: 1, id, sections: { banner } };
+    const check = () => render(id, child, validate(id, doc));
+    assert.match(check(), /<img/);
+    assert.doesNotMatch(check(), /space-y-3/);
+    banner.fields = { title: 'Collection name' };
+    assert.match(check(), /Collection name/);
+    assert.doesNotMatch(check(), /<img/);
+    banner.fields = {};
+    assert.doesNotMatch(check(), /cms-columns/);
+  }
+});
+test('contact details and form collapse independently without leftover icons or fields', () => {
+  const child = el(source('./app/contact/Screen').default);
+  const doc = defaults('contact');
+  const section = doc.sections;
+  const check = () => render('contact', child, validate('contact', doc));
+  assert.equal((check().match(/class="contact-detail"/g) || []).length, 5);
+  section.social = { fields: {}, items: [] };
+  assert.equal((check().match(/class="contact-detail"/g) || []).length, 4);
+  delete section.form.fields.phone;
+  delete section.form.fields.phonePlaceholder;
+  assert.doesNotMatch(check(), /type="tel"/);
+  assert.match(check(), /<select/);
+  section.subjects.items = [];
+  assert.doesNotMatch(check(), /contact-options|<select/);
+  const form = section.form;
+  delete section.form;
+  assert.doesNotMatch(check(), /<form|contact-panel/);
+  doc.sections = { form };
+  assert.match(check(), /<form/);
+  assert.doesNotMatch(check(), /contact-details/);
+  doc.sections = {};
+  assert.equal(check(), '');
 });
 test('hero removal, zero, single, failure, no links, long labels, restored defaults', () => {
   const child = el(component('Hero'));

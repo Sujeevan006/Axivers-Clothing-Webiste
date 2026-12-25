@@ -18,6 +18,7 @@ export function ProductSlider({
     f: { slider: s },
   } = useCopy('shopping');
   const slides = Children.toArray(children);
+  const enabled = !!s;
   const trackRef = useRef<HTMLDivElement>(null);
   const trackId = useId();
   const [position, setPosition] = useState({ previous: false, next: slides.length > 2 });
@@ -63,7 +64,7 @@ export function ProductSlider({
       document.removeEventListener('visibilitychange', schedule);
       reducedMotion.removeEventListener('change', schedule);
     };
-  }, [autoPlay, suspended, hovered, focused, touching, slides.length]);
+  }, [autoPlay, suspended, hovered, focused, touching, slides.length, enabled]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -84,7 +85,7 @@ export function ProductSlider({
       observer.disconnect();
       track.removeEventListener('scroll', update);
     };
-  }, [slides.length]);
+  }, [slides.length, enabled]);
 
   const move = (direction: number) => {
     const track = trackRef.current;
@@ -103,6 +104,7 @@ export function ProductSlider({
   if (!slides.length) return null;
   if (!s) return <div className="featured-grid">{slides}</div>;
   const count = slides.length === 1 ? s.singular : s.plural;
+  const scrollable = slides.length > 1 && (position.previous || position.next);
   return (
     <section
       className="product-slider"
@@ -118,14 +120,14 @@ export function ProductSlider({
       onTouchEnd={() => setTouching(false)}
       onTouchCancel={() => setTouching(false)}
     >
-      {(count || slides.length > 1) && (
+      {(count || scrollable) && (
         <div className="slider-toolbar">
           {count && (
             <span className="slider-count">
               {slides.length} {count}
             </span>
           )}
-          {slides.length > 1 && (
+          {scrollable && (
             <div className="slider-controls">
               <button
                 type="button"
@@ -173,8 +175,8 @@ export function ProductSlider({
         id={trackId}
         ref={trackRef}
         className="product-slider-track"
-        tabIndex={slides.length > 1 ? 0 : undefined}
-        aria-label={slides.length > 1 ? tokens(s.instructions, { label }) || label : label}
+        tabIndex={scrollable ? 0 : undefined}
+        aria-label={scrollable ? tokens(s.instructions, { label }) || label : label}
         onKeyDown={(event) => {
           if (event.target !== event.currentTarget) return;
           if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {

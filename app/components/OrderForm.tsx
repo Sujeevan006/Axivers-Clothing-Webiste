@@ -11,7 +11,7 @@ import {
 import type { PaymentMethod } from '@/types/order';
 import type { Fields } from '@/lib/storefront/content';
 import { formatCurrency } from '@/lib/utils/formatters';
-import { Input, MoneyRows } from './Fields';
+import { Input, MoneyRows, hasMoneyRows } from './Fields';
 import { useCopy, Media, Action, tokens, linked } from './Content';
 
 export function useTotals() {
@@ -119,7 +119,11 @@ export function OrderForm({
   }
   const hasDetails = v || choices.length > 0 || notes?.title || notes?.placeholder;
   const hasSummary =
-    (!back && (items || f.summary)) || submit?.total || error || canCheckout(f) || (back && submit?.back);
+    (!back && (items || hasMoneyRows(f.summary))) ||
+    submit?.total ||
+    error ||
+    canCheckout(f) ||
+    (back && submit?.back);
   if (!hasDetails && !hasSummary) return null;
   const submitCopy = tokens((busy && submit?.processing) || submit?.button, { amount });
   return (

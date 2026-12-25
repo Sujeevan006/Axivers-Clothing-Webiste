@@ -78,7 +78,7 @@ export async function requestPage(id: string, origin?: string): Promise<Result> 
         cache: 'no-store',
         credentials: 'omit',
         redirect: 'error',
-        signal: AbortSignal.timeout(3500),
+        signal: AbortSignal.timeout(6000),
       });
       if (response.ok) {
         const text = await response.text();

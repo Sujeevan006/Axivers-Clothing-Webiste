@@ -32,7 +32,9 @@ export function Storefront({
         </a>
       )}
       <Header />
-      <main id="main-content">{children}</main>
+      <main id="main-content" data-content-source={results.some((r) => r.fallback) ? 'fallback' : 'admin'}>
+        {children}
+      </main>
       <Footer />
       <Bag />
     </Content.Provider>

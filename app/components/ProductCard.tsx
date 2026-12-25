@@ -5,7 +5,7 @@ import { formatCurrency } from '@/lib/utils/formatters';
 import { StoreIcon } from './StoreIcon';
 import { useCopy, tokens, Media } from './Content';
 import type { Fields } from '@/lib/storefront/content';
-export function cardData(p: Product, f: Record<string, Fields>, failed: Set<string>) {
+export function cardData(p: Product, f: Record<string, Fields>, failed: Set<string>, compact = false) {
   const values = { name: p.name, category: p.categoryLabel || p.category };
   const images = f.images ? p.images.filter((src) => src && !failed.has(src)) : [];
   if (!images.length && f.images?.fallbackImage) images.push(f.images.fallbackImage);
@@ -22,7 +22,12 @@ export function cardData(p: Product, f: Record<string, Fields>, failed: Set<stri
     badge,
     values,
     href: '/product/' + (p.slug || p.id),
-    visible: !!(title || images.length || f.price || action || badge || f.card?.view),
+    visible: !!(
+      title ||
+      images.length ||
+      f.price ||
+      (compact ? f.card && p.categoryLabel : action || badge || f.card?.view)
+    ),
   };
 }
 export function ProductCard({
@@ -35,7 +40,7 @@ export function ProductCard({
   compact?: boolean;
 }) {
   const { f, failed } = useCopy('shopping'),
-    { title, images, action, badge, values, href, visible } = cardData(p, f, failed);
+    { title, images, action, badge, values, href, visible } = cardData(p, f, failed, compact);
   if (!visible) return null;
   const [src, secondary] = images,
     alt = tokens(f.images?.alt, values);
@@ -44,11 +49,13 @@ export function ProductCard({
     return (
       <Link href={href} className="compact-product" aria-label={title || p.name}>
         {src && <Media src={src} alt={alt} width={120} height={120} quality={90} />}
-        <div>
-          {f.card && p.categoryLabel && <span className="product-material">{p.categoryLabel}</span>}
-          {title && <h3>{title}</h3>}
-          {price}
-        </div>
+        {((f.card && p.categoryLabel) || title || price) && (
+          <div>
+            {f.card && p.categoryLabel && <span className="product-material">{p.categoryLabel}</span>}
+            {title && <h3>{title}</h3>}
+            {price}
+          </div>
+        )}
       </Link>
     );
   const icon = <StoreIcon name="cart" width={22} height={22} />;

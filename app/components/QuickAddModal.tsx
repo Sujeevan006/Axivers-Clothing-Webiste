@@ -51,29 +51,43 @@ export function QuickAddModal({ product: p, onClose }: { product: Product | null
         aria-modal="true"
         aria-label={q.label || p.name}
         tabIndex={-1}
-        className="quick-add-panel relative w-full max-w-2xl bg-surface border border-zinc-200 rounded-2xl shadow-2xl z-10 animate-slide-up"
+        className="quick-add-panel relative w-full z-10 animate-slide-up"
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-3 top-3 grid place-items-center rounded-full z-10"
+          className="quick-add-close"
           aria-label={q.close || 'Close'}
         >
-          <StoreIcon name="close" />
+          <StoreIcon name="close" width={18} height={18} />
         </button>
-        <div className="cms-columns">
+        <div className="quick-add-grid">
           {image && (
-            <div className="relative aspect-square">
-              <Media src={image} alt={tokens(q.alt, values)} fill sizes="340px" className="object-cover" />
+            <div className="quick-add-media">
+              <Media
+                src={image}
+                alt={tokens(q.alt, values)}
+                fill
+                sizes="(max-width: 640px) 100vw, 400px"
+                className="object-cover"
+              />
               {sold && q.preview && <span className="product-badge">{q.preview}</span>}
             </div>
           )}
-          <div className="p-6 pt-16 space-y-4">
-            {category && <span className="eyebrow">{category}</span>}
-            {title && <h2 className="text-xl font-bold">{title}</h2>}
-            {f.price && <strong>{formatCurrency(p.price, p.currency || 'LKR', true)}</strong>}
-            {o && (
-              <>
+          <div className="quick-add-body">
+            {(category || title || f.price) && (
+              <div className="quick-add-header">
+                {category && <span className="quick-add-category">{category}</span>}
+                {title && <h2 className="quick-add-title">{title}</h2>}
+                {f.price && (
+                  <strong className="quick-add-price">
+                    {formatCurrency(p.price, p.currency || 'LKR', true)}
+                  </strong>
+                )}
+              </div>
+            )}
+            {o && (p.sizes.length > 0 || (p.colors?.length ?? 0) > 0) && (
+              <div className="quick-add-options">
                 <Options label={o.size} name="Size" values={p.sizes} selected={size} choose={setSize} />
                 <Options
                   label={o.color}
@@ -82,21 +96,25 @@ export function QuickAddModal({ product: p, onClose }: { product: Product | null
                   selected={color}
                   choose={setColor}
                 />
-              </>
+              </div>
             )}
-            {canBuy && (sold ? a.soldOut : a[status]) && (
-              <button
-                className="button-primary w-full"
-                disabled={sold || status !== 'button'}
-                onClick={add}
-              >
-                {sold ? a.soldOut : a[status]}
-              </button>
-            )}
-            {q.details && (
-              <Link className="text-link" href={'/product/' + (p.slug || p.id)} onClick={onClose}>
-                {q.details}
-              </Link>
+            {((canBuy && (sold ? a.soldOut : a[status])) || q.details) && (
+              <div className="quick-add-actions">
+                {canBuy && (sold ? a.soldOut : a[status]) && (
+                  <button
+                    className="quick-add-submit"
+                    disabled={sold || status !== 'button'}
+                    onClick={add}
+                  >
+                    {sold ? a.soldOut : a[status]}
+                  </button>
+                )}
+                {q.details && (
+                  <Link className="quick-add-details" href={'/product/' + (p.slug || p.id)} onClick={onClose}>
+                    {q.details}
+                  </Link>
+                )}
+              </div>
             )}
           </div>
         </div>

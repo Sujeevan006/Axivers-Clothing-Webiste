@@ -1,75 +1,27 @@
-# React + TypeScript + Vite
+# Axivers storefront
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The Next.js App Router serves [axis.axivers.com](https://axis.axivers.com). Install with `npm ci`, configure `.env.local` using `.env.example`, then run `npm run dev`.
 
-Currently, two official plugins are available:
+## Published content
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Set the server-only variable below in `.env.local` and Vercel Production.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```dotenv
+AXIVERS_ADMIN_ORIGIN=https://admin.axivers.com
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+For an isolated development session, point it at the local editor origin such as `http://127.0.0.1:3087`, restart Next.js, save locally in the editor, and reload the storefront page. Changing an environment variable requires restarting the server or redeploying on Vercel. Publishing content to the configured origin only requires a storefront refresh.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Each page uses `lib/storefront/server.tsx` to request its document and the shared documents in parallel. The server uses a public GET to `/api/content?page=<id>` without credentials. It deduplicates requests within the render and disables persistent fetch caching. The admin project and its credentials are unnecessary at runtime. Store settings, inventory, pricing, and transactions still use the existing commerce services.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+A valid schema 1 response replaces its entire document. Missing sections, fields and items stay absent. An enabled section with empty fields can still represent a functional control. The server projects the bundled defaults for individual documents only when configuration is missing or invalid, a request fails or times out, or validation fails. During client navigation a previously loaded valid document takes precedence over this fallback.
 
-```
+The main element has `data-content-source="admin"` when all server requests succeeded. A value of `fallback` indicates at least one request needed recovery. Check the configured origin and public endpoint before changing the bundled defaults.
+
+## Verification
+
+- `npm run test:storefront` checks the registry, projection, visibility fixtures, and shopping controls. Set `CHECK_PUBLIC_CONTENT=1` to include a read-only validation of all deployed admin documents.
+- `node scripts/verify-storefront.cjs` checks each published storefront route for a successful, uncached render using admin data. Supply a local origin as the first argument to check a running production build locally.
+- Run `npx tsc --noEmit`, `npm run lint`, and `npm run build` before deployment. Use `npm start` to serve the production build.
+
+Keep the schema and defaults in `lib/storefront` and the registry coverage in `scripts/storefront-bindings.json` in sync with changes to the public contract. Use local data for visibility tests and never publish fixtures.

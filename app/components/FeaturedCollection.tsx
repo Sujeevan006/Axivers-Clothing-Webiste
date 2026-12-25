@@ -27,7 +27,9 @@ export function FeaturedCollection({
   if (
     !v ||
     (!heading(v) &&
-      !(visible.length ? visible.some((p) => cardData(p, shopping, failed).visible) : v.empty))
+      !(visible.length
+        ? visible.some((p) => cardData(p, shopping, failed, variant === 'compact').visible)
+        : v.empty))
   )
     return null;
   return (
@@ -52,10 +54,7 @@ export function ProductList({
   const { f, failed } = useCopy('shopping');
   const [selected, set] = useState<Product | null>(null);
   const compact = variant === 'compact';
-  const visible = products.filter((p) => {
-    const d = cardData(p, f, failed);
-    return compact ? d.images.length || d.title || f.price || (f.card && p.categoryLabel) : d.visible;
-  });
+  const visible = products.filter((p) => cardData(p, f, failed, compact).visible);
   const current = visible.find((p) => p.id === selected?.id);
   useEffect(() => {
     if (!current || !f.quickAdd) set(null);
