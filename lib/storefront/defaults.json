@@ -8,32 +8,39 @@
         },
         "items": [
           {
-            "title": "Men",
+            "title": "Regular Fit",
             "description": "Everyday confidence",
             "image": "/images/Minimalist Axivers Studio Portrait.png",
-            "alt": "Men collection",
-            "href": "/collections/men"
+            "alt": "Regular Fit collection",
+            "href": "/collections/regular-fit"
           },
           {
-            "title": "Women",
+            "title": "Oversized Tee",
             "description": "Your own perspective",
             "image": "/images/editorial-women-black.png",
-            "alt": "Women collection",
-            "href": "/collections/women"
+            "alt": "Oversized Tee collection",
+            "href": "/collections/oversized-tee"
           },
           {
-            "title": "Signature",
+            "title": "Raglan Tee",
             "description": "The original essential",
             "image": "/images/flagship-tee-black.jpg",
-            "alt": "Signature collection",
-            "href": "/collections/flagship-piping"
+            "alt": "Raglan Tee collection",
+            "href": "/collections/raglan-tee"
           },
           {
-            "title": "Essentials",
+            "title": "Signature Arm Cut",
             "description": "Less, but better",
             "image": "/images/Modern Portrait in White Tee.png",
-            "alt": "Essentials collection",
-            "href": "/collections/minimalist-essentials"
+            "alt": "Signature Arm Cut collection",
+            "href": "/collections/signature-arm-cut"
+          },
+          {
+            "title": "Essential Accessories",
+            "description": "Everyday finishes",
+            "image": "/images/editorial-pedestal-black.png",
+            "alt": "Essential Accessories collection",
+            "href": "/collections/essential-accessories"
           },
           {
             "title": "New Arrivals",
@@ -360,39 +367,39 @@
           },
           "items": [
             {
-              "title": "Men",
+              "title": "Regular Fit",
               "description": "Everyday confidence",
               "image": "/images/Minimalist Axivers Studio Portrait.png",
-              "alt": "Men collection",
-              "href": "/collections/men"
+              "alt": "Regular Fit collection",
+              "href": "/collections/regular-fit"
             },
             {
-              "title": "Women",
+              "title": "Oversized Tee",
               "description": "Your own perspective",
               "image": "/images/editorial-women-black.png",
-              "alt": "Women collection",
-              "href": "/collections/women"
+              "alt": "Oversized Tee collection",
+              "href": "/collections/oversized-tee"
             },
             {
-              "title": "Signature",
+              "title": "Raglan Tee",
               "description": "The original essential",
               "image": "/images/flagship-tee-black.jpg",
-              "alt": "Signature collection",
-              "href": "/collections/flagship-piping"
+              "alt": "Raglan Tee collection",
+              "href": "/collections/raglan-tee"
             },
             {
-              "title": "Essentials",
+              "title": "Signature Arm Cut",
               "description": "Less, but better",
               "image": "/images/Modern Portrait in White Tee.png",
-              "alt": "Essentials collection",
-              "href": "/collections/minimalist-essentials"
+              "alt": "Signature Arm Cut collection",
+              "href": "/collections/signature-arm-cut"
             },
             {
-              "title": "New Arrivals",
-              "description": "A fresh everyday",
+              "title": "Essential Accessories",
+              "description": "Everyday finishes",
               "image": "/images/pdp_white_piping.jpg",
-              "alt": "New Arrivals collection",
-              "href": "/collections/new-arrivals"
+              "alt": "Essential Accessories collection",
+              "href": "/collections/essential-accessories"
             }
           ]
         },
@@ -431,7 +438,7 @@
               "alt": "Axivers city styling",
               "number": "",
               "button": "Explore the collection",
-              "href": "/collections/men"
+              "href": "/collections/regular-fit"
             },
             {
               "eyebrow": "LOOK 02",
@@ -441,7 +448,7 @@
               "alt": "The signature black Axivers tee",
               "number": "",
               "button": "Find your signature",
-              "href": "/collections/flagship-piping"
+              "href": "/collections/raglan-tee"
             },
             {
               "eyebrow": "LOOK 03",
@@ -734,15 +741,15 @@
       },
       "template": "collection"
     },
-    "collection-flagship-piping": {
-      "label": "Signature Essential Collection",
-      "path": "/collections/flagship-piping",
+    "collection-essential-accessories": {
+      "label": "Essential Accessories",
+      "path": "/collections/essential-accessories",
       "sections": {
         "metadata": {
           "label": "Search & sharing",
           "fields": {
-            "title": "Signature Essential Collection — Axivers Athletic Luxury",
-            "description": "The iconic Axivers Signature Crewneck Collection. Distinctive tipped ribbing with outer white stripe and contrasting gray collar, crafted from 180 GSM mercerized cotton.",
+            "title": "Essential Accessories — Axivers",
+            "description": "Explore the Axivers Essential Accessories collection. Minimalist everyday finishes crafted to pair seamlessly with our core silhouettes.",
             "image": "",
             "alt": ""
           }
@@ -752,33 +759,33 @@
           "fields": {
             "button": "Home",
             "href": "/",
-            "title": "Signature Essential Collection"
+            "title": "Essential Accessories"
           }
         },
         "banner": {
           "label": "Collection banner",
           "fields": {
-            "badge": "Signature Collection",
-            "title": "Signature Essential Collection",
-            "tagline": "Signature Detail. Precision Craftsmanship.",
-            "description": "Our defining silhouette. Masterfully engineered with contrasting gray rib-knit collar, outer-edge white tipped cuffs, and reflective metallic-gold branding on 180 GSM mercerized cotton.",
+            "badge": "Accessories",
+            "title": "Essential Accessories",
+            "tagline": "Minimal Details. Everyday Utility.",
+            "description": "Clean finishing pieces built to complement the Axivers wardrobe.",
             "image": "/images/editorial-pedestal-black.png",
-            "alt": "Signature Essential Collection"
+            "alt": "Essential Accessories"
           },
           "enabled": false
         }
       },
       "template": "collection"
     },
-    "collection-men": {
-      "label": "Men's Collection",
-      "path": "/collections/men",
+    "collection-raglan-tee": {
+      "label": "Raglan Tee Collection",
+      "path": "/collections/raglan-tee",
       "sections": {
         "metadata": {
           "label": "Search & sharing",
           "fields": {
-            "title": "Men's Collection — Axivers Athletic Luxury",
-            "description": "Explore the Axivers Men's Collection. Engineered with an athletic drape, tailored shoulder lines, and our signature 180 GSM mercerized cotton for refined everyday comfort.",
+            "title": "Raglan Tee Collection — Axivers Athletic Luxury",
+            "description": "The Axivers Raglan Tee Collection. Distinctive contrasting sleeves and clean athletic drape crafted from premium cotton.",
             "image": "",
             "alt": ""
           }
@@ -788,33 +795,69 @@
           "fields": {
             "button": "Home",
             "href": "/",
-            "title": "Men's Collection"
+            "title": "Raglan Tee Collection"
           }
         },
         "banner": {
           "label": "Collection banner",
           "fields": {
-            "badge": "Men's Apparel",
-            "title": "Men's Collection",
+            "badge": "Raglan Tee",
+            "title": "Raglan Tee Collection",
+            "tagline": "Signature Detail. Precision Craftsmanship.",
+            "description": "Our defining raglan silhouette engineered for fluid shoulder movement and clean minimalist styling.",
+            "image": "/images/editorial-pedestal-black.png",
+            "alt": "Raglan Tee Collection"
+          },
+          "enabled": false
+        }
+      },
+      "template": "collection"
+    },
+    "collection-regular-fit": {
+      "label": "Regular Fit Collection",
+      "path": "/collections/regular-fit",
+      "sections": {
+        "metadata": {
+          "label": "Search & sharing",
+          "fields": {
+            "title": "Regular Fit Collection — Axivers Athletic Luxury",
+            "description": "Explore the Axivers Regular Fit Collection. Engineered with an athletic drape, tailored shoulder lines, and signature 180 GSM mercerized cotton.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        "breadcrumb": {
+          "label": "Breadcrumb",
+          "fields": {
+            "button": "Home",
+            "href": "/",
+            "title": "Regular Fit Collection"
+          }
+        },
+        "banner": {
+          "label": "Collection banner",
+          "fields": {
+            "badge": "Regular Fit",
+            "title": "Regular Fit Collection",
             "tagline": "Tailored Athletic Fit. Uncompromised Comfort.",
-            "description": "Engineered for the modern masculine silhouette. Clean through the torso with freedom across the chest and shoulders, crafted from 180 GSM mercerized cotton single jersey knit.",
+            "description": "Clean through the torso with freedom across the chest and shoulders, crafted from 180 GSM mercerized cotton single jersey knit.",
             "image": "/images/editorial-men-black.jpg",
-            "alt": "Men's Collection"
+            "alt": "Regular Fit Collection"
           },
           "enabled": false
         }
       },
       "template": "collection"
     },
-    "collection-minimalist-essentials": {
-      "label": "Minimalist Essentials",
-      "path": "/collections/minimalist-essentials",
+    "collection-signature-arm-cut": {
+      "label": "Signature Arm Cut",
+      "path": "/collections/signature-arm-cut",
       "sections": {
         "metadata": {
           "label": "Search & sharing",
           "fields": {
-            "title": "Minimalist Essentials — Axivers Clothing",
-            "description": "Understated, everyday premium garments with clean silhouettes, refined details, and heavyweight combed cotton. Streetwear drape with architectural precision.",
+            "title": "Signature Arm Cut — Axivers Clothing",
+            "description": "Explore the Axivers Signature Arm Cut collection. Architectural silhouettes crafted with clean lines and heavyweight combed cotton.",
             "image": "",
             "alt": ""
           }
@@ -824,18 +867,18 @@
           "fields": {
             "button": "Home",
             "href": "/",
-            "title": "Minimalist Essentials"
+            "title": "Signature Arm Cut"
           }
         },
         "banner": {
           "label": "Collection banner",
           "fields": {
-            "badge": "Pure Essentials",
-            "title": "Minimalist Essentials",
-            "tagline": "Clean Lines. Unadorned Luxury.",
-            "description": "Architectural silhouettes focused on pure form and fabric density. Featuring 240 GSM combed cotton heavyweight boxy tees and unadorned crewnecks that hold their structure.",
+            "badge": "Signature Arm Cut",
+            "title": "Signature Arm Cut",
+            "tagline": "Clean Lines. Sculpted Silhouette.",
+            "description": "Structured silhouettes focused on pure form, sleeve precision, and fabric density that holds its shape.",
             "image": "/images/Modern Portrait in White Tee.png",
-            "alt": "Minimalist Essentials"
+            "alt": "Signature Arm Cut"
           },
           "enabled": false
         }
@@ -914,15 +957,15 @@
       },
       "template": "collection"
     },
-    "collection-women": {
-      "label": "Women's Collection",
-      "path": "/collections/women",
+    "collection-oversized-tee": {
+      "label": "Oversized Tee Collection",
+      "path": "/collections/oversized-tee",
       "sections": {
         "metadata": {
           "label": "Search & sharing",
           "fields": {
-            "title": "Women's Collection — Axivers Athletic Luxury",
-            "description": "Discover the Axivers Women's Collection. Effortless silhouettes, cloud-soft modal drape, and minimalist design engineered for feminine form and all-day versatility.",
+            "title": "Oversized Tee Collection — Axivers Athletic Luxury",
+            "description": "Discover the Axivers Oversized Tee Collection. Relaxed drop-shoulder drape and minimalist form engineered for all-day versatility.",
             "image": "",
             "alt": ""
           }
@@ -932,18 +975,18 @@
           "fields": {
             "button": "Home",
             "href": "/",
-            "title": "Women's Collection"
+            "title": "Oversized Tee Collection"
           }
         },
         "banner": {
           "label": "Collection banner",
           "fields": {
-            "badge": "Women's Apparel",
-            "title": "Women's Collection",
-            "tagline": "Effortless Drape. Cloud-Soft Hand Feel.",
-            "description": "Minimalist elegance designed for fluid movement. Featuring relaxed shoulder lines, refined necklines, and our proprietary cotton-modal textile that never clings.",
+            "badge": "Oversized Tee",
+            "title": "Oversized Tee Collection",
+            "tagline": "Relaxed Drape. Effortless Form.",
+            "description": "Minimalist silhouettes designed for fluid movement with relaxed shoulder lines and breathable heavyweight fabric.",
             "image": "/images/cat-women-bg.png",
-            "alt": "Women's Collection"
+            "alt": "Oversized Tee Collection"
           },
           "enabled": false
         }
@@ -1245,8 +1288,8 @@
               "href": "/product/flagship-tee-black"
             },
             {
-              "label": "Men's Collection",
-              "href": "/collections/men"
+              "label": "Regular Fit Collection",
+              "href": "/collections/regular-fit"
             },
             {
               "label": "Mercerized Cotton",

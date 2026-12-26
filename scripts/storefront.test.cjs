@@ -472,5 +472,5 @@ test('empty shell, header/footer gates, edited article and independent card acti
   home.sections.categories.items = [category];
   const cards = render('home', el(component('HomeSections', 'ShopCategories')), home);
   assert.match(cards, /Edited label/);
-  assert.doesNotMatch(cards, /href="\/collections\/men"/);
+  assert.doesNotMatch(cards, /href="\/collections\/regular-fit"/);
 });

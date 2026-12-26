@@ -2,49 +2,57 @@
 
 import type { Product } from '@/types/product';
 import { ProductsPage } from './ProductsPage';
+import { isAccessoryProduct } from './AccessoriesPage';
 export type CollectionKey =
-  | 'men'
-  | 'women'
-  | 'flagship-piping'
-  | 'minimalist-essentials'
+  | 'regular-fit'
+  | 'oversized-tee'
+  | 'raglan-tee'
+  | 'signature-arm-cut'
+  | 'essential-accessories'
   | 'technical'
   | 'new-arrivals'
   | 'best-sellers';
 
+const matches = (product: Product, terms: string[]) => {
+  const haystack = [
+    product.category,
+    product.categoryLabel,
+    product.collectionSlug,
+    product.name,
+    ...(product.tags || []),
+  ]
+    .filter(Boolean)
+    .map((s) => String(s).toLowerCase());
+  return terms.some((term) => haystack.some((v) => v.includes(term)));
+};
+
 export const filterByCollection = (product: Product, key: CollectionKey): boolean => {
   switch (key) {
-    case 'men':
+    case 'regular-fit':
       return (
+        matches(product, ['regular-fit', 'regular fit', 'regular', 'men']) ||
         product.gender === 'men' ||
-        product.gender === 'unisex' ||
-        product.category === 'men' ||
-        Boolean(product.tags?.includes('men'))
+        product.gender === 'unisex'
       );
-    case 'women':
+    case 'oversized-tee':
       return (
-        product.gender === 'women' ||
-        product.gender === 'unisex' ||
-        product.category === 'women' ||
-        Boolean(product.tags?.includes('women'))
+        matches(product, ['oversized-tee', 'oversized tee', 'oversized', 'women']) ||
+        product.gender === 'women'
       );
-    case 'flagship-piping':
-      return (
-        product.category === 'flagship' ||
-        product.collectionSlug === 'flagship-piping' ||
-        Boolean(product.tags?.includes('piping'))
-      );
-    case 'minimalist-essentials':
-      return (
-        product.category === 'minimalist' ||
-        product.collectionSlug === 'minimalist-essentials' ||
-        Boolean(product.tags?.includes('minimalist'))
-      );
+    case 'raglan-tee':
+      return matches(product, ['raglan-tee', 'raglan tee', 'raglan', 'flagship', 'piping']);
+    case 'signature-arm-cut':
+      return matches(product, [
+        'signature-arm-cut',
+        'signature arm cut',
+        'arm-cut',
+        'arm cut',
+        'minimalist',
+      ]);
+    case 'essential-accessories':
+      return isAccessoryProduct(product);
     case 'technical':
-      return (
-        product.category === 'technical' ||
-        product.collectionSlug === 'technical' ||
-        Boolean(product.tags?.includes('technical'))
-      );
+      return matches(product, ['technical']);
     case 'new-arrivals':
       return Boolean(product.isNewArrival || product.featured);
     case 'best-sellers':

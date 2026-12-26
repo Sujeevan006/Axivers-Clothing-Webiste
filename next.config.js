@@ -35,6 +35,18 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  async redirects() {
+    return [
+      { source: '/collections/men', destination: '/collections/regular-fit', permanent: true },
+      { source: '/collections/women', destination: '/collections/oversized-tee', permanent: true },
+      { source: '/collections/flagship-piping', destination: '/collections/raglan-tee', permanent: true },
+      {
+        source: '/collections/minimalist-essentials',
+        destination: '/collections/signature-arm-cut',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;

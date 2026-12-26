@@ -24,7 +24,7 @@ export const HomeEditorialFeatures: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {/* Men's Card */}
           <Link
-            href="/collections/men"
+            href="/collections/regular-fit"
             className="group relative h-96 sm:h-[460px] rounded-3xl overflow-hidden border border-zinc-800/80 bg-zinc-950 flex flex-col justify-end p-8 sm:p-10 shadow-2xl hover:border-zinc-700 transition-all duration-500"
           >
             <Image
@@ -56,7 +56,7 @@ export const HomeEditorialFeatures: React.FC = () => {
 
           {/* Women's Card */}
           <Link
-            href="/collections/women"
+            href="/collections/oversized-tee"
             className="group relative h-96 sm:h-[460px] rounded-3xl overflow-hidden border border-zinc-800/80 bg-zinc-950 flex flex-col justify-end p-8 sm:p-10 shadow-2xl hover:border-zinc-700 transition-all duration-500"
           >
             <Image
@@ -121,7 +121,7 @@ export const HomeEditorialFeatures: React.FC = () => {
 
               <div className="pt-3">
                 <Link
-                  href="/collections/flagship-piping"
+                  href="/collections/raglan-tee"
                   className="inline-flex items-center space-x-2 px-7 py-3.5 rounded-full bg-surface text-ink font-display text-sm normal-case tracking-wider font-bold hover:bg-zinc-200 transition-colors shadow-xl"
                 >
                   <span>Explore Flagship Piping</span>

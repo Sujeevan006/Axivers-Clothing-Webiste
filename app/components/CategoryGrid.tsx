@@ -13,36 +13,36 @@ interface CategoryItem {
 
 const TOP_CATEGORIES: CategoryItem[] = [
   {
-    href: '/collections/men',
-    name: "MEN'S COLLECTION",
-    actionText: 'Explore Men',
+    href: '/collections/regular-fit',
+    name: 'REGULAR FIT',
+    actionText: 'Explore Regular Fit',
     image: '/images/Minimalist Axivers Studio Portrait.png',
   },
   {
-    href: '/collections/women',
-    name: "WOMEN'S COLLECTION",
-    actionText: 'Explore Women',
+    href: '/collections/oversized-tee',
+    name: 'OVERSIZED TEE',
+    actionText: 'Explore Oversized Tee',
     image: '/images/cat-women-bg.png',
   },
 ];
 
 const BOTTOM_CATEGORIES: CategoryItem[] = [
   {
-    href: '/collections/flagship-piping',
-    name: 'FLAGSHIP PIPING',
-    actionText: 'Explore Flagship',
+    href: '/collections/raglan-tee',
+    name: 'RAGLAN TEE',
+    actionText: 'Explore Raglan Tee',
     image: '/images/Urban Minimalist Fashion Duo.png',
   },
   {
-    href: '/collections/minimalist-essentials',
-    name: 'MINIMALIST ESSENTIALS',
-    actionText: 'Explore Essentials',
+    href: '/collections/signature-arm-cut',
+    name: 'SIGNATURE ARM CUT',
+    actionText: 'Explore Signature Arm Cut',
     image: '/images/Modern Portrait in White Tee.png',
   },
   {
-    href: '/collections/technical',
-    name: 'TECHNICAL GARMENTS',
-    actionText: 'Explore Technical',
+    href: '/collections/essential-accessories',
+    name: 'ESSENTIAL ACCESSORIES',
+    actionText: 'Explore Accessories',
     image: '/images/Axivers Luxury City Duo.png',
   },
 ];
