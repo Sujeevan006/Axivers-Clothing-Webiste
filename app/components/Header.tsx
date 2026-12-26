@@ -14,9 +14,13 @@ export function Header() {
   const menu = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const removedPaths = ['/lookbook', '/journal', '/contact'];
-  const filteredNav = links(items('navigation')).filter(
-    (i) => !removedPaths.some((p) => i.href === p || i.href.startsWith(p + '/')),
-  );
+  const filteredNav = links(items('navigation'))
+    .filter((i) => !removedPaths.some((p) => i.href === p || i.href.startsWith(p + '/')))
+    .map((i) =>
+      i.href === '/shop' && i.label.trim().toLowerCase() === 'shop all'
+        ? { ...i, label: 'Collection' }
+        : i,
+    );
   const help = links(items('mobileHelp'));
   const nav =
     filteredNav.length > 0 && !filteredNav.some((i) => i.href === '/accessories')

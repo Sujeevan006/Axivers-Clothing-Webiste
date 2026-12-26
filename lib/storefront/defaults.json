@@ -130,7 +130,7 @@
             },
             {
               "href": "/shop",
-              "label": "Shop all"
+              "label": "Collection"
             },
             {
               "href": "/our-story",
@@ -580,13 +580,13 @@
       }
     },
     "shop": {
-      "label": "Shop all",
+      "label": "Collection",
       "path": "/shop",
       "sections": {
         "metadata": {
           "label": "Search & sharing",
           "fields": {
-            "title": "Shop All Garments — Axivers Athletic Luxury",
+            "title": "Collection — Axivers Athletic Luxury",
             "description": "Browse the complete catalog of Axivers athletic luxury apparel, flagship piping crewnecks, minimalist tops, and technical activewear.",
             "image": "",
             "alt": ""

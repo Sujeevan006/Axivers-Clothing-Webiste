@@ -8,6 +8,7 @@ import { formatCurrency, fromMinorUnits } from '@/lib/utils/formatters';
 import type { CollectionKey } from './CollectionPage';
 import { ShopCategories } from './HomeSections';
 import { ProductList } from './FeaturedCollection';
+import { ColorFilterBoxes } from './ColorFilterBoxes';
 import { Action, Intro, Media, useCopy, linked } from './Content';
 export function ProductsPage({
   initialProducts = [],
@@ -94,13 +95,13 @@ export function ProductsPage({
   return (
     <div className={collectionKey ? 'collection-page' : 'catalog-page'}>
       {(linked(breadcrumb) || breadcrumb?.title) && (
-        <div className="collection-breadcrumb">
-          <div className="site-shell">
+        <nav className="collection-breadcrumb" aria-label="Breadcrumb">
+          <div className="collection-breadcrumb-inner">
             <Action v={breadcrumb} className="" />
-            {linked(breadcrumb) && breadcrumb.title && <span>/</span>}
+            {linked(breadcrumb) && breadcrumb.title && <span aria-hidden="true">/</span>}
             {breadcrumb.title && <h1>{breadcrumb.title}</h1>}
           </div>
-        </div>
+        </nav>
       )}
       {(bannerCopy || banner?.image) && (
         <div className="cms-columns site-shell">
@@ -165,19 +166,14 @@ export function ProductsPage({
                 </div>
               )}
               {hasColor && (
-                <label>
-                  {v.color}{' '}
-                  <select
-                    aria-label={v.colorLabel || 'Color'}
-                    value={color}
-                    onChange={(e) => tint(e.target.value)}
-                  >
-                    <option value="all">{v.allColors}</option>
-                    {colors.map((i) => (
-                      <option key={i}>{i}</option>
-                    ))}
-                  </select>
-                </label>
+                <ColorFilterBoxes
+                  label={v.color}
+                  allLabel={v.allColors}
+                  colors={colors}
+                  selected={color}
+                  onChange={tint}
+                  ariaLabel={v.colorLabel || 'Color'}
+                />
               )}
               {v?.maxPrice && (
                 <label>
@@ -235,7 +231,7 @@ export function ProductsPage({
               )}
             </>
           ) : (
-            <ProductList products={list} label={r.label} />
+            <ProductList products={list} label={r.label} variant="featured" />
           )}
         </div>
       )}
